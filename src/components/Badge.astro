@@ -5,30 +5,22 @@ interface Props {
 }
 
 const { tone = 'sky', label = false } = Astro.props;
+const tones = {
+	sky: 'bg-[#e0f2fe] text-[#075985]',
+	blue: 'bg-[#dbeafe] text-[#1e40af]',
+	cyan: 'bg-[#cffafe] text-[#155e75]',
+	red: 'bg-[#fef2f2] text-[#b91c1c]',
+	slate: 'bg-[#f1f5f9] text-[#334155]',
+	emerald: 'bg-[#d1fae5] text-[#065f46]',
+	amber: 'bg-[#fef3c7] text-[#92400e]',
+	purple: 'bg-[#f3e8ff] text-[#6b21a8]',
+	navy: 'bg-[#0a2540] text-[#a5f3fc]',
+	light: 'bg-[#67e8f933] text-[#cffafe]',
+};
 ---
 
-<span class:list={['badge', tone, { label }]}><slot /></span>
-
-<style>
-	.badge {
-		display: inline-flex;
-		align-items: center;
-		gap: .5rem;
-		border: 1px solid transparent;
-		border-radius: 100vmax;
-		padding: .2rem .65rem;
-		font-size: .75rem;
-		font-weight: 800;
-	}
-	.label { padding-inline: .85rem; text-transform: uppercase; letter-spacing: .075em; }
-	.sky { background: #e0f2fe; color: #075985; }
-	.blue { background: #dbeafe; color: #1e40af; }
-	.cyan { background: #cffafe; color: #155e75; }
-	.red { background: #fef2f2; color: #b91c1c; }
-	.slate { background: #f1f5f9; color: #334155; }
-	.emerald { background: #d1fae5; color: #065f46; }
-	.amber { background: #fef3c7; color: #92400e; }
-	.purple { background: #f3e8ff; color: #6b21a8; }
-	.navy { background: #0a2540; color: #a5f3fc; }
-	.light { background: #67e8f933; color: #cffafe; }
-</style>
+<span class:list={[
+	'inline-flex items-center gap-2 rounded-full border border-transparent py-[.2rem] text-[.75rem] font-extrabold',
+	label ? 'px-[.85rem] tracking-[.075em] uppercase' : 'px-[.65rem]',
+	tones[tone],
+]}><slot /></span>

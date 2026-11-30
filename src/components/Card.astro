@@ -5,23 +5,20 @@ interface Props extends HTMLAttributes<'div'> {
 	tone?: 'white' | 'muted' | 'sky' | 'blue' | 'red' | 'emerald';
 }
 const { tone = 'white', class: className, ...attrs } = Astro.props;
+const tones = {
+	white: 'border-line bg-white',
+	muted: 'border-line bg-surface',
+	sky: 'border-[#e0f2fe] bg-[linear-gradient(135deg,#f0f9ff,white)]',
+	blue: 'border-line bg-[linear-gradient(135deg,var(--color-surface),#eff6ff)]',
+	red: 'border-[#fecaca] bg-[#fff7f7]',
+	emerald: 'border-[#a7f3d0] bg-[#f0fdf7]',
+};
 ---
 
-<div {...attrs} class:list={['card', tone, className]}>
+<div {...attrs} class:list={[
+	'rounded-2xl border p-[var(--card-padding,1.5rem)] shadow-[0_1px_2px_#0f172a0a]',
+	tones[tone],
+	className,
+]}>
 	<slot />
 </div>
-
-<style>
-	.card {
-		background: white;
-		border: 1px solid var(--border);
-		border-radius: 1rem;
-		padding: var(--card-padding, 1.5rem);
-		box-shadow: 0 1px 2px #0f172a0a;
-	}
-	.muted { background: var(--surface); }
-	.sky { background: linear-gradient(135deg, #f0f9ff, white); border-color: #e0f2fe; }
-	.blue { background: linear-gradient(135deg, var(--surface), #eff6ff); }
-	.red { background: #fff7f7; border-color: #fecaca; }
-	.emerald { background: #f0fdf7; border-color: #a7f3d0; }
-</style>

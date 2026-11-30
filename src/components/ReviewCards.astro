@@ -1,0 +1,27 @@
+---
+import { Star } from '@lucide/astro';
+import Card from './Card.astro';
+
+const reviews = [
+	{ name: 'David B.', initials: 'DB', summary: 'David’s property management company was impressed with Scrub Club after bringing the team on to handle its cleaning and planned to keep working with them.' },
+	{ name: 'Rebecca S.', initials: 'RS', summary: 'Rebecca praised her twice-monthly home cleanings, the responsive team, and the care they took with a difficult move-out clean.' },
+	{ name: 'John W.', initials: 'JW', summary: 'John appreciated the reliable cleaning, quick replies, and flexibility when his short-term rental schedule changed.' },
+];
+---
+
+<ul class="grid gap-4" aria-label="Customer review summaries">
+	{reviews.map(({ name, initials, summary }) => (
+		<li>
+			<Card>
+				<div class="mb-3 flex gap-1 text-sky-text" aria-hidden="true">
+					{Array.from({ length: 5 }, () => <Star class="fill-current" size={16} />)}
+				</div>
+				<p class="text-muted">{summary}</p>
+				<div class="mt-4 flex items-center gap-3">
+					<span class="grid size-9 shrink-0 place-items-center rounded-full bg-sky-100 text-xs font-extrabold text-navy" aria-hidden="true">{initials}</span>
+					<strong class="text-sm text-navy">{name}</strong>
+				</div>
+			</Card>
+		</li>
+	))}
+</ul>

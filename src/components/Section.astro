@@ -4,23 +4,14 @@ interface Props {
 	tone?: 'white' | 'muted' | 'sky' | 'blue';
 }
 const { id, tone = 'white' } = Astro.props;
+const tones = {
+	white: 'bg-white',
+	muted: 'border-y border-line bg-surface',
+	sky: 'border-y border-line bg-[linear-gradient(#f0f9ff,white)]',
+	blue: 'bg-[radial-gradient(ellipse_at_top_left,#22d3ee33,transparent_40%),radial-gradient(ellipse_at_bottom_right,#60a5fa33,transparent_45%),linear-gradient(125deg,var(--color-navy),#0038a8,#0077b6)] text-white',
+};
 ---
 
-<section id={id} aria-labelledby={`${id}-title`} class:list={['section', tone]}>
-	<div class="section-inner"><slot /></div>
+<section id={id} aria-labelledby={`${id}-title`} class:list={['px-[clamp(1.25rem,3vw,2rem)] py-[clamp(4rem,8vw,6rem)]', tones[tone]]}>
+	<div class="mx-auto max-w-content"><slot /></div>
 </section>
-
-<style>
-	.section { padding: clamp(4rem, 8vw, 6rem) clamp(1.25rem, 3vw, 2rem); }
-	.section-inner { max-width: var(--content-width); margin-inline: auto; }
-	.white { background: white; }
-	.muted { background: var(--surface); border-block: 1px solid var(--border); }
-	.sky { background: linear-gradient(#f0f9ff, white); border-block: 1px solid var(--border); }
-	.blue {
-		background:
-			radial-gradient(ellipse at top left, #22d3ee33, transparent 40%),
-			radial-gradient(ellipse at bottom right, #60a5fa33, transparent 45%),
-			linear-gradient(125deg, var(--navy), #0038a8, #0077b6);
-		color: white;
-	}
-</style>

@@ -13,18 +13,8 @@ interface Props {
 const { id, eyebrow, title, description, tone, align = 'center' } = Astro.props;
 ---
 
-<div class:list={['heading', align, { inverse: tone === 'light' }]}>
+<div class:list={['max-w-3xl', align === 'center' ? 'mx-auto mb-12 text-center' : 'mb-5']}>
 	{eyebrow && <Badge tone={tone} label>{eyebrow}</Badge>}
-	<h2 id={`${id}-title`}>{title}</h2>
-	{description && <p>{description}</p>}
+	<h2 id={`${id}-title`} class:list={[eyebrow && 'mt-4', tone === 'light' && 'text-[clamp(1.875rem,4vw,3rem)] text-white']}>{title}</h2>
+	{description && <p class:list={['mt-4 text-[clamp(1rem,1.5vw,1.125rem)]', tone === 'light' ? 'mx-auto max-w-[42rem] text-[#dbeafe]' : 'text-muted']}>{description}</p>}
 </div>
-
-<style>
-	.heading { max-width: 48rem; margin-block-end: 3rem; }
-	.center { margin-inline: auto; text-align: center; }
-	h2:not(:first-child) { margin-block-start: .65rem; }
-	p { margin-block-start: .9rem; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.125rem); }
-	.left { margin-block-end: 1.25rem; }
-	.inverse h2 { font-size: clamp(1.875rem, 4vw, 3rem); color: white; }
-	.inverse p { max-width: 42rem; margin-inline: auto; color: #dbeafe; }
-</style>

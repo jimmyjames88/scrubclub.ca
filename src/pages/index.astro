@@ -1,21 +1,22 @@
 ---
-import { BatteryLow, CircleCheck, ShieldCheck, Wrench } from '@lucide/astro';
+import { BatteryLow, CircleCheck, Star, Wrench } from '@lucide/astro';
 import Badge from '../components/Badge.astro';
 import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
 import Hero from '../components/Hero.astro';
 import PhoneIcon from '../components/PhoneIcon.astro';
+import ReviewCards from '../components/ReviewCards.astro';
 import Section from '../components/Section.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import { phone, services } from '../data/homepage';
+import { googleRating, phone, services } from '../data/homepage';
 import '../styles/global.css';
 
 const highlights = [
-	'100% Satisfaction Guaranteed', '$5M Commercial Liability Insurance',
-	'HEPA Filtration & Eco-Friendly Products', 'Same-Week Booking',
+	'Vetted & Insured Cleaners', 'Residential & Office Cleaning',
+	'Weekly & Biweekly Options', 'Free Quotes',
 ];
 const problems = [
 	{
@@ -39,27 +40,21 @@ const audiences = [
 		id: 'residential', tone: 'sky', badgeTone: 'blue', label: 'Homeowners', subtitle: 'Free your weekends',
 		photo: '/services/residential-banner.jpg', action: { href: '#deep-cleaning', label: 'Explore Residential Services', variant: 'primary' },
 		title: 'Reclaim Your Home Sanctuary',
-		text: 'Spend less of your weekend scrubbing bathrooms, vacuuming pet hair, and wiping down kitchen counters. Our crews help keep every room fresh with HEPA filtration and eco-friendly products.',
-		points: ['Deep kitchen & bathroom sanitization', 'HEPA vacuuming, mopping & baseboard detailing', 'Move-in, move-out & recurring home care'],
+		text: 'Spend less of your weekend scrubbing bathrooms, vacuuming pet hair, and wiping down kitchen counters. Choose a standard or deep clean based on what your home needs.',
+		points: ['Standard & deep cleaning', 'Weekly & biweekly options', 'Move-in & move-out cleaning'],
 	},
 	{
-		id: 'commercial', tone: 'blue', badgeTone: 'navy', label: 'Facility Managers', subtitle: 'Protect your brand image',
-		photo: '/services/commercial-banner.jpg', action: { href: '#quote', label: 'Request Facility Proposal', variant: 'navy' },
+		id: 'commercial', tone: 'blue', badgeTone: 'purple', label: 'Facility Managers', subtitle: 'Protect your brand image',
+		photo: '/services/commercial-banner.jpg', action: { href: '#quote', label: 'Explore Commercial Services', variant: 'navy' },
 		title: 'Flawless Corporate Presence',
-		text: 'Make a better first impression with a cleaning plan for your facility. We handle recurring janitorial service, high-touch surfaces, and busy shared spaces.',
-		points: ['Corporate offices, lobbies & medical clinics', 'High-touch surface & restroom sanitization', 'WCB coverage & $5M commercial liability insurance'],
+		text: 'Make a better first impression with a cleaning plan for your workplace. Ask us about office cleaning and janitorial maintenance.',
+		points: ['Office cleaning', 'Janitorial maintenance', 'Free quotes for your workplace'],
 	},
 ] as const;
-const stats = [
-	{ value: '1,850+', label: 'Calgary Interiors Cleaned', detail: 'Homes, condos & office parks' },
-	{ value: '100%', label: 'Re-Clean Guarantee', detail: 'Within 24 hours if needed' },
-	{ value: 'WCB', label: 'Alberta Coverage', detail: 'Vetted, insured & background-checked' },
-	{ value: 'HEPA', label: 'Eco-Friendly Cleaning', detail: 'Interior products and filtration' },
-];
 const steps = [
 	{ title: 'Request a Free Quote', text: 'Tell us about your space, your schedule, and what needs cleaning. We’ll confirm pricing before you book.' },
-	{ title: 'We Tackle The Grime', text: 'Our crew arrives with the equipment and products needed for your space, including HEPA filtration.' },
-	{ title: 'Enjoy Your Pristine Space', text: 'Come back to gleaming floors, fresh interiors, and a clean backed by our satisfaction guarantee.' },
+	{ title: 'We Tackle The Grime', text: 'A vetted, insured cleaner takes care of the cleaning you booked.' },
+	{ title: 'Enjoy Your Pristine Space', text: 'Enjoy a freshly cleaned home or office and spend the time you saved on what matters to you.' },
 ];
 const comparison = [
 	{
@@ -77,12 +72,22 @@ const comparison = [
 		description: 'Regular interior care keeps surfaces clean and makes your space more welcoming.',
 		points: [
 			['Spotless Interiors', 'Sparkling kitchens, clean restrooms, and gleaming floors.'],
-			['Less Dust', 'HEPA vacuums capture fine particles while we clean.'],
-			['Peace of Mind', 'Insured technicians and a cleaning plan that fits your schedule.'],
+			['Regular Upkeep', 'Routine cleaning helps keep everyday dust and buildup under control.'],
+			['Peace of Mind', 'Vetted, insured cleaners and a cleaning plan that fits your schedule.'],
 			['Effortless Pride', 'Walk into a home or office that’s ready for the day.'],
 		],
 	},
 ] as const;
+
+const problemTones = {
+	blue: '[--problem-accent:#0057b8] [--problem-ink:#0057b8] [--problem-tint:#eff6ff] [--problem-ring:#bfdbfe]',
+	amber: '[--problem-accent:#e6a32e] [--problem-ink:#935a05] [--problem-tint:#fffbeb] [--problem-ring:#fde68a]',
+	emerald: '[--problem-accent:#008964] [--problem-ink:#067357] [--problem-tint:#ecfdf5] [--problem-ring:#a7f3d0]',
+};
+const roomyCard = '[--card-padding:clamp(1.25rem,3vw,2rem)]';
+const cardCopy = 'mt-[.55rem] text-[.875rem] text-muted';
+const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
+const stepColors = ['bg-royal', 'bg-[#e6a32e]', 'bg-[#047857]'];
 ---
 
 <!doctype html>
@@ -93,49 +98,49 @@ const comparison = [
 		<meta name="description" content="Scrub Club provides residential and commercial cleaning in Calgary and the surrounding area. See our services and call for a free quote." />
 		<meta name="theme-color" content="#02a9ea" />
 		<title>Scrub Club | Residential &amp; Commercial Cleaning in Calgary</title>
-		<link rel="icon" type="image/png" href="/scrub-club-mark.png" />
+		<link rel="icon" type="image/png" href="/original-logo-house.png" />
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap" />
 	</head>
-	<body>
-		<a class="skip" href="#main">Skip to content</a>
-		<div class="site" id="top">
+	<body class="min-h-screen bg-[linear-gradient(180deg,#02a9ea,#0096e6_45%,#0080db)] p-[clamp(.75rem,2.3vw,2rem)] max-sm:pb-[calc(6rem+env(safe-area-inset-bottom))]">
+		<a class="fixed top-3 left-3 z-4 -translate-y-[calc(100%+1rem)] rounded-lg bg-white px-4 py-[.65rem] underline focus:translate-y-0" href="#main">Skip to content</a>
+		<div class="site mx-auto max-w-site overflow-clip rounded-[clamp(1.25rem,3vw,2.25rem)] border border-white/40 bg-white shadow-[0_25px_60px_-15px_#00307873]" id="top">
 			<SiteHeader />
 			<main id="main" tabindex="-1">
 				<Hero />
-				<ul class="highlights" aria-label="Scrub Club highlights">
-					{highlights.map((highlight) => <li><span aria-hidden="true">✓</span>{highlight}</li>)}
+				<ul class="highlights flex flex-wrap justify-center gap-x-8 gap-y-3 bg-navy px-5 py-4 text-[.8125rem] font-bold text-white" aria-label="Scrub Club highlights">
+					{highlights.map((highlight) => <li class="flex items-center gap-2"><span class="inline-grid size-[1.2rem] place-items-center rounded-full bg-[#34d399] text-navy" aria-hidden="true">✓</span>{highlight}</li>)}
 				</ul>
 
 				<Section id="problem">
 					<SectionHeading id="problem" eyebrow="The Common Struggle" tone="red"
 						title="You Want A Pristine Space, But Keeping Up Is Overwhelming"
 						description="Between long workdays, family commitments, and running commercial facilities, deep cleaning can slip through the cracks. It shouldn’t cost you your weekends or your professional pride." />
-					<div class="grid thirds">
+					<div class="grid gap-6 min-[44rem]:grid-cols-3">
 						{problems.map(({ Icon, tone, label, subtitle, title, text, points }) => (
-							<Card class={`problem-card problem-${tone}`}>
-								<div class="problem-meta">
-									<div><strong>{label}</strong><span>{subtitle}</span></div>
-									<span class="problem-icon" aria-hidden="true"><Icon size={16} /></span>
+							<Card class={`problem-card relative flex flex-col overflow-clip before:absolute before:inset-x-0 before:top-0 before:h-1.25 before:bg-(--problem-accent) ${problemTones[tone]}`}>
+								<div class="mb-[1.125rem] flex items-start justify-between gap-3 text-[.6875rem] leading-[1.4] text-muted uppercase">
+									<div><strong class="block tracking-[.075em] text-(--problem-ink)">{label}</strong><span>{subtitle}</span></div>
+									<span class="grid size-7 flex-none place-items-center rounded-full border border-(--problem-ring) bg-(--problem-tint) text-(--problem-ink)" aria-hidden="true"><Icon size={16} /></span>
 								</div>
 								<h3>{title}</h3>
-								<p>{text}</p>
-								<ul class="problem-points">
+								<p class:list={[cardCopy, 'mb-5']}>{text}</p>
+								<ul class="mt-auto grid list-disc gap-1 border-t border-line pt-3 pl-[1em] text-[.75rem] text-muted marker:text-(--problem-accent)">
 									{points.map((point) => <li>{point}</li>)}
 								</ul>
 							</Card>
 						))}
 					</div>
-					<div class="grid halves audiences">
+					<div class="mt-[clamp(2rem,5vw,4rem)] grid gap-6 min-[44rem]:grid-cols-2">
 						{audiences.map(({ id, tone, badgeTone, label, subtitle, title, text, points, photo, action }) => (
-							<Card id={id} tone={tone} class="roomy audience">
-								<img class="audience-photo" src={photo} alt="" width="304" height="111" loading="lazy" decoding="async" />
-								<div class="audience-label"><Badge tone={badgeTone} label>{label}</Badge><span>{subtitle}</span></div>
+							<Card id={id} tone={tone} class={`flex flex-col ${roomyCard}`}>
+								<img class="mb-5 block aspect-[2.58] h-auto w-full rounded-2xl object-cover" src={photo} alt="" width="304" height="111" loading="lazy" decoding="async" />
+								<div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-[.4rem] text-[.8125rem] font-bold text-muted"><Badge tone={badgeTone} label>{label}</Badge><span>{subtitle}</span></div>
 								<h3>{title}</h3>
-								<p>{text}</p>
-								<ul class="check-list">
-									{points.map((point) => <li><span aria-hidden="true">✓</span>{point}</li>)}
+								<p class={cardCopy}>{text}</p>
+								<ul class:list={[checkList, 'mb-5']}>
+									{points.map((point) => <li class="flex gap-[.55rem]"><span class="font-extrabold text-royal" aria-hidden="true">✓</span>{point}</li>)}
 								</ul>
-								<div class="audience-action">
+								<div class="mt-auto grid border-t border-line pt-3.5">
 									<Button href={action.href} variant={action.variant} size="small">{action.label} <span aria-hidden="true">→</span></Button>
 								</div>
 							</Card>
@@ -144,53 +149,53 @@ const comparison = [
 				</Section>
 
 				<Section id="why-scrubclub" tone="muted">
-					<div class="grid guide">
-						<div>
-							<SectionHeading id="why-scrubclub" eyebrow="Your Trusted Guide" tone="blue" align="left"
-								title="Meet Your Clean Team: Calgary’s Trusted Interior Sanitization Experts" />
-							<p>We know what it feels like to pour your energy into your company or home, only to walk inside and see dust bunnies, smudged counters, and dull floors.</p>
-							<p>Scrub Club brings professional interior cleaning standards and the care of a neighbourhood team. We don’t cut corners; we scrub them.</p>
-							<div class="proof">
-								<span><strong>★ 4.9</strong> 320+ Verified Reviews</span>
-								<span><strong>$5M</strong> Commercial Coverage</span>
-							</div>
+					<div class="grid items-center gap-8 min-[62rem]:grid-cols-[3fr_2fr] min-[62rem]:gap-12">
+						<div class="max-[62rem]:text-center">
+							<SectionHeading id="why-scrubclub" eyebrow="Your Trusted Partner" tone="blue" align="left"
+								title="Why Calgary Chooses Scrub Club" />
+							<p class="mt-4 text-muted">We know what it feels like to pour your energy into your company or home, only to walk inside and see dust bunnies, smudged counters, and dull floors.</p>
+							<p class="mt-4 text-muted">Scrub Club brings professional interior cleaning standards and the care of a neighbourhood team. We don’t cut corners; we scrub them.</p>
+							<Card class="mt-6 max-w-md text-left [--card-padding:clamp(1rem,3vw,1.5rem)] max-[62rem]:mx-auto">
+								<div class="flex flex-wrap items-center justify-between gap-3">
+									<p class="text-sm font-bold text-navy"><strong class="text-4xl font-extrabold">{googleRating}</strong> / 5</p>
+									<div class="text-right">
+										<div class="mb-1 flex justify-end gap-1 text-sky-text" aria-hidden="true">
+											{Array.from({ length: 5 }, () => <Star class="fill-current" size={16} />)}
+										</div>
+										<p class="text-[.625rem] font-bold tracking-wide text-muted uppercase">Google Rating</p>
+									</div>
+								</div>
+								<div class="mt-4 grid grid-cols-2 gap-3">
+									<p class="rounded-lg bg-surface px-3 py-2 text-xs text-muted"><strong class="block text-sm text-navy">Vetted &amp; Insured</strong> Cleaners</p>
+									<p class="rounded-lg bg-surface px-3 py-2 text-xs text-muted"><strong class="block text-sm text-navy">Free Quotes</strong> Homes &amp; offices</p>
+								</div>
+							</Card>
 						</div>
-						<div class="grid guide-visual">
-							<img src="/clean-team.jpg" alt="A cleaner wiping a kitchen countertop" width="398" height="180" loading="lazy" decoding="async" />
-							<div class="grid stats">
-								{stats.map(({ value, label, detail }) => (
-									<Card>
-										<strong>{value}</strong>
-										<b>{label}</b>
-										<span>{detail}</span>
-									</Card>
-								))}
-							</div>
-						</div>
+						<ReviewCards />
 					</div>
 				</Section>
 
 				<Section id="how-it-works">
 					<SectionHeading id="how-it-works" eyebrow="Effortless Process" title="Getting Spotless Is As Easy As 1-2-3"
 						description="Tell us what you need cleaned, confirm a time that works for you, and leave the rest to us." />
-					<ol class="grid thirds steps">
+					<ol class="grid gap-6 text-center min-[44rem]:grid-cols-3">
 						{steps.map(({ title, text }, index) => (
 							<li>
-								<Card tone="muted">
-									<span class="number" aria-hidden="true">{index + 1}</span>
+								<Card tone="muted" class="h-full">
+									<span class:list={['mx-auto mb-[1.35rem] grid size-16 place-items-center rounded-2xl text-[1.5rem] font-extrabold text-white shadow-[0_6px_12px_#0f172a26]', stepColors[index]]} aria-hidden="true">{index + 1}</span>
 									<h3>{title}</h3>
-									<p>{text}</p>
+									<p class={cardCopy}>{text}</p>
 								</Card>
 							</li>
 						))}
 					</ol>
-					<div class="center-action"><Button href="#quote">Get Your Free Estimate</Button></div>
+					<div class="mt-12 text-center"><Button href="#quote">Get Your Free Estimate</Button></div>
 				</Section>
 
 				<Section id="services" tone="sky">
 					<SectionHeading id="services" eyebrow="Comprehensive Solutions" tone="cyan" title="Engineered For Spotless Interiors"
-						description="From family homes to multi-storey commercial buildings, find the right service for your space and see starting prices below." />
-					<div class="grid service-grid" id="rates">
+						description="Explore cleaning options for your home or office and ask us for a free quote." />
+					<div class="grid gap-6 min-[44rem]:grid-cols-2 min-[75rem]:grid-cols-3">
 						{services.map((service) => <ServiceCard service={service} />)}
 					</div>
 				</Section>
@@ -198,13 +203,13 @@ const comparison = [
 				<Section id="standard">
 					<SectionHeading id="standard" eyebrow="Clear Contrast" tone="slate" title="The Cost of Inaction vs. The Scrub Club Standard"
 						description="Here’s the difference regular professional cleaning makes." />
-					<div class="grid halves">
+					<div class="grid gap-6 min-[44rem]:grid-cols-2">
 						{comparison.map(({ tone, icon, title, description, points }) => (
-							<Card tone={tone} class="roomy comparison">
-								<h3><span aria-hidden="true">{icon}</span> {title}</h3>
-								<p>{description}</p>
-								<ul class="check-list">
-									{points.map(([label, point]) => <li><span aria-hidden="true">•</span><div><strong>{label}:</strong> {point}</div></li>)}
+							<Card tone={tone} class={roomyCard}>
+								<h3 class={tone === 'red' ? 'text-[#991b1b]' : 'text-[#065f46]'}><span aria-hidden="true">{icon}</span> {title}</h3>
+								<p class={cardCopy}>{description}</p>
+								<ul class={checkList}>
+									{points.map(([label, point]) => <li class="flex gap-[.55rem]"><span class:list={['font-extrabold', tone === 'red' ? 'text-[#991b1b]' : 'text-[#065f46]']} aria-hidden="true">•</span><div><strong>{label}:</strong> {point}</div></li>)}
 								</ul>
 							</Card>
 						))}
@@ -214,9 +219,8 @@ const comparison = [
 				<Section id="quote" tone="blue">
 					<SectionHeading id="quote" tone="light" title="Ready To Experience The Scrub Club Difference?"
 						description="Call for a free estimate and find an available date for your home or business." />
-					<div class="quote-actions">
+					<div class="text-center">
 						<Button href={phone.href} variant="cyan"><PhoneIcon /> Call {phone.label} for a Quote</Button>
-						<p class="promise"><ShieldCheck class="promise-icon" size={20} aria-hidden="true" /><span><strong>Our Satisfaction Guarantee:</strong> If we miss a spot, we’ll return to re-clean it within 24 hours at no extra charge.</span></p>
 					</div>
 				</Section>
 			</main>
@@ -224,77 +228,3 @@ const comparison = [
 		</div>
 	</body>
 </html>
-
-<style>
-	.grid { display: grid; gap: 1.5rem; }
-	.highlights {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: .75rem 2rem;
-		list-style: none;
-		margin: 0;
-		padding: 1rem 1.25rem;
-		background: var(--navy);
-		color: white;
-		font-size: .8125rem;
-		font-weight: 700;
-	}
-	.highlights li { display: flex; align-items: center; gap: .5rem; }
-	.highlights span { display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: 50%; color: var(--navy); background: #34d399; }
-	.grid p { color: var(--muted); margin-block-start: .55rem; font-size: .875rem; }
-	.problem-card { position: relative; display: flex; flex-direction: column; overflow: clip; }
-	.problem-card::before { content: ''; position: absolute; inset: 0 0 auto; height: .3125rem; background: var(--problem-accent); }
-	.problem-blue { --problem-accent: #0057b8; --problem-ink: #0057b8; --problem-tint: #eff6ff; --problem-ring: #bfdbfe; }
-	.problem-amber { --problem-accent: #e6a32e; --problem-ink: #935a05; --problem-tint: #fffbeb; --problem-ring: #fde68a; }
-	.problem-emerald { --problem-accent: #008964; --problem-ink: #067357; --problem-tint: #ecfdf5; --problem-ring: #a7f3d0; }
-	.problem-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; margin-block-end: 1.125rem; color: var(--muted); font-size: .6875rem; line-height: 1.4; text-transform: uppercase; }
-	.problem-meta strong { display: block; color: var(--problem-ink); letter-spacing: .075em; }
-	.problem-icon { display: grid; flex: none; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--problem-ring); border-radius: 50%; background: var(--problem-tint); color: var(--problem-ink); }
-	.problem-card p { margin-block-end: 1.25rem; }
-	.problem-points { display: grid; gap: .25rem; margin: auto 0 0; border-block-start: 1px solid var(--border); padding: .75rem 0 0 1em; color: var(--muted); font-size: .75rem; }
-	.problem-points li::marker { color: var(--problem-accent); }
-	.audiences { margin-block-start: clamp(2rem, 5vw, 4rem); }
-	.audience { display: flex; flex-direction: column; }
-	.audience-photo { display: block; width: 100%; height: auto; aspect-ratio: 2.58; object-fit: cover; border-radius: 1rem; margin-block-end: 1.25rem; }
-	.roomy { --card-padding: clamp(1.25rem, 3vw, 2rem); }
-	.audience-label { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin-block-end: 1rem; font-size: .8125rem; font-weight: 700; color: var(--muted); }
-	.audience .check-list { margin-block-end: 1.25rem; }
-	.audience-action { display: grid; margin-block-start: auto; border-block-start: 1px solid var(--border); padding-block-start: .875rem; }
-	.check-list { display: grid; gap: .65rem; margin: 1.25rem 0 0; padding: 0; list-style: none; font-size: .875rem; }
-	.check-list li { display: flex; gap: .55rem; }
-	.check-list li > span { color: var(--royal); font-weight: 800; }
-	.guide { align-items: center; gap: 2rem; }
-	.guide p { margin-block-start: 1rem; font-size: 1rem; }
-	.guide-visual { gap: .75rem; }
-	.guide-visual img { display: block; width: 100%; height: auto; border-radius: 1rem; box-shadow: 0 1px 3px #0f172a26; }
-	.proof { display: flex; flex-wrap: wrap; gap: .625rem; margin-block-start: 1.5rem; }
-	.proof span { background: white; border: 1px solid var(--border); border-radius: .75rem; padding: .5rem .75rem; color: var(--muted); font-size: .75rem; font-weight: 700; }
-	.proof strong { color: var(--royal); margin-inline-end: .25rem; }
-	.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; text-align: center; --card-padding: clamp(.65rem, 2vw, 1.5rem); }
-	.stats strong { display: block; color: var(--royal); font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 800; }
-	.stats > :nth-child(2) strong { color: #047857; }
-	.stats > :nth-child(3) strong { color: #0e7490; }
-	.stats > :nth-child(4) strong { color: #7e22ce; }
-	.stats b, .stats span { display: block; font-size: .8125rem; }
-	.stats span { margin-block-start: .25rem; color: var(--muted); font-size: .75rem; }
-	.steps { margin: 0; padding: 0; list-style: none; text-align: center; }
-	.steps li > div { height: 100%; }
-	.number { display: grid; place-items: center; width: 4rem; height: 4rem; margin: 0 auto 1.35rem; border-radius: 1rem; color: white; background: var(--royal); font-size: 1.5rem; font-weight: 800; box-shadow: 0 6px 12px #0f172a26; }
-	.steps li:nth-child(2) .number { background: #e6a32e; }
-	.steps li:nth-child(3) .number { background: #047857; }
-	.center-action { text-align: center; margin-block-start: 3rem; }
-	.comparison.red h3, .comparison.red li > span { color: #991b1b; }
-	.comparison.emerald h3, .comparison.emerald li > span { color: #065f46; }
-	.quote-actions { text-align: center; }
-	.promise { display: flex; align-items: center; gap: .75rem; max-width: 46rem; margin: 1.75rem auto 0; padding: .85rem 1rem; border: 1px solid #ffffff3d; border-radius: 1rem; background: #ffffff1a; font-size: .875rem; }
-	.promise-icon { flex: none; }
-	@media (min-width: 44rem) {
-		.halves, .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-	}
-	@media (min-width: 62rem) {
-		.guide { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
-		.service-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-	}
-</style>

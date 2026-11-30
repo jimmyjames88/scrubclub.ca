@@ -7,27 +7,17 @@ interface Props {
 	service: (typeof services)[number];
 }
 
-const { id, name, icon: Icon, tone, badge, rate, description, photo } = Astro.props.service;
+const { id, name, icon: Icon, tone, badge, description, photo } = Astro.props.service;
 ---
 
-<Card id={id} class="service">
-	<img src={photo} alt="" width="298" height="140" loading="lazy" decoding="async" />
-	<div class="content">
-		<div class="label"><Icon class="service-icon" size={24} aria-hidden="true" /><Badge tone={tone}>{badge}</Badge></div>
+<Card id={id} class="service flex flex-col overflow-clip [--card-padding:0]">
+	<img class="block aspect-[298/140] h-auto w-full bg-surface object-cover" src={photo} alt="" width="298" height="140" loading="lazy" decoding="async" />
+	<div class="flex flex-1 flex-col p-6">
+		<div class="mb-[.85rem] flex flex-wrap items-center justify-between gap-2"><Icon class="text-royal" size={24} aria-hidden="true" /><Badge tone={tone}>{badge}</Badge></div>
 		<h3>{name}</h3>
-		<p>{description}</p>
-		<div class="rate"><strong>{rate}</strong><a href="#quote" aria-label={`Get a quote for ${name}`}>Get a Quote <span aria-hidden="true">→</span></a></div>
+		<p class="mt-[.55rem] mb-4 text-[.875rem] text-muted">{description}</p>
+		<div class="mt-auto border-t border-line pt-[.85rem] text-[.8125rem]">
+			<a class="font-extrabold text-royal underline underline-offset-[.15em]" href="#quote" aria-label={`Get a quote for ${name}`}>Get a Quote <span aria-hidden="true">→</span></a>
+		</div>
 	</div>
 </Card>
-
-<style>
-	.service { --card-padding: 0; display: flex; flex-direction: column; overflow: clip; }
-	img { display: block; width: 100%; height: auto; aspect-ratio: 298 / 140; object-fit: cover; background: var(--surface); }
-	.content { flex: 1; display: flex; flex-direction: column; padding: 1.5rem; }
-	.label, .rate { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
-	.label { margin-block-end: .85rem; }
-	.service-icon { color: var(--royal); }
-	p { margin-block: .55rem 1rem; color: var(--muted); font-size: .875rem; }
-	.rate { margin-block-start: auto; border-block-start: 1px solid var(--border); padding-block-start: .85rem; font-size: .8125rem; color: var(--muted); }
-	.rate a { color: var(--royal); font-weight: 800; text-underline-offset: .15em; }
-</style>

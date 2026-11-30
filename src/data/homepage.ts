@@ -1,6 +1,8 @@
-import { BrushCleaning, BuildingComplex, Hammer, House, Package, Sparkles } from '@lucide/astro';
+import { BrushCleaning, BuildingComplex, House, KeyRound, Package, Sparkles } from '@lucide/astro';
 
 export const phone = { label: '(587) 333-6540', href: 'tel:+15873336540' };
+export const googleRating = '4.8';
+export const serviceAreas = ['Calgary', 'Airdrie', 'Chestermere', 'Cochrane', 'Okotoks'];
 
 export const links = [
 	['residential', 'Residential'],
@@ -8,38 +10,38 @@ export const links = [
 	['why-scrubclub', 'Why Us'],
 	['how-it-works', 'How It Works'],
 	['services', 'Services'],
-	['service-area', 'Service Area'],
+	['contact', 'Contact']
 ] as const;
 
 export const services = [
 	{
-		id: 'deep-cleaning', name: 'Residential Deep Cleaning', icon: BrushCleaning, tone: 'sky', badge: 'HEPA Sanitized', rate: 'From $179',
+		id: 'deep-cleaning', name: 'Residential Deep Cleaning', icon: BrushCleaning, tone: 'sky', badge: 'Extra Detail',
 		photo: '/services/residential-interior.jpg',
-		description: 'Top-to-bottom interior detailing including kitchen degreasing, bathroom disinfection, baseboard scrubbing, and HEPA vacuuming.',
+		description: 'Everything in a standard home clean, with extra attention to areas that need a more thorough clean.',
 	},
 	{
-		id: 'recurring-cleaning', name: 'Recurring Home Cleaning', icon: House, tone: 'blue', badge: 'Weekly / Bi-Weekly', rate: 'From $139',
+		id: 'recurring-cleaning', name: 'Recurring Home Cleaning', icon: House, tone: 'blue', badge: 'Weekly / Biweekly',
 		photo: '/services/home-cleaning.jpg',
-		description: 'Consistent upkeep for busy households, with a familiar team, eco-friendly products, and spotless rooms every visit.',
+		description: 'Regular maintenance cleaning to help keep your home clean and tidy.',
 	},
 	{
-		id: 'office-cleaning', name: 'Commercial Office & Janitorial', icon: BuildingComplex, tone: 'purple', badge: 'Commercial Facility', rate: 'Custom Sq. Ft. Rates',
+		id: 'office-cleaning', name: 'Commercial Office & Janitorial', icon: BuildingComplex, tone: 'purple', badge: 'Commercial Cleaning',
 		photo: '/services/commercial-office.jpg',
-		description: 'Tailored office cleaning, workstation dusting, lobby floor care, breakroom hygiene, and high-touch disinfection.',
+		description: 'Office cleaning and janitorial maintenance to help keep your workplace tidy and presentable.',
 	},
 	{
-		id: 'move-cleaning', name: 'Move-In / Move-Out Detailing', icon: Package, tone: 'emerald', badge: 'Turnkey Ready', rate: 'From $249',
+		id: 'move-cleaning', name: 'Move-In / Move-Out Cleaning', icon: Package, tone: 'emerald', badge: 'Moving Day',
 		photo: '/services/bathroom-detailing.jpg',
-		description: 'A complete empty-home reset, including the inside of cabinets, drawers, appliances, and closets, plus full floor sanitization.',
+		description: 'Cleaning for your home before you move in or after you move out.',
 	},
 	{
-		id: 'post-construction', name: 'Post-Construction Interior Clean', icon: Hammer, tone: 'amber', badge: 'Fine Dust Removal', rate: 'Custom Quote',
-		photo: '/services/bathroom-detailing.jpg',
-		description: 'Multi-stage HEPA fine-dust extraction, adhesive and paint-speck removal, and a final interior polish after construction or renovation.',
+		id: 'short-term-rental-cleaning', name: 'Short-Term Rental Cleaning', icon: KeyRound, tone: 'amber', badge: 'For Hosts',
+		photo: '/services/residential-banner.jpg',
+		description: 'Turnover cleaning between guest stays to get your short-term rental ready for the next arrival.',
 	},
 	{
-		id: 'membership', name: 'Scrub Club Membership', icon: Sparkles, tone: 'cyan', badge: 'Scheduled Recurring', rate: 'Save 20% Annually',
+		id: 'membership', name: 'Scrub Club Membership', icon: Sparkles, tone: 'cyan', badge: 'Scheduled Cleaning',
 		photo: '/services/home-cleaning.jpg',
-		description: 'Monthly or quarterly interior maintenance plans with locked-in pricing, seasonal deep-clean add-ons, and priority booking.',
+		description: 'Ask about membership options for regular home cleaning and find a schedule that works for you.',
 	},
 ] as const;
