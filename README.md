@@ -17,7 +17,11 @@ The production build is written to `dist/`.
 ## Updating the site
 
 - `src/pages/index.astro` assembles the homepage and its marketing sections.
+- The homepage uses the animated `src/components/Hero.astro`. To switch to the photo hero, point the homepage’s `Hero` import to `src/components/PhotoHero.astro`.
 - `src/components/` contains the reusable `Section`, `SectionHeading`, `Button`, `Badge`, and `Card` components, along with the site header, footer, and illustrated hero. `Section` and `SectionHeading` should use the same `id` so the section has an accessible heading. Use the optional `eyebrow` prop to show a badge above the title.
+- `Button` supports `primary`, `navy`, `cyan`, `purple`, and `outline` variants. The commercial proposal link uses `variant="purple"`.
 - Import Lucide icons as named Astro components from `@lucide/astro`. Hide decorative icons from assistive technology when adjacent text already conveys their meaning.
-- `src/styles/global.css` defines the shared colour palette and page shell. `src/data/homepage.ts` owns the phone number, navigation links, service descriptions, rates, and service card photo paths. The photos in `public/services/` and the Why Scrub Club photo at `public/clean-team.jpg` are cropped from the supplied mockups.
-- The quote flow uses phone links; the site does not collect inquiries or support online booking. Confirm the concept’s published rates, reviews, guarantees, hours, and coverage with the business before deploying.
+- Tailwind CSS runs through Astro’s Vite plugin. `src/styles/global.css` defines the theme tokens and base typography; use Tailwind utilities in the Astro templates for layout and styling. Keep variant classes as complete strings so Tailwind can detect them. The illustrated hero’s custom animation keyframes live in `src/components/HeroArt.astro`.
+- `src/data/homepage.ts` owns the phone number, Google rating, service areas, navigation links, and service card content. The photos in `public/services/` and the alternate hero photo at `public/clean-team.jpg` are cropped from the supplied mockups.
+- The quote flow uses phone links; the site does not collect inquiries or support online booking. Confirm any rates, policy terms, or coverage claims with the business before adding them.
+- `src/components/ReviewCards.astro` displays summaries of the customer stories published on the original Scrub Club homepage in the Why Scrub Club section. Keep the summaries attributed and avoid adding individual star ratings or verification badges without a source.
