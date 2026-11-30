@@ -1,0 +1,76 @@
+---
+import Brand from './Brand.astro';
+import Button from './Button.astro';
+import PhoneIcon from './PhoneIcon.astro';
+import { links, phone } from '../data/homepage';
+---
+
+<header>
+	<Brand />
+	<nav class="desktop" aria-label="Main navigation">
+		{links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+	</nav>
+	<div class="actions">
+		<a class="phone" href={phone.href}><PhoneIcon /> {phone.label}</a>
+		<div class="header-cta"><Button href="#quote" variant="cyan" size="small">Get a Free Quote</Button></div>
+		<details>
+			<summary>Menu</summary>
+			<nav aria-label="Mobile navigation">
+				{links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+				<a href="#quote">Get a Free Quote</a>
+			</nav>
+		</details>
+	</div>
+</header>
+
+<script>
+	const menu = document.querySelector<HTMLDetailsElement>('header details');
+	menu?.addEventListener('click', (event) => {
+		if (event.target instanceof HTMLAnchorElement) menu.open = false;
+	});
+	menu?.addEventListener('keydown', (event) => {
+		if (event.key === 'Escape' && menu.open) {
+			menu.open = false;
+			menu.querySelector('summary')?.focus();
+		}
+	});
+</script>
+
+<style>
+	header {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 1rem clamp(1rem, 3vw, 2.5rem);
+		background: white;
+		border-block-end: 1px solid var(--border);
+	}
+	.desktop, .phone, .header-cta { display: none; }
+	.actions, .phone { align-items: center; gap: .75rem; }
+	.actions { display: flex; }
+	a { text-decoration: none; }
+	nav a { font-size: .875rem; font-weight: 700; color: var(--muted); }
+	a:hover { color: var(--royal); }
+	.phone { color: var(--ink); font-size: .875rem; font-weight: 800; white-space: nowrap; }
+	summary { cursor: pointer; color: var(--navy); font-size: .875rem; font-weight: 800; padding: .5rem; white-space: nowrap; }
+	details nav {
+		position: absolute;
+		inset: 100% 0 auto;
+		display: grid;
+		gap: .25rem;
+		padding: .75rem 1rem;
+		background: white;
+		box-shadow: 0 12px 20px #0f172a24;
+	}
+	details a { padding: .5rem; }
+	@media (min-width: 40rem) {
+		.phone, .header-cta { display: inline-flex; }
+	}
+	@media (min-width: 74rem) {
+		.desktop { display: flex; align-items: center; gap: clamp(.9rem, 1.6vw, 1.65rem); }
+		details { display: none; }
+	}
+</style>

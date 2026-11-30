@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+	tone?: 'white' | 'muted' | 'sky' | 'blue' | 'red' | 'emerald';
+}
+const { tone = 'white', class: className, ...attrs } = Astro.props;
+---
+
+<div {...attrs} class:list={['card', tone, className]}>
+	<slot />
+</div>
+
+<style>
+	.card {
+		background: white;
+		border: 1px solid var(--border);
+		border-radius: 1rem;
+		padding: var(--card-padding, 1.5rem);
+		box-shadow: 0 1px 2px #0f172a0a;
+	}
+	.muted { background: var(--surface); }
+	.sky { background: linear-gradient(135deg, #f0f9ff, white); border-color: #e0f2fe; }
+	.blue { background: linear-gradient(135deg, var(--surface), #eff6ff); }
+	.red { background: #fff7f7; border-color: #fecaca; }
+	.emerald { background: #f0fdf7; border-color: #a7f3d0; }
+</style>

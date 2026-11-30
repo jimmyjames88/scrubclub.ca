@@ -1,0 +1,574 @@
+<div class="clouds" aria-hidden="true">
+<!-- Cloud 1: Elongated cumulus with soft trailing edges (depth 0.58) -->
+<div class="cloud" data-speed="0.58">
+<div class="cloud-drift-1">
+<svg viewBox="0 0 160 70">
+<path d="M12,52 C8,45 10,34 19,30 C23,17 38,9 52,14 C60,6 74,4 84,10 C93,4 107,5 115,12 C127,11 138,20 140,31 C149,33 155,42 150,51 C144,57 132,56 120,55 C100,56 70,55 45,56 C30,57 18,57 12,52 Z" fill="url(#cloudGrad1)"></path>
+</svg>
+</div>
+</div>
+<!-- Cloud 2: Fluffy multi-lobed billowy cloud with layered contour (depth 0.32) -->
+<div class="cloud" data-speed="0.32">
+<div class="cloud-drift-2">
+<svg viewBox="0 0 170 80">
+<defs>
+<linearGradient id="cloudGrad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#bae6fd" stop-opacity="0.9"></stop>
+<stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.7"></stop>
+</linearGradient>
+<linearGradient id="cloudGrad2" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"></stop>
+<stop offset="100%" stop-color="#bae6fd" stop-opacity="0.75"></stop>
+</linearGradient>
+</defs>
+<path d="M25,62 C15,62 8,53 10,43 C12,33 22,27 30,28 C34,16 47,8 61,12 C71,3 87,3 97,11 C109,7 122,12 127,23 C138,22 148,30 149,41 C157,44 162,53 157,61 C152,67 140,65 130,64 C100,64 60,63 25,62 Z" fill="url(#cloudGrad2)"></path>
+</svg>
+</div>
+</div>
+<!-- Cloud 3: Compact whimsical cartoon cloud (depth 0.44) -->
+<div class="cloud" data-speed="0.44">
+<div class="cloud-drift-3">
+<svg viewBox="0 0 120 60">
+<path d="M15,48 C7,48 4,39 8,32 C7,23 16,16 25,18 C30,9 43,8 50,15 C58,11 68,14 71,22 C79,21 86,27 86,35 C92,37 96,44 91,50 C86,54 75,51 65,50 C50,50 30,49 15,48 Z" fill="#bae6fd" opacity="0.75"></path>
+</svg>
+</div>
+</div>
+<!-- Cloud 4: Sweeping aerodynamic drift cloud (depth 0.65) -->
+<div class="cloud" data-speed="0.65">
+<div class="cloud-drift-4">
+<svg viewBox="0 0 150 55">
+<path d="M10,42 C18,34 32,32 42,34 C48,22 62,16 75,20 C85,12 100,14 108,22 C120,20 134,26 138,36 C144,38 147,44 142,48 C135,52 118,48 100,47 C75,46 40,46 10,42 Z" fill="#bae6fd" opacity="0.65"></path>
+</svg>
+</div>
+</div>
+<!-- Cloud 5: Staggered twin-puff cloud cluster (depth 0.48) -->
+<div class="cloud" data-speed="0.48">
+<div class="cloud-drift-1">
+<svg viewBox="0 0 140 65">
+<path d="M18,53 C9,53 4,44 8,36 C11,27 21,22 29,25 C35,14 49,11 58,19 C68,12 82,14 88,24 C97,22 106,29 107,37 C114,39 119,47 114,54 C108,60 95,56 80,55 C60,55 35,54 18,53 Z" fill="#e0f2fe" opacity="0.85"></path>
+</svg>
+</div>
+</div>
+<!-- Cloud 6: High-altitude light cirrus-style layered puff (depth 0.22) -->
+<div class="cloud" data-speed="0.22">
+<div class="cloud-drift-2">
+<svg viewBox="0 0 180 50">
+<path d="M10,38 C25,28 48,27 65,30 C75,20 95,18 112,23 C125,16 145,19 155,27 C168,26 178,32 175,40 C170,44 150,42 130,41 C95,40 50,41 10,38 Z" fill="#bae6fd" opacity="0.5"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- BEGIN: HeroCenterTypography -->
+
+<slot />
+
+<svg class="cityscape" aria-hidden="true" viewBox="0 0 1440 480" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<!-- Sky/Base gradients -->
+<linearGradient id="groundGrad" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#38bdf8"></stop>
+<stop offset="100%" stop-color="#0284c7"></stop>
+</linearGradient>
+</defs>
+<!-- PARALLAX LAYER A: DISTANT SKYLINE & SILHOUETTES (speed 0.18) -->
+<g class="parallax-building-distant parallax-layer" data-speed="0.18" opacity="0.45">
+<path d="M-20,310 Q80,240 220,290 T480,280 L480,480 L-20,480 Z" fill="#b9e6fe"></path>
+<rect fill="#bae6fd" height="400" width="80" x="980" y="80"></rect>
+<rect fill="#93c5fd" height="440" width="110" x="1080" y="40"></rect>
+<rect fill="#bae6fd" height="380" width="90" x="1220" y="100"></rect>
+<polygon fill="#60a5fa" points="1135,10 1125,40 1145,40"></polygon>
+</g>
+<!-- PARALLAX LAYER B: MIDGROUND RESIDENTIAL & COMMERCIAL (speed 0.32) -->
+<g class="parallax-building-midground parallax-layer" data-speed="0.32" id="midground-structures">
+<!-- LEFT SIDE: RESIDENTIAL NEIGHBORHOOD -->
+<g id="residential-side">
+<!-- House 1: Distant Cottage -->
+<polygon fill="#0284c7" points="70,190 20,240 120,240"></polygon>
+<rect fill="#38bdf8" height="130" width="90" x="25" y="240"></rect>
+<rect class="window-glow" fill="#e0f2fe" height="30" width="22" x="45" y="255"></rect>
+<rect class="window-glow" fill="#e0f2fe" height="30" width="22" x="75" y="255"></rect>
+<rect fill="#0369a1" height="60" width="24" x="58" y="310"></rect>
+<!-- House 2: Main 2-Story Suburban Home -->
+<rect fill="#0369a1" height="50" width="22" x="100" y="140"></rect>
+<polygon fill="#0369a1" points="190,130 90,210 290,210"></polygon>
+<rect fill="#0ea5e9" height="160" width="160" x="110" y="210"></rect>
+<!-- Window grids on House 2 with soft glow -->
+<g class="window-glow">
+<rect fill="#ffffff" height="45" rx="3" width="35" x="130" y="225"></rect>
+<line stroke="#0ea5e9" stroke-width="2.5" x1="147.5" x2="147.5" y1="225" y2="270"></line>
+<line stroke="#0ea5e9" stroke-width="2.5" x1="130" x2="165" y1="247.5" y2="247.5"></line>
+<rect fill="#ffffff" height="45" rx="3" width="35" x="205" y="225"></rect>
+<line stroke="#0ea5e9" stroke-width="2.5" x1="222.5" x2="222.5" y1="225" y2="270"></line>
+<line stroke="#0ea5e9" stroke-width="2.5" x1="205" x2="240" y1="247.5" y2="247.5"></line>
+</g>
+<!-- Garage / Front Entry of House 2 -->
+<rect fill="#ffffff" height="70" width="55" x="130" y="300"></rect>
+<line stroke="#38bdf8" stroke-width="2" x1="130" x2="185" y1="315" y2="315"></line>
+<line stroke="#38bdf8" stroke-width="2" x1="130" x2="185" y1="330" y2="330"></line>
+<line stroke="#38bdf8" stroke-width="2" x1="130" x2="185" y1="345" y2="345"></line>
+<rect fill="#0284c7" height="75" width="30" x="210" y="295"></rect>
+<circle cx="232" cy="335" fill="#f8fafc" r="3"></circle>
+<!-- House 3: Mid-century Gable bungalow & storefront -->
+<polygon fill="#0284c7" points="340,195 270,250 410,250"></polygon>
+<rect fill="#0096e6" height="120" width="120" x="280" y="250"></rect>
+<!-- Bay windows -->
+<rect class="window-glow" fill="#e0f2fe" height="40" width="40" x="295" y="270"></rect>
+<rect class="window-glow" fill="#e0f2fe" height="40" width="40" x="345" y="270"></rect>
+<!-- Trees and Picket Fences -->
+<rect fill="#0284c7" height="45" width="5" x="60" y="325"></rect>
+<ellipse cx="62" cy="300" fill="#38bdf8" rx="22" ry="34"></ellipse>
+<ellipse cx="62" cy="300" fill="#7dd3fc" rx="16" ry="26"></ellipse>
+<rect fill="#0369a1" height="50" width="6" x="420" y="320"></rect>
+<circle cx="423" cy="295" fill="#0ea5e9" r="32"></circle>
+<circle cx="423" cy="295" fill="#67e8f9" r="24"></circle>
+<!-- White picket fence segment -->
+<g fill="#ffffff">
+<polygon points="5,340 10,335 15,340 15,370 5,370"></polygon>
+<polygon points="20,340 25,335 30,340 30,370 20,370"></polygon>
+<polygon points="35,340 40,335 45,340 45,370 35,370"></polygon>
+<rect height="4" width="50" x="0" y="348"></rect>
+<rect height="4" width="50" x="0" y="360"></rect>
+</g>
+</g>
+<!-- RIGHT SIDE: COMMERCIAL CITYSCAPE & SKYSCRAPERS -->
+<g id="commercial-side">
+<!-- Modern Blue Glass Skyscraper (Far right) -->
+<rect fill="#0284c7" height="260" width="160" x="1230" y="110"></rect>
+<g class="window-glow" fill="#bae6fd">
+<rect height="26" rx="2" width="18" x="1250" y="130"></rect>
+<rect height="26" rx="2" width="18" x="1280" y="130"></rect>
+<rect height="26" rx="2" width="18" x="1310" y="130"></rect>
+<rect height="26" rx="2" width="18" x="1340" y="130"></rect>
+<rect height="26" rx="2" width="18" x="1250" y="170"></rect>
+<rect height="26" rx="2" width="18" x="1280" y="170"></rect>
+<rect height="26" rx="2" width="18" x="1310" y="170"></rect>
+<rect height="26" rx="2" width="18" x="1340" y="170"></rect>
+<rect height="26" rx="2" width="18" x="1250" y="210"></rect>
+<rect height="26" rx="2" width="18" x="1280" y="210"></rect>
+<rect height="26" rx="2" width="18" x="1310" y="210"></rect>
+<rect height="26" rx="2" width="18" x="1340" y="210"></rect>
+<rect height="26" rx="2" width="18" x="1250" y="250"></rect>
+<rect height="26" rx="2" width="18" x="1280" y="250"></rect>
+<rect height="26" rx="2" width="18" x="1310" y="250"></rect>
+<rect height="26" rx="2" width="18" x="1340" y="250"></rect>
+<rect height="26" rx="2" width="18" x="1250" y="290"></rect>
+<rect height="26" rx="2" width="18" x="1280" y="290"></rect>
+<rect height="26" rx="2" width="18" x="1310" y="290"></rect>
+<rect height="26" rx="2" width="18" x="1340" y="290"></rect>
+</g>
+<!-- Commercial Tower Center-Right with stepped roof -->
+<rect fill="#0096e6" height="230" width="130" x="1080" y="140"></rect>
+<rect fill="#0077b6" height="25" width="40" x="1100" y="115"></rect>
+<rect fill="#0284c7" height="15" width="20" x="1150" y="125"></rect>
+<line stroke="#0077b6" stroke-width="4" x1="1120" x2="1120" y1="80" y2="115"></line>
+<g class="window-glow" fill="#e0f2fe">
+<rect height="30" width="14" x="1095" y="160"></rect>
+<rect height="30" width="14" x="1120" y="160"></rect>
+<rect height="30" width="14" x="1145" y="160"></rect>
+<rect height="30" width="14" x="1170" y="160"></rect>
+<rect height="30" width="14" x="1095" y="205"></rect>
+<rect height="30" width="14" x="1120" y="205"></rect>
+<rect height="30" width="14" x="1145" y="205"></rect>
+<rect height="30" width="14" x="1170" y="205"></rect>
+<rect height="30" width="14" x="1095" y="250"></rect>
+<rect height="30" width="14" x="1120" y="250"></rect>
+<rect height="30" width="14" x="1145" y="250"></rect>
+<rect height="30" width="14" x="1170" y="250"></rect>
+<rect height="30" width="14" x="1095" y="295"></rect>
+<rect height="30" width="14" x="1120" y="295"></rect>
+<rect height="30" width="14" x="1145" y="295"></rect>
+<rect height="30" width="14" x="1170" y="295"></rect>
+</g>
+<!-- Mid-Rise Retail / Commercial Office Hub -->
+<rect fill="#0284c7" height="170" width="150" x="910" y="200"></rect>
+<rect class="window-glow" fill="#bae6fd" height="55" rx="2" width="50" x="930" y="230"></rect>
+<rect class="window-glow" fill="#bae6fd" height="55" rx="2" width="50" x="990" y="230"></rect>
+<rect fill="#ffffff" height="70" rx="2" width="110" x="930" y="300"></rect>
+<line stroke="#0284c7" stroke-width="3" x1="985" x2="985" y1="300" y2="370"></line>
+</g>
+<!-- CENTER CONNECTOR: CITY STREET LIGHTS -->
+<g>
+<path d="M490,370 L490,260 L460,240 M490,260 L520,240" fill="none" stroke="#bae6fd" stroke-width="3"></path>
+<circle class="window-glow" cx="458" cy="240" fill="#facc15" r="4"></circle>
+<circle class="window-glow" cx="522" cy="240" fill="#facc15" r="4"></circle>
+<path d="M890,370 L890,260 L860,240 M890,260 L920,240" fill="none" stroke="#bae6fd" stroke-width="3"></path>
+<circle class="window-glow" cx="858" cy="240" fill="#facc15" r="4"></circle>
+<circle class="window-glow" cx="922" cy="240" fill="#facc15" r="4"></circle>
+</g>
+</g>
+<!-- FOREGROUND: SIDEWALK & CLEANING STAGE (Stays Grounded)   -->
+<rect fill="url(#groundGrad)" height="110" width="1440" x="0" y="370"></rect>
+<line stroke="#ffffff" stroke-width="8" x1="0" x2="1440" y1="370" y2="370"></line>
+<line stroke="#0ea5e9" stroke-dasharray="10 10" stroke-width="3" x1="280" x2="280" y1="378" y2="480"></line>
+<line stroke="#0ea5e9" stroke-dasharray="10 10" stroke-width="3" x1="560" x2="560" y1="378" y2="480"></line>
+<line stroke="#0ea5e9" stroke-dasharray="10 10" stroke-width="3" x1="840" x2="840" y1="378" y2="480"></line>
+<line stroke="#0ea5e9" stroke-dasharray="10 10" stroke-width="3" x1="1120" x2="1120" y1="378" y2="480"></line>
+<!-- AUTHENTIC ALL-FEMALE CLEANING CREW (Interior & Commercial Care)           -->
+<!-- CHARACTER 1 (Far Left): Residential Specialist with Cleaning Caddy & Polishing Cloth -->
+<g id="worker-residential-caddy">
+<g class="anim-tech1-body">
+<!-- Head & Brunette Hair in neat bun -->
+<circle cx="196" cy="285" fill="#00386b" r="6"></circle>
+<circle cx="196" cy="288" fill="#0284c7" r="2.5"></circle>
+<circle cx="204" cy="294" fill="#fed7aa" r="9.5"></circle>
+<path d="M196,292 Q206,281 216,290 Z" fill="#00386b"></path>
+<path d="M198,294 Q202,301 199,305" fill="none" stroke="#00386b" stroke-width="1.5"></path>
+<!-- Cyan Scrub Club Uniform Top -->
+<path d="M198,306 L212,306 L215,328 L213,348 L201,348 L196,328 Z" fill="#00e5ff"></path>
+<rect fill="#00386b" height="20" rx="2" width="12" x="200" y="322"></rect>
+<!-- Left Arm holding Professional Cleaning Caddy -->
+<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="211" x2="225" y1="316" y2="335"></line>
+<!-- Organized Cleaning Caddy with spray bottles & cloths -->
+<g transform="translate(216, 332)">
+<rect fill="#0284c7" height="18" rx="3" width="28" x="0" y="8"></rect>
+<path d="M4,8 L4,2 Q14,-4 24,2 L24,8" fill="none" stroke="#00386b" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Spray bottle 1 (Eco Blue) -->
+<rect fill="#ffffff" height="10" rx="1.5" width="5" x="4" y="0"></rect>
+<rect fill="#00e5ff" height="4" width="3" x="5" y="-3"></rect>
+<!-- Spray bottle 2 (Lime Sanitizer) -->
+<rect fill="#06d6a0" height="9" rx="1.5" width="5" x="11" y="1"></rect>
+<!-- Microfiber Roll (Yellow) -->
+<ellipse cx="20" cy="5" fill="#fde047" rx="3" ry="5"></ellipse>
+</g>
+<!-- Right Arm with polishing cloth -->
+<g class="anim-tech1-polishing">
+<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="199" x2="175" y1="318" y2="320"></line>
+<!-- Microfiber Polishing Cloth in Hand -->
+<path d="M175,320 Q168,314 162,321 Q157,326 166,328 Q174,329 175,320 Z" fill="#38bdf8"></path>
+</g>
+</g>
+<!-- Sturdy Work Pants & Clean Footwear -->
+<line stroke="#00386b" stroke-linecap="round" stroke-width="4.5" x1="202" x2="195" y1="348" y2="398"></line>
+<line stroke="#00386b" stroke-linecap="round" stroke-width="4.5" x1="210" x2="218" y1="348" y2="398"></line>
+<ellipse cx="193" cy="400" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
+<ellipse cx="220" cy="400" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
+<!-- Clean Glint / Sparkle animations -->
+<g class="anim-sparkle-1">
+<path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="#ffffff"></path>
+<circle cx="0" cy="0" fill="#00e5ff" r="2"></circle>
+</g>
+<g class="anim-sparkle-2">
+<path d="M0,-6 L1.5,-1.5 L6,0 L1.5,1.5 L0,6 L-1.5,1.5 L-6,0 L-1.5,-1.5 Z" fill="#ffffff"></path>
+</g>
+</g>
+<!-- CHARACTER 2 (Center Left): Upright HEPA Vacuum & Floor Detail Specialist -->
+<g id="worker-floor-vacuum">
+<!-- Technician Body & Uniform -->
+<g class="anim-tech1-body">
+<!-- Head & Ponytail Hair (Auburn) -->
+<circle cx="468" cy="283" fill="#854d0e" r="5"></circle>
+<circle cx="469" cy="286" fill="#0284c7" r="2.5"></circle>
+<circle cx="476" cy="292" fill="#fed7aa" r="9.5"></circle>
+<path d="M468,290 Q478,280 488,288 Z" fill="#854d0e"></path>
+<!-- Uniform -->
+<path d="M470,304 L484,304 L487,326 L484,348 L472,348 L467,326 Z" fill="#00e5ff"></path>
+<rect fill="#00386b" height="20" rx="2" width="12" x="471" y="320"></rect>
+<!-- Left Leg & Right Leg -->
+<line stroke="#00386b" stroke-linecap="round" stroke-width="4.5" x1="473" x2="464" y1="348" y2="398"></line>
+<line stroke="#00386b" stroke-linecap="round" stroke-width="4.5" x1="481" x2="495" y1="348" y2="398"></line>
+<ellipse cx="462" cy="400" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
+<ellipse cx="497" cy="400" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
+<!-- Guiding Arms -->
+<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="472" x2="445" y1="316" y2="335"></line>
+<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="480" x2="445" y1="318" y2="335"></line>
+</g>
+<!-- Modern Upright HEPA Vacuum with rhythmic gliding animation -->
+<g class="anim-tech2-vacuum">
+<!-- Vacuum Wand / Shaft -->
+<line stroke="#00386b" stroke-linecap="round" stroke-width="4" x1="445" x2="405" y1="335" y2="395"></line>
+<!-- Ergonomic Handle -->
+<path d="M450,330 L442,335 L446,342" fill="none" stroke="#00386b" stroke-linecap="round" stroke-width="3"></path>
+<!-- Vacuum Body / HEPA Canister -->
+<rect fill="#002576" height="38" rx="6" transform="rotate(-30 422 360)" width="15" x="414" y="342"></rect>
+<rect fill="#00e5ff" height="12" rx="3" transform="rotate(-30 422 360)" width="11" x="416" y="352"></rect>
+<!-- Vacuum Floor Cleaning Head with LED Headlight -->
+<rect fill="#0f172a" height="8" rx="3" width="34" x="388" y="394"></rect>
+<circle cx="394" cy="398" fill="#ffffff" r="1.5"></circle>
+<circle cx="416" cy="398" fill="#ffffff" r="1.5"></circle>
+<!-- Wheels -->
+<circle cx="412" cy="399" fill="#64748b" r="3.5"></circle>
+</g>
+<!-- Pristine Gleam on Vacuumed Path -->
+<ellipse class="anim-floor-gleam" cx="405" cy="406" fill="#ffffff" opacity="0.6" rx="24" ry="4"></ellipse>
+</g>
+<!-- CHARACTER 3 (Center Right): Blonde Interior Surface Sanitization & Microfiber Duster Specialist -->
+<g id="worker-interior-sanitizer">
+<!-- Body with rhythm follow -->
+<g class="anim-tech3-body">
+<!-- Blonde Ponytail Hair & Head -->
+<path d="M952,284 C942,285 936,295 934,305 C939,303 944,298 951,293" fill="#f59e0b"></path>
+<path d="M950,286 C943,288 938,296 936,303" fill="none" stroke="#fde047" stroke-width="1.5"></path>
+<circle cx="950" cy="287" fill="#0284c7" r="3"></circle>
+<circle cx="960" cy="290" fill="#fed7aa" r="10"></circle>
+<path d="M951,288 Q962,277 972,287 Z" fill="#f59e0b"></path>
+<path d="M954,286 Q962,279 970,286" fill="none" stroke="#fde047" stroke-width="1.5"></path>
+<!-- Uniform -->
+<path d="M953,301 L967,301 L969,322 L966,345 L954,345 L951,322 Z" fill="#00e5ff"></path>
+<rect fill="#00386b" height="18" rx="2" width="13" x="954" y="327"></rect>
+</g>
+<!-- Legs -->
+<line stroke="#00386b" stroke-linecap="round" stroke-width="5" x1="955" x2="930" y1="345" y2="395"></line>
+<line stroke="#00386b" stroke-linecap="round" stroke-width="5" x1="965" x2="985" y1="345" y2="395"></line>
+<ellipse cx="927" cy="398" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
+<ellipse cx="988" cy="398" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
+<!-- Active Wiping Arm with Interior Microfiber Duster & Sanitizer Spray -->
+<g class="anim-tech3-arm">
+<!-- Arm reaching out to wipe interior counter/partition -->
+<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="957" x2="984" y1="316" y2="326"></line>
+<!-- Microfiber Duster / Sanitization Pad -->
+<rect fill="#00e5ff" height="10" rx="5" transform="rotate(-15 994 326)" width="22" x="983" y="321"></rect>
+<path d="M986,324 Q995,317 1004,324" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="2"></path>
+</g>
+<!-- Sanitizer Spray Bottle in Left Hand -->
+<g transform="translate(938, 322)">
+<rect fill="#ffffff" height="12" rx="2" width="6" x="0" y="3"></rect>
+<rect fill="#06d6a0" height="4" rx="1" width="4" x="1" y="0"></rect>
+</g>
+<!-- Dynamic Sparkle/Gleam Flash Animations on Sanitized Surface -->
+<g class="anim-window-gleam-1">
+<path d="M0,-12 L3,-3 L12,0 L3,3 L0,12 L-3,3 L-12,0 L-3,-3 Z" fill="#ffffff"></path>
+<circle cx="0" cy="0" fill="#00e5ff" r="3"></circle>
+</g>
+<g class="anim-window-gleam-2">
+<path d="M0,-9 L2,-2 L9,0 L2,2 L0,9 L-2,2 L-9,0 L-2,-2 Z" fill="#ffffff"></path>
+<circle cx="0" cy="0" fill="#38bdf8" r="2"></circle>
+</g>
+</g>
+<!-- CHARACTER 4 (Far Right): Ground Floor Sweeping & Lobby Dustpan Specialist -->
+<g id="worker-ground-sweeper">
+<g class="anim-tech4-body">
+<!-- Hair in sleek braid (Dark) & Head -->
+<path d="M1178,284 C1170,285 1165,294 1163,304 C1168,302 1173,298 1180,293" fill="#00386b"></path>
+<circle cx="1178" cy="286" fill="#0284c7" r="3"></circle>
+<circle cx="1186" cy="290" fill="#fed7aa" r="9.5"></circle>
+<path d="M1177,288 Q1188,278 1198,288 Z" fill="#00386b"></path>
+<!-- Cyan Scrub Club Uniform -->
+<path d="M1179,303 L1193,303 L1196,325 L1193,346 L1181,346 L1177,325 Z" fill="#00e5ff"></path>
+<rect fill="#00386b" height="18" rx="2" width="13" x="1180" y="323"></rect>
+<!-- Sturdy Work Pants & Shoes grounded on floor -->
+<line stroke="#00386b" stroke-linecap="round" stroke-width="4.5" x1="1182" x2="1172" y1="346" y2="398"></line>
+<line stroke="#00386b" stroke-linecap="round" stroke-width="4.5" x1="1191" x2="1205" y1="346" y2="398"></line>
+<ellipse cx="1170" cy="400" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
+<ellipse cx="1207" cy="400" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
+<!-- Left Arm holding the upright lobby dustpan handle -->
+<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="1180" x2="1150" y1="316" y2="332"></line>
+<!-- Standing Commercial Lobby Dustpan Resting Flat On Sidewalk / Ground -->
+<g id="lobby-dustpan">
+<!-- Upright metal pole handle and ergonomic grip -->
+<line stroke="#00386b" stroke-linecap="round" stroke-width="2.5" x1="1149" x2="1145" y1="322" y2="388"></line>
+<path d="M1145,322 L1153,322" fill="none" stroke="#00e5ff" stroke-linecap="round" stroke-width="3"></path>
+<!-- Dustpan Bin / Hopper on floor -->
+<path d="M1132,388 L1150,388 L1152,398 L1130,398 Z" fill="#002576"></path>
+<rect fill="#00e5ff" height="3" rx="1" width="22" x="1130" y="396"></rect>
+</g>
+</g>
+<!-- Right Arm & Broom Angled Down Towards Floor Sweeping into Dustpan -->
+<g class="anim-tech4-broom">
+<!-- Right Arm holding upper broom handle -->
+<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="1190" x2="1180" y1="318" y2="338"></line>
+<!-- Broom Stick angled downward towards ground -->
+<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="1192" x2="1156" y1="328" y2="390"></line>
+<!-- Broom Collar / Hood -->
+<path d="M1160,384 L1152,390 L1156,394 L1164,388 Z" fill="#0284c7"></path>
+<!-- Broom Bristles sweeping along the floor line -->
+<path d="M1150,390 L1166,380 L1170,396 L1146,398 Z" fill="#00e5ff"></path>
+<!-- Bristle texture lines -->
+<line stroke="#ffffff" stroke-linecap="round" stroke-width="1.5" x1="1153" x2="1150" y1="391" y2="397"></line>
+<line stroke="#ffffff" stroke-linecap="round" stroke-width="1.5" x1="1159" x2="1157" y1="388" y2="397"></line>
+<line stroke="#ffffff" stroke-linecap="round" stroke-width="1.5" x1="1165" x2="1164" y1="385" y2="396"></line>
+</g>
+<!-- Dynamic Clean Sparkle on Floor Sweep Path -->
+<g class="anim-sweep-sparkle">
+<path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="#ffffff"></path>
+<circle cx="0" cy="0" fill="#00e5ff" r="2"></circle>
+</g>
+</g>
+</svg>
+
+<style>
+.clouds { pointer-events: none; position: absolute; inset: 0; overflow: hidden; }
+.cloud { position: absolute; width: clamp(6rem, 16vw, 14rem); opacity: .8; }
+.cloud svg { display: block; width: 100%; }
+.cloud:nth-child(1) { top: 1.5rem; left: 4.5%; }
+.cloud:nth-child(2) { top: 2.5rem; right: 6%; }
+.cloud:nth-child(3) { top: 10rem; left: 3%; width: clamp(5rem, 13vw, 10rem); }
+.cloud:nth-child(4) { top: 5rem; left: 60%; opacity: .65; }
+.cloud:nth-child(5) { top: 12rem; right: 4%; width: clamp(6rem, 13vw, 11rem); }
+.cloud:nth-child(6) { top: .5rem; left: 30%; opacity: .55; }
+.cityscape { display: block; position: relative; width: 100%; height: auto; margin-block-start: auto; }
+@media (max-width: 40rem) {
+  .cloud:nth-child(4), .cloud:nth-child(6) { display: none; }
+  .cityscape { width: 115%; max-width: none; margin-inline-start: -7.5%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clouds *, .cityscape * { animation: none !important; transition: none !important; }
+}
+
+overflow-x: hidden;
+    }
+
+    /* Cloud ambient drift horizontal animations */
+    @keyframes driftH1 {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(24px); }
+    }
+    @keyframes driftH2 {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-30px); }
+    }
+    @keyframes driftH3 {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(18px); }
+    }
+    @keyframes driftH4 {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-22px); }
+    }
+
+    .cloud-drift-1 { animation: driftH1 9s ease-in-out infinite; }
+    .cloud-drift-2 { animation: driftH2 12s ease-in-out infinite; }
+    .cloud-drift-3 { animation: driftH3 8s ease-in-out infinite; }
+    .cloud-drift-4 { animation: driftH4 11s ease-in-out infinite; }
+
+    /* Window glow */
+    @keyframes softGlowWindow {
+      0%, 100% { opacity: 0.85; filter: drop-shadow(0 0 2px rgba(255,255,255,0.4)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 8px rgba(255,255,255,0.95)); }
+    }
+    .window-glow { animation: softGlowWindow 3.5s ease-in-out infinite; }
+
+    /* ======================================================== */
+    /* AUTHENTIC SCRUB CLUB FEMALE CLEANING TEAM ANIMATIONS    */
+    /* ======================================================== */
+
+    /* TECH 1 (Residential Doorway & Porch Polisher with Caddy) */
+    @keyframes tech1PolishHand {
+      0%, 100% { transform: rotate(0deg) translate(0, 0); }
+      25% { transform: rotate(-10deg) translate(-3px, -5px); }
+      50% { transform: rotate(8deg) translate(4px, -8px); }
+      75% { transform: rotate(-5deg) translate(-2px, -3px); }
+    }
+    @keyframes tech1BodyGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    @keyframes sparkleGlint {
+      0%, 100% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+      50% { transform: scale(1.3) rotate(90deg); opacity: 1; filter: drop-shadow(0 0 5px #00e5ff); }
+    }
+
+    .anim-tech1-body { animation: tech1BodyGentle 3s ease-in-out infinite; }
+    .anim-tech1-polishing {
+      transform-origin: 190px 325px;
+      animation: tech1PolishHand 2s ease-in-out infinite;
+    }
+    .anim-sparkle-1 { transform-origin: 145px 305px; animation: sparkleGlint 2.4s ease-in-out infinite; }
+    .anim-sparkle-2 { transform-origin: 130px 340px; animation: sparkleGlint 2.4s ease-in-out 1.2s infinite; }
+
+    /* TECH 2 (Center Left: HEPA Upright Vacuum / Microfiber Floor Care) */
+    @keyframes tech2VacuumPush {
+      0%, 100% { transform: translateX(0px) rotate(0deg); }
+      35% { transform: translateX(-16px) rotate(-3deg); }
+      70% { transform: translateX(12px) rotate(2deg); }
+    }
+    @keyframes tech2VacuumGleam {
+      0%, 100% { opacity: 0.2; transform: scaleX(0.7); }
+      50% { opacity: 0.85; transform: scaleX(1.3); }
+    }
+
+    .anim-tech2-vacuum {
+      transform-origin: 470px 345px;
+      animation: tech2VacuumPush 3.2s ease-in-out infinite;
+    }
+    .anim-floor-gleam {
+      transform-origin: 410px 410px;
+      animation: tech2VacuumGleam 2.2s ease-in-out infinite;
+    }
+
+    /* TECH 3 (Center Right: Interior Surface Sanitization & Microfiber Duster Specialist) */
+    @keyframes tech3WipingArm {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      25% { transform: rotate(-8deg) translateY(-10px) translateX(6px); }
+      50% { transform: rotate(5deg) translateY(-16px) translateX(10px); }
+      75% { transform: rotate(-4deg) translateY(-6px) translateX(4px); }
+    }
+    @keyframes tech3BodyFollow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1deg); }
+    }
+    @keyframes gleamBurst {
+      0%, 20%, 80%, 100% { transform: scale(0.1) rotate(0deg); opacity: 0; }
+      45%, 55% { transform: scale(1.6) rotate(90deg); opacity: 1; filter: drop-shadow(0 0 6px #00e5ff); }
+    }
+    @keyframes gleamBurst2 {
+      0%, 40%, 100% { transform: scale(0.2) rotate(0deg); opacity: 0; }
+      70%, 80% { transform: scale(1.4) rotate(45deg); opacity: 1; filter: drop-shadow(0 0 8px #ffffff); }
+    }
+
+    .anim-tech3-body { animation: tech3BodyFollow 2.2s ease-in-out infinite; }
+    .anim-tech3-arm {
+      transform-origin: 955px 320px;
+      animation: tech3WipingArm 2.2s ease-in-out infinite;
+    }
+    .anim-window-gleam-1 {
+      transform-origin: 1010px 320px;
+      animation: gleamBurst 2.2s ease-in-out infinite;
+    }
+    .anim-window-gleam-2 {
+      transform-origin: 1045px 365px;
+      animation: gleamBurst2 2.2s ease-in-out infinite;
+    }
+
+    /* TECH 4 (Far Right: Ground Floor Sweeping & Lobby Dustpan Specialist) */
+    @keyframes tech4BroomSweep {
+      0%, 100% { transform: rotate(0deg); }
+      30% { transform: rotate(-9deg) translateX(-4px); }
+      60% { transform: rotate(4deg) translateX(3px); }
+      85% { transform: rotate(-3deg) translateX(-1px); }
+    }
+    @keyframes sweepSparkle {
+      0%, 100% { opacity: 0.1; transform: scale(0.4); }
+      50% { opacity: 0.95; transform: scale(1.15); filter: drop-shadow(0 0 5px #00e5ff); }
+    }
+
+    .anim-tech4-body {
+      animation: tech1BodyGentle 2.6s ease-in-out infinite;
+    }
+    .anim-tech4-broom {
+      transform-origin: 1195px 335px;
+      animation: tech4BroomSweep 2.2s ease-in-out infinite;
+    }
+    .anim-sweep-sparkle {
+      transform-origin: 1150px 395px;
+      animation: sweepSparkle 2.2s ease-in-out infinite;
+    }
+</style>
+
+<script>
+	const hero = document.querySelector<HTMLElement>('[data-hero]');
+	const layers = hero && Array.from(hero.querySelectorAll<HTMLElement | SVGElement>('[data-speed]'), (layer) => ({
+		layer,
+		speed: Number(layer.dataset.speed),
+	}));
+	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+	if (hero && layers?.length) {
+		let frame = 0;
+		const update = () => {
+			frame = 0;
+			const { top, height } = hero.getBoundingClientRect();
+			const offset = Math.min(height, Math.max(0, -top));
+			for (const { layer, speed } of layers) {
+				layer.style.transform = reduceMotion.matches ? '' : `translateY(${offset * speed}px)`;
+			}
+		};
+		const schedule = () => {
+			if (!frame) frame = requestAnimationFrame(update);
+		};
+		window.addEventListener('scroll', () => {
+			if (!reduceMotion.matches) schedule();
+		}, { passive: true });
+		reduceMotion.addEventListener('change', schedule);
+		schedule();
+	}
+</script>

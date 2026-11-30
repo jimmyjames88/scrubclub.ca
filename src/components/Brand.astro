@@ -1,0 +1,23 @@
+---
+const { footer = false } = Astro.props;
+interface Props { footer?: boolean }
+---
+
+<a href="#top" aria-label="Scrub Club home" class:list={['brand', { footer }]}>
+	<img src="/scrub-club-mark.png" width="56" height="56" alt="" />
+	<span>
+		<strong>Scrub<span>Club</span></strong>
+		{!footer && <small>Interior &amp; Commercial Care</small>}
+	</span>
+</a>
+
+<style>
+	.brand { display: inline-flex; gap: .75rem; align-items: center; color: #0a2540; text-decoration: none; }
+	img { display: block; width: clamp(2.5rem, 5vw, 3.5rem); height: auto; aspect-ratio: 1; object-fit: contain; background: white; border-radius: .75rem; }
+	strong { display: block; font-size: clamp(1.125rem, 2vw, 1.5rem); font-weight: 800; line-height: 1.2; letter-spacing: -.04em; }
+	strong span { color: var(--sky-text); }
+	small { display: block; color: var(--muted); font-size: .625rem; font-weight: 800; text-transform: uppercase; letter-spacing: .085em; }
+	.footer, .footer strong { color: white; }
+	.footer strong span { color: var(--cyan); }
+	.footer img { width: 2.5rem; }
+</style>

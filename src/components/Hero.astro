@@ -1,0 +1,42 @@
+---
+import { BuildingComplex } from '@lucide/astro';
+import Badge from './Badge.astro';
+import Button from './Button.astro';
+import HeroArt from './HeroArt.astro';
+import PhoneIcon from './PhoneIcon.astro';
+import { phone } from '../data/homepage';
+---
+
+<section class="hero" aria-labelledby="hero-title" data-hero>
+	<HeroArt>
+		<div class="copy">
+			<Badge label><BuildingComplex class="hero-badge-icon" size={16} aria-hidden="true" /> The Standard for Homes &amp; Commercial</Badge>
+			<h1 id="hero-title">Residential Homes,<br /> Commercial Towers &amp;<br /> <span>Spotless Care</span></h1>
+			<Button class="price-link" href="#rates">Check Our Prices</Button>
+			<div class="contact">
+				<a href={phone.href}><PhoneIcon /> {phone.label}</a>
+				<Badge tone="emerald">Rated 4.9 <span aria-hidden="true">★★★★★</span></Badge>
+			</div>
+		</div>
+	</HeroArt>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		background: linear-gradient(white, #f8fcff 55%, #e3f4fd);
+		overflow: hidden;
+	}
+	.copy { position: relative; z-index: 1; padding: clamp(2.5rem, 5vw, 3.5rem) 1rem .75rem; text-align: center; }
+	.hero-badge-icon { flex: none; }
+	h1 { margin: 1.15rem auto 1.5rem; font-size: clamp(1.75rem, 5.2vw, 3.75rem); line-height: 1.12; }
+	h1 span { color: var(--sky-text); }
+	.contact, .contact a { display: flex; align-items: center; justify-content: center; gap: .45rem; }
+	.contact { flex-wrap: wrap; margin-block-start: 1rem; }
+	.contact a { font-weight: 800; text-decoration: none; }
+	.contact a:hover { color: var(--royal); }
+	@media (max-width: 40rem) { .price-link { width: min(100%, 22rem); } }
+</style>

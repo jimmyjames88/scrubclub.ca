@@ -1,0 +1,87 @@
+---
+import Brand from './Brand.astro';
+import Button from './Button.astro';
+import PhoneIcon from './PhoneIcon.astro';
+import { phone, services } from '../data/homepage';
+
+const groups = [
+	{ title: 'Residential Care', entries: [services[0], services[1], services[3], services[4]] },
+	{ title: 'Commercial Solutions', entries: [services[2], services[4], services[5]] },
+];
+const areas = ['Calgary NW/SW/NE/SE', 'Airdrie', 'Cochrane', 'Okotoks', 'Chestermere'];
+---
+
+<footer id="service-area">
+	<div class="inner">
+		<div class="columns">
+			<div>
+				<Brand footer />
+				<p>Residential interior and commercial facility cleaning in Calgary and the surrounding area.</p>
+				<p><strong>Operating Hours:</strong><br />Mon–Sat: 7:00 AM–7:30 PM<br />Sunday: By appointment</p>
+			</div>
+			{groups.map(({ title, entries }) => (
+				<div>
+					<h2>{title}</h2>
+					<ul>
+						{entries.map(({ id, name }) => <li><a href={`#${id}`}>{name}</a></li>)}
+					</ul>
+				</div>
+			))}
+			<div>
+				<h2>Service Coverage</h2>
+				<p>Proudly serving the Greater Calgary Area:</p>
+				<ul class="areas">
+					{areas.map((area) => <li>{area}</li>)}
+				</ul>
+				<p><strong>Direct Dispatch:</strong><br /><a class="phone" href={phone.href}>{phone.label}</a></p>
+			</div>
+		</div>
+		<div class="legal">
+			<p>© {new Date().getFullYear()} Scrub Club. All rights reserved.</p>
+			<p>$5M Commercial Liability <span aria-hidden="true">·</span> WCB Alberta</p>
+		</div>
+	</div>
+</footer>
+
+<aside class="quick-call" aria-label="Quick contact">
+	<div><PhoneIcon /> <strong>Scrub Club Calgary</strong></div>
+	<Button href={phone.href} size="small">Call {phone.label}</Button>
+</aside>
+
+<style>
+	footer { background: #00174b; color: #cbd5e1; padding: clamp(3rem, 5vw, 4rem) clamp(1.25rem, 3vw, 2rem); font-size: .8125rem; }
+	.inner { max-width: var(--content-width); margin-inline: auto; }
+	.columns { display: grid; gap: 2rem; }
+	h2 { color: white; font-size: .875rem; text-transform: uppercase; letter-spacing: .075em; margin-block-end: 1rem; }
+	p { margin-block-start: .75rem; }
+	strong { color: white; }
+	ul { list-style: none; margin: 0; padding: 0; }
+	li + li { margin-block-start: .4rem; }
+	a { text-decoration: none; }
+	a:hover { color: #a5f3fc; text-decoration: underline; }
+	.areas { display: flex; flex-wrap: wrap; gap: .35rem; margin-block-start: .75rem; }
+	.areas li { margin: 0; background: #ffffff1a; color: white; padding: .15rem .45rem; border-radius: .25rem; }
+	.phone { color: #a5f3fc; font-weight: 800; }
+	.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; border-block-start: 1px solid #ffffff26; margin-block-start: 2rem; padding-block-start: 1rem; }
+	.quick-call {
+		position: fixed;
+		z-index: 3;
+		inset: auto .75rem max(.75rem, env(safe-area-inset-bottom));
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: .5rem;
+		padding: .65rem;
+		border: 1px solid #bfdbfe;
+		border-radius: 1rem;
+		background: #fff;
+		box-shadow: 0 12px 24px #0f172a4d;
+		font-size: .8125rem;
+	}
+	.quick-call div { display: flex; align-items: center; gap: .4rem; }
+	.quick-call strong { color: var(--navy); }
+	@media (min-width: 35rem) { .columns { grid-template-columns: repeat(2, 1fr); } }
+	@media (min-width: 40rem) { .quick-call { display: none; } }
+	@media (min-width: 58rem) { .columns { grid-template-columns: repeat(4, 1fr); } }
+</style>

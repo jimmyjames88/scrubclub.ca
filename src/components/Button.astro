@@ -1,0 +1,54 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = (
+	| (HTMLAttributes<'a'> & { href: string })
+	| (HTMLAttributes<'button'> & { href?: never })
+) & {
+	variant?: 'primary' | 'navy' | 'cyan' | 'outline';
+	size?: 'small' | 'large';
+};
+
+const { variant = 'primary', size = 'large', class: className, ...attrs } = Astro.props;
+const classes = ['button', variant, size, className];
+---
+
+{attrs.href !== undefined
+	? <a {...attrs} class:list={classes}><slot /></a>
+	: <button type="button" {...attrs} class:list={classes}><slot /></button>}
+
+<style>
+	.button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: .5rem;
+		padding: .875rem 2rem;
+		border: 1px solid transparent;
+		border-radius: 1rem;
+		font: inherit;
+		font-weight: 800;
+		text-align: center;
+		text-decoration: none;
+		cursor: pointer;
+		transition: background-color .2s, transform .2s;
+	}
+	.button:hover { transform: translateY(-2px); }
+	.small { padding: .625rem 1.125rem; font-size: .8125rem; }
+	.primary { color: white; background: var(--royal); box-shadow: 0 10px 25px -4px #1d4ed873; }
+	.primary:hover { background: #1e40af; }
+	.navy { background: #0a2540; color: #a5f3fc; }
+	.navy:hover { background: #123b60; }
+	.cyan, .outline { border-radius: 100vmax; }
+	.cyan { color: #00386b; background: var(--cyan); box-shadow: 0 8px 20px -3px #06d6a066; }
+	.cyan:hover { background: #00cbe2; }
+	.outline { color: white; background: #ffffff1a; border-color: #ffffff4d; }
+	.outline:hover { background: #ffffff33; }
+	@media (min-width: 48rem) {
+		.large { font-size: 1.125rem; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.button { transition: none; }
+		.button:hover { transform: none; }
+	}
+</style>

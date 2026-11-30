@@ -1,0 +1,30 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Badge from './Badge.astro';
+
+interface Props {
+	id: string;
+	eyebrow?: string;
+	title: string;
+	description?: string;
+	tone?: ComponentProps<typeof Badge>['tone'];
+	align?: 'center' | 'left';
+}
+const { id, eyebrow, title, description, tone, align = 'center' } = Astro.props;
+---
+
+<div class:list={['heading', align, { inverse: tone === 'light' }]}>
+	{eyebrow && <Badge tone={tone} label>{eyebrow}</Badge>}
+	<h2 id={`${id}-title`}>{title}</h2>
+	{description && <p>{description}</p>}
+</div>
+
+<style>
+	.heading { max-width: 48rem; margin-block-end: 3rem; }
+	.center { margin-inline: auto; text-align: center; }
+	h2:not(:first-child) { margin-block-start: .65rem; }
+	p { margin-block-start: .9rem; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.125rem); }
+	.left { margin-block-end: 1.25rem; }
+	.inverse h2 { font-size: clamp(1.875rem, 4vw, 3rem); color: white; }
+	.inverse p { max-width: 42rem; margin-inline: auto; color: #dbeafe; }
+</style>
