@@ -1,43 +1,23 @@
-# Astro Starter Kit: Minimal
+# Scrub Club
 
-```sh
-npm create astro@latest -- --template minimal
+Astro landing page for Scrub Club’s residential and commercial cleaning services in the Calgary area.
+
+## Development
+
+```powershell
+npm install
+npm run astro -- dev --background
+npm run astro -- dev status
+npm run astro -- dev stop
+npm run build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The production build is written to `dist/`.
 
-## 🚀 Project Structure
+## Updating the site
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `src/pages/index.astro` assembles the homepage and its marketing sections.
+- `src/components/` contains the reusable `Section`, `SectionHeading`, `Button`, `Badge`, and `Card` components, along with the site header, footer, and illustrated hero. `Section` and `SectionHeading` should use the same `id` so the section has an accessible heading. Use the optional `eyebrow` prop to show a badge above the title.
+- Import Lucide icons as named Astro components from `@lucide/astro`. Hide decorative icons from assistive technology when adjacent text already conveys their meaning.
+- `src/styles/global.css` defines the shared colour palette and page shell. `src/data/homepage.ts` owns the phone number, navigation links, service descriptions, rates, and service card photo paths. The photos in `public/services/` and the Why Scrub Club photo at `public/clean-team.jpg` are cropped from the supplied mockups.
+- The quote flow uses phone links; the site does not collect inquiries or support online booking. Confirm the concept’s published rates, reviews, guarantees, hours, and coverage with the business before deploying.
