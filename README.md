@@ -12,7 +12,9 @@ npm run astro -- dev stop
 npm run build
 ```
 
-The Node adapter prerenders the marketing pages to `dist/client/` and builds the quote endpoint into `dist/server/`. To serve both with the production runtime, run `node dist\server\entry.mjs`. A static-only host can serve `dist/client/` with the form disabled, but must configure the legacy redirects from `astro.config.mjs` as HTTP redirects itself.
+## Deploying to Vercel
+
+Use the **Astro** framework preset, `npm run build`, and no Output Directory override. The Vercel adapter generates `.vercel/output/` with prerendered marketing pages, routing for the legacy redirects, and a serverless function for `/api/quote`. Use the deployment’s `.vercel.app` address to verify routing before switching the custom domain.
 
 ## Updating the site
 
@@ -36,4 +38,4 @@ The optional job details are validated on the server and included in the quote e
 
 1. Confirm the residential checklists and exclusions with the owner, and replace the noindex Terms and Privacy drafts with approved copy. Update sitemap inclusion when those pages are ready. Verify legacy customer account and booking URLs with the host separately before switching production traffic.
 2. Choose a business-approved TLS SMTP relay and receiving inbox. Set `QUOTE_SMTP_URL` (`smtps://` or `smtp://` with STARTTLS), `QUOTE_FROM`, and `QUOTE_TO` in the **server runtime**. Keep relay credentials out of source control. The relay URL accepts an optional percent-encoded username and password. Test receipt using non-customer data before launch.
-3. Set `PUBLIC_QUOTE_FORM_ENABLED=true` **at build time** to enable the fields, and `QUOTE_FORM_ENABLED=true` **at runtime** to accept submissions. Leave both unset until legal copy and delivery are approved. Do not send live inquiry details to analytics. In production, run Node behind the HTTPS reverse proxy. Have the proxy overwrite (not append untrusted values to) forwarded host, protocol, port, and client address headers, and apply request limits at the edge. For staging on another domain, add that specific origin to the Astro allowlist. For local quote testing, use `http://localhost:<port>` as the browser origin.
+3. Set `PUBLIC_QUOTE_FORM_ENABLED=true` **at build time** to enable the fields, and `QUOTE_FORM_ENABLED=true` **at runtime** to accept submissions. Leave both unset until legal copy and delivery are approved. Configure the variables for the intended Vercel environment and redeploy after changing them. Do not send live inquiry details to analytics. For quote testing on a staging domain, add that specific hostname to the Astro allowlist. For local quote testing, use `http://localhost:<port>` as the browser origin.
