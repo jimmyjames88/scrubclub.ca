@@ -2,8 +2,9 @@
 interface Props {
 	id: string;
 	tone?: 'white' | 'muted' | 'sky' | 'blue';
+	compact?: boolean;
 }
-const { id, tone = 'white' } = Astro.props;
+const { id, tone = 'white', compact = false } = Astro.props;
 const tones = {
 	white: 'bg-white',
 	muted: 'border-y border-line bg-surface',
@@ -12,6 +13,6 @@ const tones = {
 };
 ---
 
-<section id={id} aria-labelledby={`${id}-title`} class:list={['px-[clamp(1.25rem,3vw,2rem)] py-[clamp(4rem,8vw,6rem)]', tones[tone]]}>
+<section id={id} aria-labelledby={`${id}-title`} class:list={['px-[clamp(1.25rem,3vw,2rem)]', compact ? 'py-[clamp(2rem,4vw,3rem)]' : 'py-[clamp(4rem,8vw,6rem)]', tones[tone]]}>
 	<div class="mx-auto max-w-content"><slot /></div>
 </section>

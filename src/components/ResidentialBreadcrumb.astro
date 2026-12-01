@@ -1,0 +1,16 @@
+---
+import { residential } from '../data/routes';
+
+interface Props {
+	label: string;
+}
+const { label } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="mb-5 text-sm font-bold text-royal">
+	<ol class="flex flex-wrap gap-2">
+		<li><a class="underline" href="/">Home</a></li>
+		<li><span aria-hidden="true">/ </span><a class="underline" href={residential.href}>Residential</a></li>
+		<li class="text-muted" aria-current="page"><span aria-hidden="true">/ </span>{label}</li>
+	</ol>
+</nav>

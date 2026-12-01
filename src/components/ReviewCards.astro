@@ -2,6 +2,12 @@
 import { Star } from '@lucide/astro';
 import Card from './Card.astro';
 
+interface Props {
+	layout?: 'stacked' | 'columns';
+}
+const { layout = 'stacked' } = Astro.props;
+const columns = layout === 'columns';
+
 const reviews = [
 	{ name: 'David B.', initials: 'DB', summary: 'David’s property management company was impressed with Scrub Club after bringing the team on to handle its cleaning and planned to keep working with them.' },
 	{ name: 'Rebecca S.', initials: 'RS', summary: 'Rebecca praised her twice-monthly home cleanings, the responsive team, and the care they took with a difficult move-out clean.' },
@@ -9,14 +15,14 @@ const reviews = [
 ];
 ---
 
-<ul class="grid gap-4" aria-label="Customer review summaries">
+<ul class:list={['grid gap-4', columns && 'md:grid-cols-3']} aria-label="Customer review summaries">
 	{reviews.map(({ name, initials, summary }) => (
 		<li>
-			<Card>
+			<Card class={columns ? 'flex h-full flex-col' : undefined}>
 				<div class="mb-3 flex gap-1 text-sky-text" aria-hidden="true">
 					{Array.from({ length: 5 }, () => <Star class="fill-current" size={16} />)}
 				</div>
-				<p class="text-muted">{summary}</p>
+				<p class:list={['text-muted', columns && 'flex-1']}>{summary}</p>
 				<div class="mt-4 flex items-center gap-3">
 					<span class="grid size-9 shrink-0 place-items-center rounded-full bg-sky-100 text-xs font-extrabold text-navy" aria-hidden="true">{initials}</span>
 					<strong class="text-sm text-navy">{name}</strong>
