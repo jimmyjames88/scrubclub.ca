@@ -1,0 +1,152 @@
+---
+import { Bath, BedDouble, ClipboardList, ListPlus, Plus, Printer, Sofa, Utensils, WashingMachine } from '@lucide/astro';
+import type { CleaningChecklist } from '../data/residential';
+import Button from './Button.astro';
+import Card from './Card.astro';
+
+interface Props {
+	checklist: CleaningChecklist;
+}
+
+const { checklist } = Astro.props;
+const { title, label, rooms, extras } = checklist;
+const checklistClass = 'mt-3 space-y-1 text-muted [&>li]:flex [&>li]:items-start [&>li]:gap-2 [&>li]:before:mt-[.35em] [&>li]:before:size-3.5 [&>li]:before:shrink-0 [&>li]:before:rounded-xs [&>li]:before:border [&>li]:before:border-current';
+const roomStyles = {
+	kitchen: { icon: Utensils, accent: 'bg-amber-100 text-amber-900', marker: '[&>li]:before:text-amber-700' },
+	bathrooms: { icon: Bath, accent: 'bg-sky-100 text-sky-900', marker: '[&>li]:before:text-sky-700' },
+	bedrooms: { icon: BedDouble, accent: 'bg-violet-100 text-violet-900', marker: '[&>li]:before:text-violet-700' },
+	'living-areas': { icon: Sofa, accent: 'bg-emerald-100 text-emerald-900', marker: '[&>li]:before:text-emerald-700' },
+	laundry: { icon: WashingMachine, accent: 'bg-rose-100 text-rose-900', marker: '[&>li]:before:text-rose-700' },
+};
+---
+
+<details id="full-checklist" class="group mt-6 rounded-2xl border border-line bg-surface">
+	<summary class="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-5 py-4 font-extrabold text-royal [&::-webkit-details-marker]:hidden">
+		<ClipboardList class="shrink-0" size={22} aria-hidden="true" />
+		<span class="flex-1">{label}</span>
+		<Plus class="shrink-0 group-open:rotate-45" size={18} aria-hidden="true" />
+	</summary>
+	<div class="checklist-content border-t border-line p-5 sm:p-6">
+		<Button id="print-checklist" type="button" size="small" class="mb-5 print:hidden">
+			<Printer size={16} aria-hidden="true" /> Print checklist
+		</Button>
+		<h2 class="hidden print:block">Scrub Club: {title}</h2>
+		<div class="checklist-grid grid gap-4 md:grid-cols-2">
+			{rooms.map(({ id, title, tasks }) => {
+				const { icon: Icon, accent, marker } = roomStyles[id];
+				return (
+					<Card class="checklist-card overflow-clip [--card-padding:0]">
+						<div class:list={['flex items-center gap-3 px-5 py-3', accent]}>
+							<Icon class="shrink-0" size={22} aria-hidden="true" />
+							<h3>{title}</h3>
+						</div>
+						<ul class:list={[checklistClass, marker, 'px-5 pb-5']} role="list">
+							{tasks.map((task) => <li>{task}</li>)}
+						</ul>
+					</Card>
+				);
+			})}
+			{extras && (
+				<Card tone="muted" class="checklist-card checklist-extras md:col-span-2">
+					<div class="flex items-center gap-3 text-navy">
+						<ListPlus class="shrink-0" size={22} aria-hidden="true" />
+						<h3>{extras.title}</h3>
+					</div>
+					<p class="mt-2 text-muted">Ask us before booking about availability for extras like these:</p>
+					<ul class="mt-3 list-disc space-y-1 pl-5 text-muted sm:columns-2 [&>li]:break-inside-avoid">
+						{extras.tasks.map((task) => <li>{task}</li>)}
+					</ul>
+					{extras.note && <p class="mt-2 text-muted">{extras.note}</p>}
+				</Card>
+			)}
+		</div>
+	</div>
+</details>
+
+<script>
+	document.querySelector('#print-checklist')?.addEventListener('click', () => window.print());
+</script>
+
+<style is:global>
+	@media print {
+		body:has(#full-checklist[open]) {
+			min-height: 0;
+			padding: 0;
+			background: white;
+		}
+
+		body:has(#full-checklist[open]) > :not(.site),
+		.site:has(#full-checklist[open]) > :not(main),
+		main:has(#full-checklist[open]) > :not(#scope),
+		#scope:has(#full-checklist[open]) > div > :not(#full-checklist),
+		#full-checklist[open] > summary,
+		#full-checklist[open] svg {
+			display: none;
+		}
+
+		.site:has(#full-checklist[open]),
+		#scope:has(#full-checklist[open]),
+		#full-checklist[open],
+		#full-checklist[open] .checklist-content,
+		#full-checklist[open] .checklist-card {
+			overflow: visible;
+			margin: 0;
+			padding: 0;
+			border: 0;
+			border-radius: 0;
+			box-shadow: none;
+			background: white;
+		}
+
+		#full-checklist[open] {
+			font: 10pt/1.3 system-ui, sans-serif;
+		}
+
+		#full-checklist[open] .checklist-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 12pt;
+		}
+
+		#full-checklist[open] .checklist-card {
+			grid-column: auto;
+			break-inside: avoid;
+		}
+
+		#full-checklist[open] :is(h2, h3, ul, li, p) {
+			color: black;
+		}
+
+		#full-checklist[open] h2 {
+			margin-bottom: 12pt;
+			font-size: 16pt;
+		}
+
+		#full-checklist[open] h3 {
+			font-size: 11pt;
+		}
+
+		#full-checklist[open] .checklist-card > div {
+			padding: 0 0 3pt;
+			border-bottom: 1px solid #999;
+			background: none;
+		}
+
+		#full-checklist[open] ul {
+			margin-block: 4pt 0;
+			padding: 0;
+			columns: auto;
+		}
+
+		#full-checklist[open] .checklist-extras ul {
+			padding-left: 12pt;
+		}
+
+		#full-checklist[open] li {
+			margin-block: 0 1pt;
+		}
+
+		#full-checklist[open] li::before {
+			color: black;
+		}
+	}
+</style>

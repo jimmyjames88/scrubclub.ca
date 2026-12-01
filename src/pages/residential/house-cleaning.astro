@@ -1,0 +1,108 @@
+---
+import { Check, House, Sparkles, Star } from '@lucide/astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import Badge from '../../components/Badge.astro';
+import Section from '../../components/Section.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Card from '../../components/Card.astro';
+import CleaningChecklist from '../../components/CleaningChecklist.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import Membership from '../../components/Membership.astro';
+import QuoteCta from '../../components/QuoteCta.astro';
+import Questions from '../../components/Questions.astro';
+import ReviewCards from '../../components/ReviewCards.astro';
+import { fullStandardChecklist, standardChecklist } from '../../data/residential';
+import { googleRating } from '../../data/homepage';
+import { residential } from '../../data/routes';
+
+const [houseCleaning, deepCleaning] = residential.children;
+const description = 'Spend less of your weekend cleaning. See what’s included in a standard Calgary house clean, ask about weekly or biweekly visits, and call for a free quote.';
+const prepTips = [
+	'Clear the counters and floors you want cleaned where practical.',
+	'Point out fragile belongings, off-limits rooms, or surfaces that need special care.',
+	'Mention pets, product preferences, and any access arrangements when you discuss the visit. Keep access codes out of the quote form.',
+];
+const faqs = [
+	{ question: 'Is the oven cleaned as part of a standard visit?', answer: 'The standard checklist covers appliance exteriors and the microwave interior. If you need the inside of the oven cleaned, see our', link: { href: deepCleaning.href, label: `${deepCleaning.label} checklist` } },
+	{ question: 'Does making the bed include changing sheets?', answer: 'The standard checklist includes making beds. Ask separately if you’d like the sheets changed.' },
+	{ question: 'What if I only want a few rooms cleaned?', answer: 'Tell us which rooms you’d like us to prioritize or skip so we can confirm the scope with you before booking.' },
+	{ question: 'What if I have pets or product preferences?', answer: 'Tell us before booking so we can discuss what works for your home. Let us know about any rooms, surfaces, or items that need special care.' },
+];
+---
+
+<SiteLayout title="Standard & Recurring House Cleaning in Calgary | Scrub Club" description={description}>
+	<PhotoHero title="House Cleaning in" accent="Calgary" photoLayout="edge" showContactDetails={false}
+		photo={{ src: '/services/home-cleaning.jpg', alt: 'A cleaner wiping a kitchen counter', width: 298, height: 140 }}
+		description="Come home to clean counters, fresh bathrooms, and floors you don’t have to get to later. Ask about a one-time standard clean or weekly or biweekly visits, and spend less of your free time catching up on chores.">
+		<Badge slot="eyebrow" label><House size={16} aria-hidden="true" />{houseCleaning.label}</Badge>
+		<a slot="secondary-action" class="font-extrabold text-royal underline underline-offset-4" href="#scope">See What’s Included</a>
+	</PhotoHero>
+	<Section id="cleaning-problem" tone="muted">
+		<div class="grid items-center gap-6 md:grid-cols-[3fr_2fr] md:gap-10">
+			<div>
+				<SectionHeading id="cleaning-problem" align="left" title="Your weekend shouldn’t be for catching up on chores"
+					description="The kitchen needs another wipe, the bathroom needs a scrub, and the floors could use a vacuum. After a long week, even the everyday cleaning can feel like a second shift." />
+				<Card tone="blue" class="flex items-start gap-3 [--card-padding:1rem]">
+					<Sparkles class="mt-1 shrink-0 text-royal" size={20} aria-hidden="true" />
+					<p class="text-muted">You don’t have to wait until the whole house feels overwhelming to ask for help. Start with the rooms that take up the most time, and decide how often you’d like a hand.</p>
+				</Card>
+			</div>
+			<img src="/clean-team.jpg" width="398" height="180" alt="" loading="lazy" decoding="async"
+				class="aspect-[3/2] w-full rounded-2xl bg-surface object-cover" />
+		</div>
+	</Section>
+	<HowItWorks />
+	<Section id="scope" tone="sky">
+		<SectionHeading id="scope" title="What’s included in a standard clean"
+			description="A standard clean focuses on the surfaces and rooms you use every day. Here’s the checklist by room." />
+		<div class="grid gap-4 md:grid-cols-3">
+			{standardChecklist.map(({ title, tasks, photo }) => (
+				<Card tone="muted" class="overflow-clip [--card-padding:0]">
+					<img {...photo} alt="" class="aspect-[5/3] w-full object-cover" loading="lazy" decoding="async" />
+					<div class="p-5">
+						<h3>{title}</h3>
+						<ul class="mt-3 space-y-2 text-muted" role="list">
+							{tasks.map((task) => (
+								<li class="flex items-start gap-2"><Check class="mt-1 shrink-0 text-sky-text" size={17} aria-hidden="true" />{task}</li>
+							))}
+						</ul>
+					</div>
+				</Card>
+			))}
+		</div>
+		<CleaningChecklist checklist={fullStandardChecklist} />
+		<Card tone="blue" class="mt-6 flex items-start gap-4 sm:items-center">
+			<Sparkles class="shrink-0 rounded-xl bg-sky-100 p-2 text-royal" size={46} aria-hidden="true" />
+			<div>
+				<h3>Standard or deep cleaning?</h3>
+				<p class="mt-2 max-w-3xl text-muted">Choose standard cleaning for routine upkeep. If buildup or detail work like baseboards or the oven interior is the main reason you’re calling, <a class="font-bold text-royal underline underline-offset-4" href={deepCleaning.href}>see what Deep Cleaning adds</a>. Still deciding? <a class="font-bold text-royal underline underline-offset-4" href={residential.href}>Compare all residential cleaning services</a>.</p>
+			</div>
+		</Card>
+	</Section>
+	<Membership />
+	<Section id="before-booking" tone="muted">
+		<div class="grid items-center gap-6 md:grid-cols-[2fr_3fr] md:gap-10">
+			<div class="md:col-start-2 md:row-start-1">
+				<SectionHeading id="before-booking" align="left" title="Before your first visit"
+					description="A little preparation helps us reach the areas you want cleaned and understand what to leave alone." />
+				<ul class="space-y-3 text-muted" role="list">
+					{prepTips.map((tip) => (
+						<li class="flex items-start gap-2"><Check class="mt-1 shrink-0 text-sky-text" size={17} aria-hidden="true" />{tip}</li>
+					))}
+				</ul>
+			</div>
+			<img src="/services/bathroom-detailing.jpg" width="298" height="140" alt="" loading="lazy" decoding="async"
+				class="aspect-[3/2] w-full rounded-2xl bg-surface object-cover object-right md:col-start-1 md:row-start-1" />
+		</div>
+	</Section>
+	<Questions title="Standard house cleaning questions" faqs={faqs} />
+	<Section id="house-cleaning-reviews" tone="muted">
+		<SectionHeading id="house-cleaning-reviews" title="What Scrub Club customers say"
+			description="Scrub Club connects Calgary households with vetted, insured cleaners for one-time or recurring visits. Here’s what customers have shared about their home cleaning, property management, and rental turnover experiences." />
+		<p class="mb-5 flex items-center justify-center gap-2 text-center text-sm font-bold text-navy"><Star class="fill-current text-sky-text" size={18} aria-hidden="true" /> {googleRating} out of 5 on Google</p>
+		<ReviewCards layout="columns" />
+	</Section>
+	<QuoteCta title="Get a clean home and more of your weekend back" service={houseCleaning.slug} showQuoteLink
+		description="Start with a free quote. Tell us what you’d like taken off your list, and we’ll help you choose between a one-time clean and regular upkeep." />
+</SiteLayout>

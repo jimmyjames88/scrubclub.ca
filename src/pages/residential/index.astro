@@ -7,6 +7,7 @@ import Section from '../../components/Section.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import QuoteCta from '../../components/QuoteCta.astro';
+import Questions from '../../components/Questions.astro';
 import { phone, serviceAreas, services } from '../../data/homepage';
 import { commercial, residential } from '../../data/routes';
 
@@ -71,7 +72,7 @@ const faqs = [
 ---
 
 <SiteLayout title="House & Residential Cleaning in Calgary | Scrub Club" description={description}>
-	<PhotoHero title="House Cleaning Services" accent="in Calgary" caption={null} showContactDetails={false}
+	<PhotoHero title="Residential Cleaning Services" accent="in Calgary" caption={null} showContactDetails={false}
 		description="Keeping up with cleaning looks different in every home. You might want regular help with the kitchen, bathrooms, and floors, or a more detailed clean before you move. Scrub Club helps Calgary households find the right service for their space, from routine house cleaning to one-time deep cleans and rental turnovers.">
 		<a slot="secondary-action" class="font-extrabold text-royal underline underline-offset-4" href="#cleaning-options">Compare Cleaning Services</a>
 	</PhotoHero>
@@ -123,17 +124,7 @@ const faqs = [
 			</div>
 		</div>
 	</Section>
-	<Section id="faq">
-		<SectionHeading id="faq" title="House cleaning questions" />
-		<div class="mx-auto max-w-3xl divide-y divide-line">
-			{faqs.map(({ question, answer }) => (
-				<div class="py-5 first:pt-0 last:pb-0">
-					<h3>{question}</h3>
-					<p class="mt-2 text-muted">{answer}</p>
-				</div>
-			))}
-		</div>
-	</Section>
+	<Questions title="House cleaning questions" faqs={faqs} />
 	<QuoteCta title="Not sure which clean to choose?"
 		description="Tell us about your home and what you want to get done. We’ll talk through the options before you book." showQuoteLink />
 </SiteLayout>

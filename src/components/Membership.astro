@@ -1,9 +1,48 @@
 ---
+import { CalendarDays, Sparkles } from '@lucide/astro';
 import Section from './Section.astro';
 import SectionHeading from './SectionHeading.astro';
+import Badge from './Badge.astro';
+import Card from './Card.astro';
+
+const schedules = [
+	{
+		title: 'Weekly cleaning',
+		frequency: 'Every week',
+		description: 'Ask about weekly visits if the kitchen, bathrooms, or floors usually need attention again by the end of the week.',
+		tone: 'blue',
+	},
+	{
+		title: 'Biweekly cleaning',
+		frequency: 'Every two weeks',
+		description: 'Ask about a visit every two weeks if you already handle some upkeep and mainly want help getting back on top of it.',
+		tone: 'emerald',
+	},
+] as const;
 ---
 
-<Section id="membership" tone="muted">
-	<SectionHeading id="membership" eyebrow="Ongoing care" align="left" title="Ask about Scrub Club Membership"
-		description="Looking for regular house cleaning? Ask about weekly or biweekly visits and which membership options are available for your home." />
+<Section id="membership">
+	<SectionHeading id="membership" eyebrow="Ongoing care" title="Weekly or biweekly house cleaning?"
+		description="Think about how quickly your busiest rooms need attention again and what you already do between visits." />
+	<div class="grid gap-5 md:grid-cols-2">
+		{schedules.map(({ title, frequency, description, tone }) => (
+			<Card tone={tone === 'blue' ? 'sky' : 'emerald'} class="flex items-start gap-4">
+				<CalendarDays class={`shrink-0 rounded-xl p-2 ${tone === 'blue' ? 'bg-blue-100 text-royal' : 'bg-emerald-100 text-emerald-900'}`} size={44} aria-hidden="true" />
+				<div class="min-w-0 flex-1">
+					<div class="flex flex-wrap items-center justify-between gap-2">
+						<h3>{title}</h3>
+						<Badge tone={tone}>{frequency}</Badge>
+					</div>
+					<p class="mt-2 text-muted">{description}</p>
+				</div>
+			</Card>
+		))}
+	</div>
+	<Card tone="blue" class="mt-5 flex flex-wrap items-start gap-4 sm:flex-nowrap sm:items-center">
+		<Sparkles class="shrink-0 rounded-xl bg-white p-2 text-royal" size={44} aria-hidden="true" />
+		<div>
+			<h3>Ask about Scrub Club Membership</h3>
+			<p class="mt-2 max-w-3xl text-muted">Tell us which rooms get used most, what you want the first visit to address, and how often you’d like help. We’ll talk through available Membership options and what might fit your home.</p>
+		</div>
+	</Card>
 </Section>

@@ -1,34 +1,114 @@
 ---
 import type { GetStaticPaths } from 'astro';
+import { BrushCleaning, CalendarDays, Check, KeyRound, Package, Sparkles, Star } from '@lucide/astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import Badge from '../../components/Badge.astro';
 import Section from '../../components/Section.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import Card from '../../components/Card.astro';
-import Membership from '../../components/Membership.astro';
+import CleaningChecklist from '../../components/CleaningChecklist.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
 import QuoteCta from '../../components/QuoteCta.astro';
+import Questions from '../../components/Questions.astro';
+import ReviewCards from '../../components/ReviewCards.astro';
+import { googleRating } from '../../data/homepage';
 import { residential } from '../../data/routes';
-import { residentialDetails } from '../../data/residential';
+import { residentialDetails, serviceChecklists } from '../../data/residential';
 
-export const getStaticPaths = (() => residential.children.map((service) => ({
+export const getStaticPaths = (() => residential.children.filter((service) => service.slug !== 'house-cleaning').map((service) => ({
 	params: { service: service.slug }, props: { service },
 }))) satisfies GetStaticPaths;
 const { service } = Astro.props;
-const { title, description, scopeTitle, scope, note, related } = residentialDetails[service.slug];
+const { title, description, photo, problem, steps, scopeTitle, scopeIntro, scope, comparison, guidance, prep, faqs, reviewsIntro, quote } = residentialDetails[service.slug];
+const BadgeIcon = {
+	'deep-cleaning': BrushCleaning,
+	'move-in-out-cleaning': Package,
+	'short-term-rental-cleaning': KeyRound,
+}[service.slug];
+const checklist = service.slug === 'short-term-rental-cleaning' ? undefined : serviceChecklists[service.slug];
 ---
 
-<SiteLayout title={`${title} | Scrub Club`} description={description}>
-	<PageHero title={title} description={description} residentialChild service={service.slug} />
-	<Section id="scope">
-		<SectionHeading id="scope" align="left" title={scopeTitle} />
-		<div class="mt-5 grid gap-5 md:grid-cols-3">
-			{scope.map(({ title, text }) => <Card tone="muted"><h3>{title}</h3><p class="mt-2 text-muted">{text}</p></Card>)}
+<SiteLayout title={`${title} in Calgary | Scrub Club`} description={description}>
+	<PhotoHero title={`${title} in`} accent="Calgary"
+		description={description} photo={photo} photoLayout="edge" showContactDetails={false}>
+		<Badge slot="eyebrow" label><BadgeIcon size={16} aria-hidden="true" />{title}</Badge>
+		<a slot="secondary-action" class="font-extrabold text-royal underline underline-offset-4" href="#scope">
+			{checklist ? 'See What’s Included' : 'See How to Plan a Turnover'}
+		</a>
+	</PhotoHero>
+	<Section id="cleaning-problem" tone="muted">
+		<div class="grid items-center gap-6 md:grid-cols-[3fr_2fr] md:gap-10">
+			<div>
+				<SectionHeading id="cleaning-problem" align="left" title={problem.title} description={problem.description} />
+				<Card tone="blue" class="flex items-start gap-3 [--card-padding:1rem]">
+					<Sparkles class="mt-1 shrink-0 text-royal" size={20} aria-hidden="true" />
+					<p class="text-muted">{problem.takeaway}</p>
+				</Card>
+			</div>
+			<img {...problem.photo} loading="lazy" decoding="async" class="aspect-[3/2] w-full rounded-2xl bg-surface object-cover" />
 		</div>
 	</Section>
-	{service.slug === 'house-cleaning' && <Membership />}
-	<Section id="before-booking">
-		<SectionHeading id="before-booking" align="left" title="What to know before booking" description={note} />
-		<p class="mt-4"><a class="font-bold text-royal underline" href={related.href}>Compare with {related.label}</a></p>
+	<HowItWorks steps={steps} />
+	<Section id="scope" tone="sky">
+		<SectionHeading id="scope" title={scopeTitle} description={scopeIntro} />
+		<div class="grid gap-4 md:grid-cols-3">
+			{scope.map(({ title, photo, tasks }) => (
+				<Card tone="muted" class="overflow-clip [--card-padding:0]">
+					<img {...photo} alt="" class="aspect-[5/3] w-full object-cover" loading="lazy" decoding="async" />
+					<div class="p-5">
+						<h3>{title}</h3>
+						{checklist ? <ul class="mt-3 space-y-2 text-muted" role="list">
+							{tasks.map((task) => (
+								<li class="flex items-start gap-2"><Check class="mt-1 shrink-0 text-sky-text" size={17} aria-hidden="true" />{task}</li>
+							))}
+						</ul> : <p class="mt-3 text-muted">{tasks.join(' ')}</p>}
+					</div>
+				</Card>
+			))}
+		</div>
+		{checklist && <CleaningChecklist checklist={checklist} />}
+		<Card tone="blue" class="mt-6 flex items-start gap-4 sm:items-center">
+			<Sparkles class="shrink-0 rounded-xl bg-sky-100 p-2 text-royal" size={46} aria-hidden="true" />
+			<div>
+				<h3>{comparison.title}</h3>
+				<p class="mt-2 max-w-3xl text-muted">{comparison.text} <a class="font-bold text-royal underline underline-offset-4" href={comparison.related.href}>Explore {comparison.related.label}</a>.</p>
+			</div>
+		</Card>
 	</Section>
-	<QuoteCta service={service.slug} />
+	<Section id="service-guidance">
+		<SectionHeading id="service-guidance" eyebrow="Planning your clean" title={guidance.title} description={guidance.description} />
+		<div class="grid gap-5 md:grid-cols-2">
+			{guidance.cards.map(({ title, text }, index) => (
+				<Card tone={index === 0 ? 'sky' : 'emerald'} class="flex items-start gap-4">
+					<CalendarDays class:list={['shrink-0 rounded-xl p-2', index === 0 ? 'bg-blue-100 text-royal' : 'bg-emerald-100 text-emerald-900']} size={44} aria-hidden="true" />
+					<div>
+						<h3>{title}</h3>
+						<p class="mt-2 text-muted">{text}</p>
+					</div>
+				</Card>
+			))}
+		</div>
+	</Section>
+	<Section id="before-booking" tone="muted">
+		<div class="grid items-center gap-6 md:grid-cols-[2fr_3fr] md:gap-10">
+			<div class="md:col-start-2 md:row-start-1">
+				<SectionHeading id="before-booking" align="left" title={prep.title} description={prep.description} />
+				<ul class="space-y-3 text-muted" role="list">
+					{prep.tips.map((tip) => (
+						<li class="flex items-start gap-2"><Check class="mt-1 shrink-0 text-sky-text" size={17} aria-hidden="true" />{tip}</li>
+					))}
+				</ul>
+			</div>
+			<img {...prep.photo} loading="lazy" decoding="async"
+				class="aspect-[3/2] w-full rounded-2xl bg-surface object-cover md:col-start-1 md:row-start-1" />
+		</div>
+	</Section>
+	<Questions title={`${title} questions`} faqs={faqs} />
+	<Section id="service-reviews" tone="muted">
+		<SectionHeading id="service-reviews" title="What Scrub Club customers say" description={reviewsIntro} />
+		<p class="mb-5 flex items-center justify-center gap-2 text-center text-sm font-bold text-navy"><Star class="fill-current text-sky-text" size={18} aria-hidden="true" /> {googleRating} out of 5 on Google</p>
+		<ReviewCards layout="columns" />
+	</Section>
+	<QuoteCta {...quote} service={service.slug} showQuoteLink />
 </SiteLayout>
