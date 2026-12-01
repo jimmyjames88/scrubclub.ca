@@ -4,6 +4,24 @@ import { googleRating, phone } from '../data/homepage';
 import Badge from './Badge.astro';
 import Button from './Button.astro';
 import PhoneIcon from './PhoneIcon.astro';
+
+interface Props {
+	title?: string;
+	accent?: string;
+	description?: string;
+	caption?: string | null;
+	showContactDetails?: boolean;
+	photo?: { src: string; alt: string; width: number; height: number };
+}
+
+const {
+	title = 'Calgary Home & Office',
+	accent = 'Cleaning Services',
+	description,
+	caption = 'Spotless results guaranteed!',
+	showContactDetails = true,
+	photo = { src: '/clean-team.jpg', alt: 'A cleaner wiping down a kitchen counter', width: 398, height: 180 },
+} = Astro.props;
 ---
 
 <section class="hero bg-[linear-gradient(180deg,white,#f7fbfd_52%,#e0f2fc)]" aria-labelledby="hero-title">
@@ -11,21 +29,25 @@ import PhoneIcon from './PhoneIcon.astro';
 		<div class="max-md:text-center">
 			<Badge label><Trophy class="flex-none" size={16} aria-hidden="true" />Welcome to Scrub Club</Badge>
 			<h1 id="hero-title" class="mt-5 mb-6 max-w-[13ch] text-[clamp(2rem,5.1vw,4.25rem)] leading-[1.03] max-md:mx-auto">
-				Calgary Home &amp; Office <span class="text-sky-text">Cleaning Services</span>
+				{title} <span class="text-sky-text">{accent}</span>
 			</h1>
-			<Button href="#quote">Call for a Free Quote</Button>
-			<div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 max-md:justify-center">
+			{description && <p class="mb-6 max-w-lg text-muted max-md:mx-auto">{description}</p>}
+			<div class="flex flex-wrap items-center gap-x-5 gap-y-3 max-md:justify-center">
+				<Button href={phone.href}>Call for a Free Quote</Button>
+				<slot name="secondary-action" />
+			</div>
+			{showContactDetails && <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 max-md:justify-center">
 				<a class="inline-flex items-center gap-[.45rem] font-extrabold no-underline hover:text-royal" href={phone.href}><PhoneIcon /> {phone.label}</a>
 				<Badge tone="amber"><Star class="flex-none fill-current" size={14} aria-hidden="true" />{googleRating} out of 5 on Google</Badge>
-			</div>
+			</div>}
 		</div>
-		<div class="pb-7">
+		<div class:list={[caption && 'pb-7']}>
 			<div class="relative">
-				<img src="/clean-team.jpg" alt="A cleaner wiping down a kitchen counter" class="aspect-[6/5] w-full rounded-2xl border-4 border-white bg-surface object-cover object-[57%_center] shadow-xl" width="398" height="180" fetchpriority="high" />
-				<figure class="absolute -bottom-7 left-[3%] w-[46%] overflow-hidden rounded-xl border-4 border-white bg-white shadow-lg max-md:left-1/2 max-md:-translate-x-1/2 max-md:text-center">
+				<img {...photo} class="aspect-[6/5] w-full rounded-2xl border-4 border-white bg-surface object-cover object-[57%_center] shadow-xl" fetchpriority="high" />
+				{caption && <figure class="absolute -bottom-7 left-[3%] w-[46%] overflow-hidden rounded-xl border-4 border-white bg-white shadow-lg max-md:left-1/2 max-md:-translate-x-1/2 max-md:text-center">
 					<img src="/services/residential-banner.jpg" alt="" class="aspect-[5/3] w-full object-cover" width="304" height="111" />
-					<figcaption class="px-2 py-1.5 text-xs font-extrabold">Spotless results guaranteed!</figcaption>
-				</figure>
+					<figcaption class="px-2 py-1.5 text-xs font-extrabold">{caption}</figcaption>
+				</figure>}
 			</div>
 		</div>
 	</div>

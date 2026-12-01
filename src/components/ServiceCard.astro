@@ -4,10 +4,16 @@ import Badge from './Badge.astro';
 import Card from './Card.astro';
 
 interface Props {
-	service: (typeof services)[number];
+	service: Omit<(typeof services)[number], 'name' | 'badge' | 'description'> & {
+		name: string;
+		badge: string;
+		description: string;
+	};
+	linkLabel?: string;
 }
 
-const { id, name, icon: Icon, tone, badge, description, photo } = Astro.props.service;
+const { linkLabel = 'Learn More' } = Astro.props;
+const { id, name, icon: Icon, tone, badge, description, photo, href } = Astro.props.service;
 ---
 
 <Card id={id} class="service flex flex-col overflow-clip [--card-padding:0]">
@@ -17,7 +23,7 @@ const { id, name, icon: Icon, tone, badge, description, photo } = Astro.props.se
 		<h3>{name}</h3>
 		<p class="mt-[.55rem] mb-4 text-[.875rem] text-muted">{description}</p>
 		<div class="mt-auto border-t border-line pt-[.85rem] text-[.8125rem]">
-			<a class="font-extrabold text-royal underline underline-offset-[.15em]" href="#quote" aria-label={`Get a quote for ${name}`}>Get a Quote <span aria-hidden="true">→</span></a>
+			<a class="font-extrabold text-royal underline underline-offset-[.15em]" href={href} aria-label={Astro.props.linkLabel ? undefined : `Learn about ${name}`}>{linkLabel} <span aria-hidden="true">→</span></a>
 		</div>
 	</div>
 </Card>

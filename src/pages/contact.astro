@@ -1,0 +1,47 @@
+---
+import { CalendarDays, MapPin } from '@lucide/astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Button from '../components/Button.astro';
+import PhoneIcon from '../components/PhoneIcon.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { phone, serviceAreas } from '../data/homepage';
+
+const description = 'Call Scrub Club to talk through cleaning for your Calgary-area home, rental, or workplace and ask for a free quote.';
+const bookingUrl = 'https://scrubclub.bookingkoala.com/booknow';
+const mapQuery = encodeURIComponent('Calgary, Alberta');
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+const mapEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${mapQuery}!6i9`;
+---
+
+<SiteLayout title="Contact Scrub Club | Calgary Cleaning Quotes" description={description}>
+	<PageHero title="Contact Scrub Club" description={description} actions={false}>
+		<div class="mt-6"><Button href={phone.href}><PhoneIcon /> Call {phone.label}</Button></div>
+	</PageHero>
+	<Section id="quote-form" tone="muted">
+		<SectionHeading id="quote-form" align="left" title="Request a Quote"
+			description="Tell us what needs cleaning, where you’re located, and whether you need one visit or ongoing care. This is a request for a personal follow-up, not a booking." />
+		<QuoteForm />
+	</Section>
+	<Section id="returning-clients">
+		<SectionHeading id="returning-clients" align="left" title="Already a Scrub Club client?"
+			description="Use our online booking form to book your next clean. If you’re new to Scrub Club or need a different service, call us or request a quote first." />
+		<Button href={bookingUrl}><CalendarDays size={18} aria-hidden="true" /> Book Your Next Clean Online</Button>
+	</Section>
+	<Section id="call" tone="sky">
+		<div class="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+			<div>
+				<SectionHeading id="call" align="left" title="Our Calgary-area service area"
+					description={`We serve ${serviceAreas[0]} and nearby communities: ${serviceAreas.slice(1).join(', ')}. Call if you’re unsure whether we cover your neighbourhood.`} />
+				<a class="inline-flex items-center gap-2 font-bold text-royal underline underline-offset-4" href={mapUrl}>
+					<MapPin size={18} aria-hidden="true" /> View Calgary on Google Maps
+				</a>
+			</div>
+			<iframe class="block aspect-[4/3] w-full rounded-2xl border border-line bg-white" src={mapEmbed}
+				title="Google Maps view of Calgary, Alberta, and surrounding communities" loading="lazy"
+				referrerpolicy="no-referrer"></iframe>
+		</div>
+	</Section>
+</SiteLayout>

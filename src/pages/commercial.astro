@@ -1,0 +1,109 @@
+---
+import { BuildingComplex, CalendarDays, ClipboardList, Coffee, DoorOpen, Footprints, MapPin } from '@lucide/astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PhotoHero from '../components/PhotoHero.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Card from '../components/Card.astro';
+import QuoteCta from '../components/QuoteCta.astro';
+import { phone, serviceAreas } from '../data/homepage';
+import { commercial, residential } from '../data/routes';
+
+const title = 'Commercial & Office Cleaning in Calgary';
+const description = 'Ask Scrub Club about office cleaning and janitorial maintenance in Calgary. Find out what to discuss about shared spaces, scheduling, and your quote.';
+const workspaces = [
+	{ icon: BuildingComplex, title: 'Offices and meeting rooms', text: 'Tell us which desks, tables, and shared surfaces need attention. Point out workstations, equipment, or documents that should be left untouched.' },
+	{ icon: DoorOpen, title: 'Reception and common areas', text: 'Let us know which entrances, waiting areas, and hallways see the most traffic, especially if clients or visitors use them.' },
+	{ icon: Coffee, title: 'Break rooms and restrooms', text: 'Tell us how many shared kitchens and restrooms your team uses. Flag priorities such as sinks, counters, fixtures, and waste bins.' },
+	{ icon: Footprints, title: 'Floors and entry mats', text: 'Mention carpet, hard flooring, and mats when you describe the space. Let us know where snow, grit, or mud tends to get tracked indoors.' },
+];
+const quoteDetails = [
+	{ icon: BuildingComplex, title: 'Describe your workplace', text: 'Share your location, approximate square footage if you know it, and the number of offices, restrooms, or other areas you want cleaned.' },
+	{ icon: ClipboardList, title: 'Set your priorities', text: 'Tell us what needs regular attention, where you’re seeing buildup, and which rooms or surfaces to leave alone.' },
+	{ icon: CalendarDays, title: 'Share your schedule and access rules', text: 'Let us know when the space is occupied, how often you’d like it cleaned, and whether building rules limit when cleaners can enter or use certain products.' },
+];
+const faqs = [
+	{ question: 'What’s included in office cleaning?', answer: 'We’ll confirm the task list with you before you book. Start with the rooms you want cleaned and tell us what matters most in each one, from the front entrance to the staff kitchen.' },
+	{ question: 'Can cleaning happen outside business hours?', answer: 'Share the times that would work for your workplace and any building access restrictions. We’ll confirm whether the schedule you need is available before you book.' },
+	{ question: 'Can I request cleaning for only part of the office?', answer: 'Tell us which rooms you’d like cleaned and which should be left out. We can then confirm whether the requested scope fits your site.' },
+	{ question: 'What affects a commercial cleaning quote?', answer: 'The size and condition of the areas you want cleaned, the tasks involved, and how often you need visits all help define the work. Tell us about building access or site requirements as well.' },
+	{ question: 'What if our building has security or product rules?', answer: 'Mention sign-in procedures, restricted rooms, and product requirements when we discuss the work. Don’t include keys, alarm codes, or other access credentials in the quote form.' },
+	{ question: 'Can we discuss ongoing janitorial maintenance?', answer: 'Yes. Tell us how many people use the space, which areas get busy, and what you’d like addressed regularly. We’ll talk through the scope and timing before you book.' },
+];
+---
+
+<SiteLayout title={`${title} | Scrub Club`} description={description}>
+	<PhotoHero title="Commercial & Office Cleaning" accent="in Calgary" caption={null} showContactDetails={false}
+		photo={{ src: '/services/commercial-office.jpg', alt: 'An office reception area next to a glass-walled meeting room', width: 298, height: 140 }}
+		description="A busy reception area needs different attention than a quiet meeting room. Scrub Club helps Calgary businesses plan office cleaning and janitorial maintenance around the spaces their teams and visitors use. Tell us what needs attention and when we can access the workplace.">
+		<a slot="secondary-action" class="font-extrabold text-royal underline underline-offset-4" href="#workplace-cleaning">Explore Office Cleaning</a>
+	</PhotoHero>
+	<Section id="workplace-cleaning">
+		<SectionHeading id="workplace-cleaning" title="What parts of your workplace need cleaning?"
+			description="Use these examples to decide what to ask for. We’ll confirm the tasks for your space before you book." />
+		<ul class="grid gap-5 md:grid-cols-2">
+			{workspaces.map(({ icon: Icon, title, text }) => (
+				<li>
+					<Card class="h-full">
+						<span class="mb-4 grid size-11 place-items-center rounded-xl bg-sky-50 text-royal" aria-hidden="true"><Icon size={22} /></span>
+						<h3>{title}</h3>
+						<p class="mt-2 text-muted">{text}</p>
+					</Card>
+				</li>
+			))}
+		</ul>
+	</Section>
+	<Section id="cleaning-schedule" tone="sky">
+		<SectionHeading id="cleaning-schedule" title="Plan cleaning around your workday"
+			description="Start with how the office is used and when cleaning would be least disruptive. You don’t need a fixed schedule before calling." />
+		<div class="grid gap-5 md:grid-cols-2">
+			<Card>
+				<h3>Ongoing janitorial maintenance</h3>
+				<p class="mt-2 text-muted">Think about what needs attention most often. An entrance that sees steady foot traffic may need more frequent care than a meeting room that’s used once a week.</p>
+			</Card>
+			<Card>
+				<h3>A specific cleaning need</h3>
+				<p class="mt-2 text-muted">If you’re preparing for a client visit or reopening part of an office, tell us the deadline and which rooms matter most. We’ll discuss the scope and confirm availability.</p>
+			</Card>
+		</div>
+	</Section>
+	<Section id="commercial-scope">
+		<SectionHeading id="commercial-scope" title="What helps us quote your office cleaning"
+			description="A few details about your workplace help us discuss the work and timing before you book." />
+		<ol class="grid gap-4 md:grid-cols-3">
+			{quoteDetails.map(({ icon: Icon, title, text }) => (
+				<li>
+					<Card class="h-full">
+						<span class="mb-4 grid size-11 place-items-center rounded-xl bg-sky-50 text-royal" aria-hidden="true"><Icon size={22} /></span>
+						<h3>{title}</h3>
+						<p class="mt-2 text-muted">{text}</p>
+					</Card>
+				</li>
+			))}
+		</ol>
+	</Section>
+	<Section id="coverage" tone="muted">
+		<div class="mx-auto max-w-3xl">
+			<MapPin class="mb-3 text-royal" size={28} aria-hidden="true" />
+			<SectionHeading id="coverage" align="left" title="Office cleaning in Calgary and nearby communities" />
+			<div class="space-y-4 text-muted">
+				<p>Our service area includes {serviceAreas.slice(0, -1).join(', ')}, and {serviceAreas.at(-1)}. <a class="font-bold text-royal underline underline-offset-4" href={phone.href}>Call with your workplace location</a> and the kind of cleaning you’re looking for so we can confirm coverage.</p>
+				<p><a class="font-bold text-royal underline underline-offset-4" href="/about/">Get to know Scrub Club</a> before you book.</p>
+				<p class="text-sm">Looking for help at home instead? <a class="font-bold text-royal underline underline-offset-4" href={residential.href}>Compare residential cleaning services</a>.</p>
+			</div>
+		</div>
+	</Section>
+	<Section id="faq">
+		<SectionHeading id="faq" title="Office cleaning questions" />
+		<div class="mx-auto max-w-3xl divide-y divide-line">
+			{faqs.map(({ question, answer }) => (
+				<div class="py-5 first:pt-0 last:pb-0">
+					<h3>{question}</h3>
+					<p class="mt-2 text-muted">{answer}</p>
+				</div>
+			))}
+		</div>
+	</Section>
+	<QuoteCta title="Tell us about your workplace" service={commercial.slug} showQuoteLink
+		description="Tell us where you’re located and what needs cleaning. We’ll talk through the tasks, timing, and any site requirements before you book." />
+</SiteLayout>

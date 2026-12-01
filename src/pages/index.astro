@@ -1,18 +1,17 @@
 ---
-import { BatteryLow, CircleCheck, Star, Wrench } from '@lucide/astro';
+import { BatteryLow, CircleCheck, Star, Germ } from '@lucide/astro';
 import Badge from '../components/Badge.astro';
 import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
 import Hero from '../components/Hero.astro';
-import PhoneIcon from '../components/PhoneIcon.astro';
+import QuoteCta from '../components/QuoteCta.astro';
 import ReviewCards from '../components/ReviewCards.astro';
 import Section from '../components/Section.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ServiceCard from '../components/ServiceCard.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import { googleRating, phone, services } from '../data/homepage';
-import '../styles/global.css';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { googleRating, services } from '../data/homepage';
+import { commercial, residential } from '../data/routes';
 
 const highlights = [
 	'Vetted & Insured Cleaners', 'Residential & Office Cleaning',
@@ -20,7 +19,7 @@ const highlights = [
 ];
 const problems = [
 	{
-		Icon: Wrench, tone: 'blue', label: 'What You Face', subtitle: 'Surface & Air Disruption', title: 'The External Problem',
+		Icon: Germ, tone: 'blue', label: 'What You Face', subtitle: 'Surface & Air Disruption', title: 'The External Problem',
 		text: 'Stubborn kitchen grease, bathroom buildup, trapped dust and allergens, and unreliable cleaners who miss baseboards or rush through high-touch surfaces.',
 		points: ['Stubborn grease & tile grout degradation', 'Trapped allergens & rushed cleanups'],
 	},
@@ -38,14 +37,14 @@ const problems = [
 const audiences = [
 	{
 		id: 'residential', tone: 'sky', badgeTone: 'blue', label: 'Homeowners', subtitle: 'Free your weekends',
-		photo: '/services/residential-banner.jpg', action: { href: '#deep-cleaning', label: 'Explore Residential Services', variant: 'primary' },
+		photo: '/services/residential-banner.jpg', action: { href: residential.href, label: 'Explore Residential Services', variant: 'primary' },
 		title: 'Reclaim Your Home Sanctuary',
 		text: 'Spend less of your weekend scrubbing bathrooms, vacuuming pet hair, and wiping down kitchen counters. Choose a standard or deep clean based on what your home needs.',
 		points: ['Standard & deep cleaning', 'Weekly & biweekly options', 'Move-in & move-out cleaning'],
 	},
 	{
 		id: 'commercial', tone: 'blue', badgeTone: 'purple', label: 'Facility Managers', subtitle: 'Protect your brand image',
-		photo: '/services/commercial-banner.jpg', action: { href: '#quote', label: 'Explore Commercial Services', variant: 'navy' },
+		photo: '/services/commercial-banner.jpg', action: { href: commercial.href, label: 'Explore Commercial Services', variant: 'navy' },
 		title: 'Flawless Corporate Presence',
 		text: 'Make a better first impression with a cleaning plan for your workplace. Ask us about office cleaning and janitorial maintenance.',
 		points: ['Office cleaning', 'Janitorial maintenance', 'Free quotes for your workplace'],
@@ -90,22 +89,8 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 const stepColors = ['bg-royal', 'bg-[#e6a32e]', 'bg-[#047857]'];
 ---
 
-<!doctype html>
-<html lang="en-CA">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Scrub Club provides residential and commercial cleaning in Calgary and the surrounding area. See our services and call for a free quote." />
-		<meta name="theme-color" content="#02a9ea" />
-		<title>Scrub Club | Residential &amp; Commercial Cleaning in Calgary</title>
-		<link rel="icon" type="image/png" href="/new-logo-house.png" />
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap" />
-	</head>
-	<body class="min-h-screen bg-[linear-gradient(180deg,#02a9ea,#0096e6_45%,#0080db)] p-[clamp(.75rem,1vw,2rem)] max-sm:pb-[calc(6rem+env(safe-area-inset-bottom))]">
-		<a class="fixed top-3 left-3 z-4 -translate-y-[calc(100%+1rem)] rounded-lg bg-white px-4 py-[.65rem] underline focus:translate-y-0" href="#main">Skip to content</a>
-		<div class="site mx-auto max-w-site overflow-clip rounded-[clamp(1.25rem,3vw,2.25rem)] border border-white/40 bg-white shadow-[0_25px_60px_-15px_#00307873]" id="top">
-			<SiteHeader />
-			<main id="main" tabindex="-1">
+<SiteLayout title="Scrub Club | Residential & Commercial Cleaning in Calgary"
+	description="Scrub Club provides residential and commercial cleaning in Calgary and the surrounding area. See our services and call for a free quote.">
 				<Hero />
 				<ul class="highlights flex flex-wrap justify-center gap-x-8 gap-y-3 bg-navy px-5 py-4 text-[.8125rem] font-bold text-white" aria-label="Scrub Club highlights">
 					{highlights.map((highlight) => <li class="flex items-center gap-2"><span class="inline-grid size-[1.2rem] place-items-center rounded-full bg-[#34d399] text-navy" aria-hidden="true">✓</span>{highlight}</li>)}
@@ -216,15 +201,6 @@ const stepColors = ['bg-royal', 'bg-[#e6a32e]', 'bg-[#047857]'];
 					</div>
 				</Section>
 
-				<Section id="quote" tone="blue">
-					<SectionHeading id="quote" tone="light" title="Ready To Experience The Scrub Club Difference?"
-						description="Call for a free estimate and find an available date for your home or business." />
-					<div class="text-center">
-						<Button href={phone.href} variant="cyan"><PhoneIcon /> Call {phone.label} for a Quote</Button>
-					</div>
-				</Section>
-			</main>
-			<SiteFooter />
-		</div>
-	</body>
-</html>
+				<QuoteCta title="Ready To Experience The Scrub Club Difference?"
+					description="Call for a free estimate and find an available date for your home or business." />
+</SiteLayout>

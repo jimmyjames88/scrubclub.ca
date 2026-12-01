@@ -1,0 +1,139 @@
+---
+import { CalendarDays, ClipboardList, House, MapPin, Sparkles } from '@lucide/astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PhotoHero from '../../components/PhotoHero.astro';
+import Card from '../../components/Card.astro';
+import Section from '../../components/Section.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import QuoteCta from '../../components/QuoteCta.astro';
+import { phone, serviceAreas, services } from '../../data/homepage';
+import { commercial, residential } from '../../data/routes';
+
+const description = 'Compare regular house cleaning, deep cleaning, move-in and move-out cleaning, and rental turnovers in Calgary. Call Scrub Club for a free quote.';
+const [houseCleaning, deepCleaning, moveCleaning, rentalCleaning] = residential.children;
+const chooserCopy = {
+	[houseCleaning.cardId]: {
+		badge: 'Best for routine upkeep',
+		description: 'Choose a standard clean when you want help keeping up with kitchen surfaces, bathrooms, and floors. If the work keeps piling up between visits, ask about weekly or biweekly cleaning.',
+	},
+	[deepCleaning.cardId]: {
+		badge: 'Best for heavier buildup',
+		description: 'A deep clean adds tasks such as wiping baseboards and cleaning inside the oven. Choose it when your home needs more than regular upkeep, even if you’re not moving.',
+	},
+	[moveCleaning.cardId]: {
+		badge: 'Best before unpacking or handing over the keys',
+		description: 'A moving clean includes areas that are easier to reach once belongings are out, like the inside of kitchen cabinets and drawers and the fridge and freezer. Share your access window and move date when you call.',
+	},
+	[rentalCleaning.cardId]: {
+		badge: 'Best for hosts preparing for the next guest',
+		description: 'Tell us when guests check out and arrive, which rooms need attention, and what you want done between stays. Ask us to confirm laundry, linens, or restocking separately rather than assuming they’re included.',
+	},
+};
+const cards = residential.children.map(({ cardId, label }) => {
+	const service = services.find(({ id }) => id === cardId);
+	if (!service) throw new Error(`Missing service card for ${cardId}`);
+	return { ...service, ...chooserCopy[cardId], name: label };
+});
+
+const quoteDetails = [
+	{ icon: House, title: 'Describe the space', text: 'Start with your community and the number of rooms and bathrooms you want cleaned. If you know the approximate square footage, share that too. You don’t need to measure your home before calling.' },
+	{ icon: Sparkles, title: 'Tell us its condition', text: 'Is it light upkeep or is there heavier buildup? Tell us which areas need extra attention and whether there are any rooms you’d like us to skip.' },
+	{ icon: ClipboardList, title: 'Share your timing', text: 'Let us know if this is a one-time clean or if you’d like ongoing visits. For a move or rental turnover, share your deadline and when we can access the property.' },
+];
+
+const faqs = [
+	{
+		question: 'Do I need a deep clean for my first visit?',
+		answer: 'Not necessarily. A standard clean may be enough if you already keep up with most surfaces and floors. If buildup or often-missed areas are the main reason you’re calling, compare the deep cleaning checklist and tell us what you want addressed.',
+	},
+	{
+		question: 'What’s the difference between deep cleaning and move-out cleaning?',
+		answer: 'A deep clean adds detail to the regular checklist. A moving clean is geared toward a handover and includes items such as fridge and freezer interiors and the insides of kitchen cabinets and drawers. If furniture or belongings will still be there, mention that before booking.',
+	},
+	{
+		question: 'What affects the quote?',
+		answer: 'Share the size of the area you want cleaned, the number of rooms and bathrooms, its condition, and any priorities or extras. For moves or rental turnovers, tell us when we can access the property and when it needs to be ready.',
+	},
+	{
+		question: 'How can I prepare for a clean?',
+		answer: 'Clear the surfaces and floors you want cleaned where practical, and point out anything fragile or off-limits. Let Scrub Club know about pets, access arrangements, or product preferences when you discuss the visit. Don’t share access codes in the quote form.',
+	},
+	{
+		question: 'Can I ask for only certain rooms or extra tasks?',
+		answer: 'Tell us which rooms matter most and what you’d like left out. Mention extras such as appliance interiors so Scrub Club can confirm which are included in your service and which need to be quoted separately.',
+	},
+	{
+		question: 'Can I schedule regular house cleaning?',
+		answer: 'Ask Scrub Club about weekly or biweekly visits and available Membership options. Tell us which spaces need the most attention between visits so we can talk through what fits.',
+	},
+];
+---
+
+<SiteLayout title="House & Residential Cleaning in Calgary | Scrub Club" description={description}>
+	<PhotoHero title="House Cleaning Services" accent="in Calgary" caption={null} showContactDetails={false}
+		description="Keeping up with cleaning looks different in every home. You might want regular help with the kitchen, bathrooms, and floors, or a more detailed clean before you move. Scrub Club helps Calgary households find the right service for their space, from routine house cleaning to one-time deep cleans and rental turnovers.">
+		<a slot="secondary-action" class="font-extrabold text-royal underline underline-offset-4" href="#cleaning-options">Compare Cleaning Services</a>
+	</PhotoHero>
+	<Section id="cleaning-options">
+		<SectionHeading id="cleaning-options" title="Which clean is right for your home?"
+			description="Start with what you need help with today. The service pages explain what’s included and what to discuss before you book." />
+		<div class="grid gap-6 md:grid-cols-2">
+			{cards.map((service) => <ServiceCard service={service} linkLabel={`Explore ${service.name}`} />)}
+		</div>
+	</Section>
+	<Section id="membership" tone="sky">
+		<div class="grid items-center gap-8 md:grid-cols-[3fr_2fr] md:gap-12">
+			<div>
+				<SectionHeading id="membership" align="left" title="One-time or recurring?" />
+				<div class="space-y-4 text-muted">
+					<p>A one-time clean is a good starting point when you need help with a particular job, such as getting ready for visitors or tackling buildup.</p>
+					<p>If you mainly want help keeping up with the same rooms over time, ask about weekly or biweekly house cleaning and which Scrub Club Membership options are available. Not sure what your first visit should include? Tell us what already gets cleaned regularly and where you’d like more help.</p>
+					<p><a class="font-bold text-royal underline underline-offset-4" href={`${houseCleaning.href}#membership`}>Explore Scrub Club Membership</a></p>
+				</div>
+			</div>
+			<div class="grid min-h-52 place-items-center rounded-2xl border border-line bg-white shadow-sm" aria-hidden="true">
+				<div class="grid size-32 place-items-center rounded-full bg-sky-50 text-royal"><CalendarDays size={64} stroke-width={1.5} /></div>
+			</div>
+		</div>
+	</Section>
+	<Section id="quote-prep">
+		<SectionHeading id="quote-prep" title="What helps us quote your clean"
+			description="You don’t need to know which package you want before you call. These details help us talk through the scope with you before you book." />
+		<ol class="grid gap-4 md:grid-cols-3">
+			{quoteDetails.map(({ icon: Icon, title, text }) => (
+				<li>
+					<Card class="h-full">
+						<span class="mb-4 grid size-11 place-items-center rounded-xl bg-sky-50 text-royal" aria-hidden="true"><Icon size={22} /></span>
+						<h3>{title}</h3>
+						<p class="mt-2 text-muted">{text}</p>
+					</Card>
+				</li>
+			))}
+		</ol>
+	</Section>
+	<Section id="coverage" tone="muted">
+		<div class="mx-auto max-w-3xl">
+			<MapPin class="mb-3 text-royal" size={28} aria-hidden="true" />
+			<SectionHeading id="coverage" align="left" title="Cleaning in Calgary and nearby communities" />
+			<div class="space-y-4 text-muted">
+				<p>We serve {serviceAreas.slice(0, -1).join(', ')}, and {serviceAreas.at(-1)}. If you’re near the edge of our service area, <a class="font-bold text-royal underline underline-offset-4" href={phone.href}>give us a call</a> with your community and the type of clean you need.</p>
+				<p><a class="font-bold text-royal underline underline-offset-4" href="/about/">Get to know Scrub Club</a> or <a class="font-bold text-royal underline underline-offset-4" href="/#why-scrubclub">read what customers have shared</a>.</p>
+				<p class="text-sm">Cleaning a workplace instead? <a class="font-bold text-royal underline underline-offset-4" href={commercial.href}>Explore commercial cleaning</a>.</p>
+			</div>
+		</div>
+	</Section>
+	<Section id="faq">
+		<SectionHeading id="faq" title="House cleaning questions" />
+		<div class="mx-auto max-w-3xl divide-y divide-line">
+			{faqs.map(({ question, answer }) => (
+				<div class="py-5 first:pt-0 last:pb-0">
+					<h3>{question}</h3>
+					<p class="mt-2 text-muted">{answer}</p>
+				</div>
+			))}
+		</div>
+	</Section>
+	<QuoteCta title="Not sure which clean to choose?"
+		description="Tell us about your home and what you want to get done. We’ll talk through the options before you book." showQuoteLink />
+</SiteLayout>

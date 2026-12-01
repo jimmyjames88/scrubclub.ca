@@ -1,0 +1,34 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import Card from '../../components/Card.astro';
+import Membership from '../../components/Membership.astro';
+import QuoteCta from '../../components/QuoteCta.astro';
+import { residential } from '../../data/routes';
+import { residentialDetails } from '../../data/residential';
+
+export const getStaticPaths = (() => residential.children.map((service) => ({
+	params: { service: service.slug }, props: { service },
+}))) satisfies GetStaticPaths;
+const { service } = Astro.props;
+const { title, description, scopeTitle, scope, note, related } = residentialDetails[service.slug];
+---
+
+<SiteLayout title={`${title} | Scrub Club`} description={description}>
+	<PageHero title={title} description={description} residentialChild service={service.slug} />
+	<Section id="scope">
+		<SectionHeading id="scope" align="left" title={scopeTitle} />
+		<div class="mt-5 grid gap-5 md:grid-cols-3">
+			{scope.map(({ title, text }) => <Card tone="muted"><h3>{title}</h3><p class="mt-2 text-muted">{text}</p></Card>)}
+		</div>
+	</Section>
+	{service.slug === 'house-cleaning' && <Membership />}
+	<Section id="before-booking">
+		<SectionHeading id="before-booking" align="left" title="What to know before booking" description={note} />
+		<p class="mt-4"><a class="font-bold text-royal underline" href={related.href}>Compare with {related.label}</a></p>
+	</Section>
+	<QuoteCta service={service.slug} />
+</SiteLayout>

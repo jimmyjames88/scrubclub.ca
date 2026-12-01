@@ -1,0 +1,64 @@
+---
+import { HeartHandshake, MessagesSquare, ScanSearch, ShieldCheck, UsersRound } from '@lucide/astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import PhotoHero from '../components/PhotoHero.astro';
+import Section from '../components/Section.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import QuoteCta from '../components/QuoteCta.astro';
+import Card from '../components/Card.astro';
+import { serviceAreas } from '../data/homepage';
+import { commercial, residential } from '../data/routes';
+
+const description = 'Meet Sheena, the Calgary founder of Scrub Club Cleaning. Learn what guides our home and office cleaning services, who we serve, and how to get in touch.';
+const values = [
+	{ icon: ShieldCheck, title: 'Integrity', text: 'Be clear about what’s included and follow through on the work we’ve agreed to.' },
+	{ icon: ScanSearch, title: 'Attention to detail', text: 'Ask which areas need extra care rather than assuming every space needs the same clean.' },
+	{ icon: MessagesSquare, title: 'Communication', text: 'Listen before recommending a service, and explain what to expect before you book.' },
+	{ icon: UsersRound, title: 'Teamwork', text: 'Make sure your priorities are understood by the people who will be cleaning your space.' },
+	{ icon: HeartHandshake, title: 'Respect', text: 'Treat your home or workplace, belongings, and time with care.' },
+];
+---
+
+<SiteLayout title="About Scrub Club Cleaning | Calgary" description={description}>
+	<PhotoHero title="About" accent="Scrub Club Cleaning" caption="Illustrative photos" showContactDetails={false}
+		description="Scrub Club started in Calgary with a simple goal: help people spend less of their free time catching up on cleaning. Today, we connect households and businesses with vetted, insured cleaners and give customers one place to call with questions about their clean." />
+	<Section id="our-story">
+		<div class="grid items-center gap-8 md:grid-cols-[3fr_2fr] md:gap-12">
+			<div>
+				<SectionHeading id="our-story" eyebrow="From our founder" align="left" title="Why I Started Scrub Club" />
+				<div class="space-y-4 text-muted">
+					<p>I’m Sheena, the founder and owner of Scrub Club Cleaning. When I was balancing work and raising a family, cleaning was the job that followed me into the evening. If I didn’t get to it then, it took up part of the weekend. Either way, it meant less time with family and friends.</p>
+					<p>I started Scrub Club because I wanted it to be easier to ask for help with that part of life. For some people, that means coming home on a Friday without a list of chores waiting. For others, it means having one less thing to manage at work. What matters to me is that the help fits the space and gives people some of their time back.</p>
+				</div>
+			</div>
+			<img class="mx-auto block aspect-[4/5] h-auto w-full max-w-sm rounded-2xl bg-surface object-cover" src="/services/bathroom-detailing.jpg" alt="" width="298" height="140" loading="lazy" decoding="async" />
+		</div>
+	</Section>
+	<Section id="values" tone="muted">
+		<SectionHeading id="values" align="left" title="What we stand for" />
+		<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{values.map(({ icon: Icon, title, text }) => (
+				<li>
+					<Card class="h-full">
+						<span class="mb-4 grid size-11 place-items-center rounded-xl bg-sky-50 text-royal" aria-hidden="true"><Icon size={22} /></span>
+						<h3>{title}</h3>
+						<p class="mt-2 text-muted">{text}</p>
+					</Card>
+				</li>
+			))}
+		</ul>
+	</Section>
+	<Section id="coverage" tone="sky">
+		<div class="grid items-center gap-8 md:grid-cols-[3fr_2fr] md:gap-12">
+			<div>
+				<SectionHeading id="coverage" align="left" title="Cleaning in Calgary and nearby communities" />
+				<div class="space-y-4 text-muted">
+					<p>We serve {serviceAreas.slice(0, -1).join(', ')}, and {serviceAreas.at(-1)}. Explore <a class="font-bold text-royal underline" href={residential.href}>residential cleaning</a> for everyday upkeep, deep cleans, and moves, or see <a class="font-bold text-royal underline" href={commercial.href}>commercial cleaning</a> for offices and workplaces.</p>
+					<p><a class="font-bold text-royal underline" href="/#why-scrubclub">Read what our customers have shared</a>.</p>
+				</div>
+			</div>
+			<img class="block aspect-[3/2] w-full rounded-2xl bg-surface object-cover" src="/services/residential-interior.jpg" alt="" width="298" height="140" loading="lazy" decoding="async" />
+		</div>
+	</Section>
+	<QuoteCta />
+</SiteLayout>

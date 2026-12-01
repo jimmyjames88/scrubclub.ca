@@ -1,0 +1,36 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import { navigation, residential } from '../data/routes';
+import { phone } from '../data/homepage';
+import Button from './Button.astro';
+import PhoneIcon from './PhoneIcon.astro';
+
+interface Props { mobile?: boolean }
+const { mobile = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const linkStyle = 'block rounded-md px-2.5 py-2 text-sm font-bold text-muted no-underline hover:text-royal aria-[current=page]:text-royal';
+---
+
+<nav class={mobile ? 'grid gap-1' : 'hidden items-center gap-2 min-[62rem]:flex'} aria-label="Main navigation">
+	{navigation.map(({ href, label }) => (
+		href === residential.href ? (
+			<div class:list={['relative items-center', mobile ? 'block' : 'flex']} data-service-hover={mobile ? undefined : ''}>
+				<a class:list={[linkStyle, mobile && 'mr-10']} href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+				<details class:list={[mobile && 'static [&>summary]:absolute [&>summary]:top-0 [&>summary]:right-0']} data-service-menu>
+					<summary class="grid size-9 cursor-pointer list-none place-items-center rounded-md text-navy [&::-webkit-details-marker]:hidden">
+						<ChevronDown size={16} aria-hidden="true" />
+						<span class="sr-only">Residential services</span>
+					</summary>
+					<div class={mobile ? 'mt-1 mb-2' : 'absolute top-full left-0 z-10 w-60 pt-2'}>
+						<ul class={mobile ? 'w-full border-l border-line pl-2' : 'rounded-xl border border-line bg-white p-2 shadow-lg'}>
+							{residential.children.map((service) => (
+								<li><a class={linkStyle} href={service.href} aria-current={path === service.href ? 'page' : undefined}>{service.label}</a></li>
+							))}
+						</ul>
+					</div>
+				</details>
+			</div>
+		) : <a class={linkStyle} href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>
+	))}
+	{mobile && <div class="p-2 sm:hidden"><Button href={phone.href} size="small"><PhoneIcon /> {phone.label}</Button></div>}
+</nav>

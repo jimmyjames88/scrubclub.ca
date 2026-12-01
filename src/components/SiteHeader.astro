@@ -3,40 +3,56 @@ import { Menu } from '@lucide/astro';
 import Brand from './Brand.astro';
 import Button from './Button.astro';
 import PhoneIcon from './PhoneIcon.astro';
-import { links, phone } from '../data/homepage';
-
-const linkStyle = 'text-[.875rem] font-bold text-muted no-underline hover:text-royal';
+import SiteNavigation from './SiteNavigation.astro';
+import { phone } from '../data/homepage';
 ---
 
 <header class="relative z-2 flex items-center justify-between gap-4 border-b border-line bg-white px-[clamp(1rem,3vw,2.5rem)] py-4">
 	<Brand />
-	<nav class="hidden items-center gap-[clamp(.9rem,1.6vw,1.65rem)] min-[74rem]:flex" aria-label="Main navigation">
-		{links.map(([id, label]) => <a class={linkStyle} href={`#${id}`}>{label}</a>)}
-	</nav>
+	<SiteNavigation />
 	<div class="flex items-center gap-3">
 		<div class="hidden whitespace-nowrap sm:block"><Button href={phone.href} size="small"><PhoneIcon /> {phone.label}</Button></div>
-		<details class="min-[74rem]:hidden">
+		<details class="min-[62rem]:hidden" data-mobile-menu>
 			<summary class="block cursor-pointer p-2.5 text-navy [&::-webkit-details-marker]:hidden">
 				<Menu size={24} aria-hidden="true" />
 				<span class="sr-only">Menu</span>
 			</summary>
-			<nav class="absolute inset-x-0 top-full grid gap-1 bg-white px-4 py-3 shadow-[0_12px_20px_#0f172a24]" aria-label="Mobile navigation">
-				{links.map(([id, label]) => <a class:list={['p-2', linkStyle]} href={`#${id}`}>{label}</a>)}
-				<div class="p-2 whitespace-nowrap sm:hidden"><Button href={phone.href} size="small"><PhoneIcon /> {phone.label}</Button></div>
-			</nav>
+			<div class="absolute inset-x-0 top-full max-h-[65dvh] overflow-y-auto bg-white px-4 py-3 shadow-[0_12px_20px_#0f172a24]">
+				<SiteNavigation mobile />
+			</div>
 		</details>
 	</div>
 </header>
 
 <script>
-	const menu = document.querySelector<HTMLDetailsElement>('header details');
-	menu?.addEventListener('click', (event) => {
-		if (event.target instanceof Element && event.target.closest('a')) menu.open = false;
-	});
-	menu?.addEventListener('keydown', (event) => {
-		if (event.key === 'Escape' && menu.open) {
-			menu.open = false;
-			menu.querySelector('summary')?.focus();
-		}
-	});
+	for (const menu of document.querySelectorAll<HTMLDetailsElement>('[data-mobile-menu], [data-service-menu]')) {
+		const hoverTarget = menu.closest('[data-service-hover]');
+		const summary = menu.querySelector('summary');
+		let openedByHover = false;
+
+		hoverTarget?.addEventListener('pointerenter', (event) => {
+			if (!(event instanceof PointerEvent) || event.pointerType !== 'mouse' || menu.open) return;
+			menu.open = openedByHover = true;
+		});
+		hoverTarget?.addEventListener('pointerleave', () => {
+			if (openedByHover && !menu.querySelector('ul')?.contains(document.activeElement)) {
+				menu.open = openedByHover = false;
+			}
+		});
+		hoverTarget?.addEventListener('focusout', (event) => {
+			if (!openedByHover || hoverTarget.matches(':hover')) return;
+			if (event instanceof FocusEvent && event.relatedTarget instanceof Node && hoverTarget.contains(event.relatedTarget)) return;
+			menu.open = openedByHover = false;
+		});
+		summary?.addEventListener('click', () => { openedByHover = false; });
+		menu.addEventListener('click', (event) => {
+			if (event.target instanceof Element && event.target.closest('a')) menu.open = openedByHover = false;
+		});
+		(hoverTarget ?? menu).addEventListener('keydown', (event) => {
+			if (!(event instanceof KeyboardEvent) || event.key !== 'Escape' || !menu.open) return;
+			event.stopPropagation();
+			menu.open = openedByHover = false;
+			summary?.focus();
+		});
+	}
 </script>

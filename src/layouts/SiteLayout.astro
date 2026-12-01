@@ -1,0 +1,36 @@
+---
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description: string;
+	noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en-CA">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#02a9ea" />
+		{noindex && <meta name="robots" content="noindex" />}
+		<title>{title}</title>
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" type="image/png" href="/new-logo-house.png" />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap" />
+	</head>
+	<body class="min-h-screen bg-[linear-gradient(180deg,#02a9ea,#0096e6_45%,#0080db)] p-[clamp(.75rem,1vw,2rem)] max-sm:pb-[calc(6rem+env(safe-area-inset-bottom))]">
+		<a class="fixed top-3 left-3 z-4 -translate-y-[calc(100%+1rem)] rounded-lg bg-white px-4 py-[.65rem] underline focus:translate-y-0" href="#main">Skip to content</a>
+		<div class="site mx-auto max-w-site overflow-clip rounded-[clamp(1.25rem,3vw,2.25rem)] border border-white/40 bg-white shadow-[0_25px_60px_-15px_#00307873]" id="top">
+			<SiteHeader />
+			<main id="main" tabindex="-1"><slot /></main>
+			<SiteFooter />
+		</div>
+	</body>
+</html>

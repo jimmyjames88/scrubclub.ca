@@ -1,0 +1,24 @@
+---
+import Button from './Button.astro';
+import PhoneIcon from './PhoneIcon.astro';
+import Section from './Section.astro';
+import SectionHeading from './SectionHeading.astro';
+import { phone } from '../data/homepage';
+import { quoteHref, quoteServices } from '../data/routes';
+
+interface Props {
+	service?: (typeof quoteServices)[number]['slug'];
+	title?: string;
+	description?: string;
+	showQuoteLink?: boolean;
+}
+const { service, title = 'Let’s talk about your clean', description = 'Tell us about your space and what you need cleaned. We’ll talk through your options before you book.', showQuoteLink = false } = Astro.props;
+---
+
+<Section id="quote" tone="blue">
+	<SectionHeading id="quote" tone="light" title={title} description={description} />
+	<div class="flex flex-wrap items-center justify-center gap-4">
+		<Button href={phone.href} variant="cyan"><PhoneIcon /> Call {phone.label}</Button>
+		{showQuoteLink && <Button href={quoteHref(service)} variant="outline">Request a Quote</Button>}
+	</div>
+</Section>

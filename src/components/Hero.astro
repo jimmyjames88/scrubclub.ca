@@ -12,7 +12,7 @@ import { googleRating, phone } from '../data/homepage';
 		<div class="relative z-2 px-4 pt-32 pb-3 text-center">
 			<Badge label><Trophy class="flex-none" size={16} aria-hidden="true" />Welcome to Scrub Club</Badge>
 			<h1 id="hero-title" class="mx-auto mt-4 mb-8 text-[clamp(1.75rem,5.2vw,3.75rem)] leading-[1.12]">Calgary Home &amp; Office <span class="block text-sky-text">Cleaning Services</span></h1>
-			<Button class="[@media(max-width:40rem)]:w-[min(100%,22rem)]" href="#quote">Call for a Free Quote</Button>
+			<Button class="[@media(max-width:40rem)]:w-[min(100%,22rem)]" href={phone.href}>Call for a Free Quote</Button>
 			<div class="mt-8 flex flex-wrap items-center justify-center gap-2">
 				<a class="flex items-center justify-center gap-[.45rem] font-extrabold no-underline hover:text-royal" href={phone.href}><PhoneIcon /> {phone.label}</a>
 				<Badge tone="amber"><Star class="flex-none fill-current" size={14} aria-hidden="true" />{googleRating} out of 5 on Google</Badge>

@@ -3,7 +3,7 @@ const { footer = false } = Astro.props;
 interface Props { footer?: boolean }
 ---
 
-<a href="#top" aria-label="Scrub Club home" class:list={['inline-flex items-center gap-3 no-underline', footer ? 'text-white' : 'text-[#0a2540]']}>
+<a href="/" aria-label="Scrub Club home" class:list={['inline-flex items-center gap-3 no-underline', footer ? 'text-white' : 'text-[#0a2540]']}>
 	<img class:list={['block aspect-[square] h-auto shrink-0 rounded-xl bg-white object-contain p-1 w-20']}
 		src="/new-logo-house.png" width="329" height="211" alt="" />
 	<span>
