@@ -21,6 +21,7 @@ Use the **Astro** framework preset, `npm run build`, and no Output Directory ove
 - `src/pages/index.astro` assembles the homepage and its marketing sections.
 - The homepage uses the animated `src/components/Hero.astro`. About uses `src/components/PhotoHero.astro` with page-specific copy. To switch the homepage to the photo hero, point the homepage’s `Hero` import to `src/components/PhotoHero.astro` without passing About’s props.
 - `src/components/` contains the reusable `Section`, `SectionHeading`, `Button`, `Badge`, and `Card` components, along with the site header, footer, and illustrated hero. `Section` and `SectionHeading` should use the same `id` so the section has an accessible heading. Use the optional `eyebrow` prop to show a badge above the title.
+- Use `Heading.astro` for standalone headings, for example `<Heading level={3}>Title</Heading>`. Choose `level` for the document outline (`1`–`6`), and use `variant` only when the visual style should differ from the default for that level. Keep section titles in `SectionHeading`, which uses `Heading` internally.
 - `Button` supports `primary`, `navy`, `cyan`, `purple`, and `outline` variants. The commercial proposal link uses `variant="purple"`.
 - Import Lucide icons as named Astro components from `@lucide/astro`. Hide decorative icons from assistive technology when adjacent text already conveys their meaning.
 - Tailwind CSS runs through Astro’s Vite plugin. `src/styles/global.css` defines the theme tokens and base typography; use Tailwind utilities in the Astro templates for layout and styling. Keep variant classes as complete strings so Tailwind can detect them. The illustrated hero’s custom animation keyframes live in `src/components/HeroArt.astro`.
@@ -33,6 +34,8 @@ Use the **Astro** framework preset, `npm run build`, and no Output Directory ove
 ## Quote form and launch
 
 Contact is phone-first. The quote form is visible with submissions disabled by default. It’s for personal follow-up, not a price calculator, payment flow, or confirmed booking. Returning clients can use the separate hosted BookingKoala booking link. The embedded Google map shows the Calgary area, not an office address.
+
+The homepage hero quote form passes only the selected service, optional measurements, and frequency to Contact. Visitors can use those details when calling or add their contact information and submit if online requests are enabled. The homepage does not send an inquiry or collect contact information.
 
 The optional job details are validated on the server and included in the quote email. The condition scale runs from 1 (light upkeep) to 10 (heavy buildup throughout); room counts and size estimates refer to the space that needs cleaning.
 

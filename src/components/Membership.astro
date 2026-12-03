@@ -4,6 +4,7 @@ import Section from './Section.astro';
 import SectionHeading from './SectionHeading.astro';
 import Badge from './Badge.astro';
 import Card from './Card.astro';
+import Heading from './Heading.astro';
 
 const schedules = [
 	{
@@ -30,7 +31,7 @@ const schedules = [
 				<CalendarDays class={`shrink-0 rounded-xl p-2 ${tone === 'blue' ? 'bg-blue-100 text-royal' : 'bg-emerald-100 text-emerald-900'}`} size={44} aria-hidden="true" />
 				<div class="min-w-0 flex-1">
 					<div class="flex flex-wrap items-center justify-between gap-2">
-						<h3>{title}</h3>
+						<Heading level={3}>{title}</Heading>
 						<Badge tone={tone}>{frequency}</Badge>
 					</div>
 					<p class="mt-2 text-muted">{description}</p>
@@ -41,7 +42,7 @@ const schedules = [
 	<Card tone="blue" class="mt-5 flex flex-wrap items-start gap-4 sm:flex-nowrap sm:items-center">
 		<Sparkles class="shrink-0 rounded-xl bg-white p-2 text-royal" size={44} aria-hidden="true" />
 		<div>
-			<h3>Ask about Scrub Club Membership</h3>
+			<Heading level={3}>Ask about Scrub Club Membership</Heading>
 			<p class="mt-2 max-w-3xl text-muted">Tell us which rooms get used most, what you want the first visit to address, and how often you’d like help. We’ll talk through available Membership options and what might fit your home.</p>
 		</div>
 	</Card>

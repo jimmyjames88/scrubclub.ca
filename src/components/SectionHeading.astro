@@ -1,6 +1,7 @@
 ---
 import type { ComponentProps } from 'astro/types';
 import Badge from './Badge.astro';
+import Heading from './Heading.astro';
 
 interface Props {
 	id: string;
@@ -15,6 +16,6 @@ const { id, eyebrow, title, description, tone, align = 'center' } = Astro.props;
 
 <div class:list={['max-w-3xl', align === 'center' ? 'mx-auto mb-12 text-center' : 'mb-5']}>
 	{eyebrow && <Badge tone={tone} label>{eyebrow}</Badge>}
-	<h2 id={`${id}-title`} class:list={[eyebrow && 'mt-4', tone === 'light' && 'text-[clamp(1.875rem,4vw,3rem)] text-white']}>{title}</h2>
+	<Heading level={2} variant={tone === 'light' ? 'section-light' : 'section'} id={`${id}-title`} class:list={[eyebrow && 'mt-4']}>{title}</Heading>
 	{description && <p class:list={['mt-4 text-[clamp(1rem,1.5vw,1.125rem)]', tone === 'light' ? 'mx-auto max-w-[42rem] text-[#dbeafe]' : 'text-muted']}>{description}</p>}
 </div>

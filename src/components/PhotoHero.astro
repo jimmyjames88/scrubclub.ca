@@ -3,6 +3,7 @@ import { Star, Trophy } from '@lucide/astro';
 import { googleRating, phone } from '../data/homepage';
 import Badge from './Badge.astro';
 import Button from './Button.astro';
+import Heading from './Heading.astro';
 import PhoneIcon from './PhoneIcon.astro';
 
 interface Props {
@@ -34,16 +35,16 @@ const edgePhoto = photoLayout === 'edge';
 			<slot name="eyebrow">
 				{!edgePhoto && <Badge label><Trophy class="flex-none" size={16} aria-hidden="true" />Welcome to Scrub Club</Badge>}
 			</slot>
-			<h1 id="hero-title" class:list={['mt-5 mb-6 max-w-[13ch] text-[clamp(2rem,5.2vw,3.75rem)] leading-[1.03]', !edgePhoto && 'max-md:mx-auto']}>
-				{title} <span class="text-sky-text">{accent}</span>
-			</h1>
+			<Heading level={1} variant="photo" id="hero-title" class:list={['mt-5 mb-6 max-w-[13ch]', !edgePhoto && 'max-md:mx-auto']}>
+				{title}{' '}<span class="text-sky-text">{accent}</span>
+			</Heading>
 			{description && <p class:list={['mb-6 max-w-lg text-muted', !edgePhoto && 'max-md:mx-auto']}>{description}</p>}
 			<div class:list={['flex flex-wrap items-center gap-x-5 gap-y-3', !edgePhoto && 'max-md:justify-center']}>
 				<Button href={phone.href}>Call for a Free Quote</Button>
 				<slot name="secondary-action" />
 			</div>
 			{showContactDetails && <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 max-md:justify-center">
-				<a class="inline-flex items-center gap-[.45rem] font-extrabold no-underline hover:text-royal" href={phone.href}><PhoneIcon /> {phone.label}</a>
+				<a class="inline-flex items-center gap-[.45rem] no-underline hover:text-royal" href={phone.href}><PhoneIcon /> {phone.label}</a>
 				<Badge tone="amber"><Star class="flex-none fill-current" size={14} aria-hidden="true" />{googleRating} out of 5 on Google</Badge>
 			</div>}
 		</div>
@@ -55,10 +56,10 @@ const edgePhoto = photoLayout === 'edge';
 		) : (
 			<div class:list={[caption && 'pb-7']}>
 				<div class="relative">
-					<img {...photo} class="aspect-[6/5] w-full rounded-2xl border-4 border-white bg-surface object-cover object-[57%_center] shadow-xl" fetchpriority="high" />
-					{caption && <figure class="absolute -bottom-7 left-[3%] w-[46%] overflow-hidden rounded-xl border-4 border-white bg-white shadow-lg max-md:left-1/2 max-md:-translate-x-1/2 max-md:text-center">
+					<img {...photo} class="aspect-[6/5] w-full rounded-2xl bg-surface object-cover object-[57%_center]" fetchpriority="high" />
+					{caption && <figure class="absolute -bottom-7 left-[3%] w-[46%] overflow-hidden rounded-xl bg-white max-md:left-1/2 max-md:-translate-x-1/2 max-md:text-center">
 						<img src="/services/residential-banner.jpg" alt="" class="aspect-[5/3] w-full object-cover" width="304" height="111" />
-						<figcaption class="px-2 py-1.5 text-xs font-extrabold">{caption}</figcaption>
+						<figcaption class="px-2 py-1.5 text-xs">{caption}</figcaption>
 					</figure>}
 				</div>
 			</div>

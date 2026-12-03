@@ -2,6 +2,7 @@
 import type { services } from '../data/homepage';
 import Badge from './Badge.astro';
 import Card from './Card.astro';
+import Heading from './Heading.astro';
 
 interface Props {
 	service: Omit<(typeof services)[number], 'name' | 'badge' | 'description'> & {
@@ -20,10 +21,10 @@ const { id, name, icon: Icon, tone, badge, description, photo, href } = Astro.pr
 	<img class="block aspect-[298/140] h-auto w-full bg-surface object-cover" src={photo} alt="" width="298" height="140" loading="lazy" decoding="async" />
 	<div class="flex flex-1 flex-col p-6">
 		<div class="mb-[.85rem] flex flex-wrap items-center justify-between gap-2"><Icon class="text-royal" size={24} aria-hidden="true" /><Badge tone={tone}>{badge}</Badge></div>
-		<h3>{name}</h3>
+		<Heading level={3}>{name}</Heading>
 		<p class="mt-[.55rem] mb-4 text-[.875rem] text-muted">{description}</p>
-		<div class="mt-auto border-t border-line pt-[.85rem] text-[.8125rem]">
-			<a class="font-extrabold text-royal underline underline-offset-[.15em]" href={href} aria-label={Astro.props.linkLabel ? undefined : `Learn about ${name}`}>{linkLabel} <span aria-hidden="true">→</span></a>
+		<div class="mt-auto pt-[.85rem] text-[.8125rem]">
+			<a class="text-royal underline underline-offset-[.15em]" href={href} aria-label={Astro.props.linkLabel ? undefined : `Learn about ${name}`}>{linkLabel} <span aria-hidden="true">→</span></a>
 		</div>
 	</div>
 </Card>

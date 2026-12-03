@@ -1,5 +1,6 @@
 ---
 import Section from './Section.astro';
+import Heading from './Heading.astro';
 import SectionHeading from './SectionHeading.astro';
 
 interface Props {
@@ -12,11 +13,11 @@ const { title, faqs } = Astro.props;
 
 <Section id="faq">
 	<SectionHeading id="faq" title={title} />
-	<div class="mx-auto max-w-3xl divide-y divide-line">
+	<div class="mx-auto max-w-3xl">
 		{faqs.map(({ question, answer, link }) => (
 			<div class="py-5 first:pt-0 last:pb-0">
-				<h3>{question}</h3>
-				<p class="mt-2 text-muted">{answer}{link && <> <a class="font-bold text-royal underline underline-offset-4" href={link.href}>{link.label}</a>.</>}</p>
+				<Heading level={3}>{question}</Heading>
+				<p class="mt-2 text-muted">{answer}{link && <> <a class="text-royal underline underline-offset-4" href={link.href}>{link.label}</a>.</>}</p>
 			</div>
 		))}
 	</div>

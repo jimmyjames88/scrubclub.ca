@@ -35,11 +35,11 @@ const mapEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${m
 			<div>
 				<SectionHeading id="call" align="left" title="Our Calgary-area service area"
 					description={`We serve ${serviceAreas[0]} and nearby communities: ${serviceAreas.slice(1).join(', ')}. Call if you’re unsure whether we cover your neighbourhood.`} />
-				<a class="inline-flex items-center gap-2 font-bold text-royal underline underline-offset-4" href={mapUrl}>
+				<a class="inline-flex items-center gap-2 text-royal underline underline-offset-4" href={mapUrl}>
 					<MapPin size={18} aria-hidden="true" /> View Calgary on Google Maps
 				</a>
 			</div>
-			<iframe class="block aspect-[4/3] w-full rounded-2xl border border-line bg-white" src={mapEmbed}
+			<iframe class="block aspect-[4/3] w-full rounded-2xl bg-white" src={mapEmbed}
 				title="Google Maps view of Calgary, Alberta, and surrounding communities" loading="lazy"
 				referrerpolicy="no-referrer"></iframe>
 		</div>

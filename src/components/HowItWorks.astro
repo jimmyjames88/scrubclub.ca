@@ -1,6 +1,7 @@
 ---
 import Button from './Button.astro';
 import Card from './Card.astro';
+import Heading from './Heading.astro';
 import Section from './Section.astro';
 import SectionHeading from './SectionHeading.astro';
 
@@ -24,9 +25,9 @@ const colors = ['bg-royal', 'bg-[#e6a32e]', 'bg-[#047857]'];
 	<ol class="grid gap-6 text-center min-[44rem]:grid-cols-3">
 		{steps.map(({ title, text }, index) => (
 			<li>
-				<Card tone="muted" class="h-full">
-					<span class:list={['mx-auto mb-[1.35rem] grid size-16 place-items-center rounded-2xl text-[1.5rem] font-extrabold text-white shadow-[0_6px_12px_#0f172a26]', colors[index]]} aria-hidden="true">{index + 1}</span>
-					<h3>{title}</h3>
+				<Card tone="white" class="h-full">
+					<span class:list={['mx-auto mb-[1.35rem] grid size-16 place-items-center rounded-2xl text-[1.5rem] text-white', colors[index]]} aria-hidden="true">{index + 1}</span>
+					<Heading level={3}>{title}</Heading>
 					<p class="mt-[.55rem] text-[.875rem] text-muted">{text}</p>
 				</Card>
 			</li>

@@ -1,5 +1,6 @@
 ---
 import Button from './Button.astro';
+import Heading from './Heading.astro';
 import PhoneIcon from './PhoneIcon.astro';
 import ResidentialBreadcrumb from './ResidentialBreadcrumb.astro';
 import { phone } from '../data/homepage';
@@ -19,11 +20,11 @@ const residentialService = residentialChild && residential.children.find((item) 
 <section class="bg-surface px-6 py-[clamp(2.5rem,7vw,5.75rem)]">
 	<div class="mx-auto max-w-content">
 		{residentialService && <ResidentialBreadcrumb label={residentialService.label} />}
-		<h1 class="max-w-3xl text-[clamp(2rem,5vw,4rem)] leading-[1.07] font-extrabold tracking-tight text-navy">{title}</h1>
+		<Heading level={1} variant="page" class="max-w-3xl">{title}</Heading>
 		<p class="mt-4 max-w-2xl text-lg text-muted">{description}</p>
 		{actions && <div class="mt-6 flex flex-wrap items-center gap-4">
 			<Button href={phone.href}><PhoneIcon /> Call {phone.label}</Button>
-			<a href={quoteHref(service)} class="font-bold text-royal underline underline-offset-4">Request a Quote</a>
+			<a href={quoteHref(service)} class="text-royal underline underline-offset-4">Request a Quote</a>
 		</div>}
 		<slot />
 	</div>

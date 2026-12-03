@@ -6,6 +6,7 @@ import Section from '../components/Section.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import Card from '../components/Card.astro';
+import Heading from '../components/Heading.astro';
 import { serviceAreas } from '../data/homepage';
 import { commercial, residential } from '../data/routes';
 
@@ -41,7 +42,7 @@ const values = [
 				<li>
 					<Card class="h-full">
 						<span class="mb-4 grid size-11 place-items-center rounded-xl bg-sky-50 text-royal" aria-hidden="true"><Icon size={22} /></span>
-						<h3>{title}</h3>
+						<Heading level={3}>{title}</Heading>
 						<p class="mt-2 text-muted">{text}</p>
 					</Card>
 				</li>
@@ -53,8 +54,8 @@ const values = [
 			<div>
 				<SectionHeading id="coverage" align="left" title="Cleaning in Calgary and nearby communities" />
 				<div class="space-y-4 text-muted">
-					<p>We serve {serviceAreas.slice(0, -1).join(', ')}, and {serviceAreas.at(-1)}. Explore <a class="font-bold text-royal underline" href={residential.href}>residential cleaning</a> for everyday upkeep, deep cleans, and moves, or see <a class="font-bold text-royal underline" href={commercial.href}>commercial cleaning</a> for offices and workplaces.</p>
-					<p><a class="font-bold text-royal underline" href="/#why-scrubclub">Read what our customers have shared</a>.</p>
+					<p>We serve {serviceAreas.slice(0, -1).join(', ')}, and {serviceAreas.at(-1)}. Explore <a class="text-royal underline" href={residential.href}>residential cleaning</a> for everyday upkeep, deep cleans, and moves, or see <a class="text-royal underline" href={commercial.href}>commercial cleaning</a> for offices and workplaces.</p>
+					<p><a class="text-royal underline" href="/#why-scrubclub">Read what our customers have shared</a>.</p>
 				</div>
 			</div>
 			<img class="block aspect-[3/2] w-full rounded-2xl bg-surface object-cover" src="/services/residential-interior.jpg" alt="" width="298" height="140" loading="lazy" decoding="async" />

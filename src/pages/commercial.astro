@@ -6,6 +6,7 @@ import Section from '../components/Section.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Badge from '../components/Badge.astro';
 import Card from '../components/Card.astro';
+import Heading from '../components/Heading.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import Questions from '../components/Questions.astro';
 import QuoteCta from '../components/QuoteCta.astro';
@@ -46,7 +47,7 @@ const faqs = [
 		photo={{ src: '/services/commercial-office.jpg', alt: 'An office reception area next to a glass-walled meeting room', width: 298, height: 140 }}
 		description="Keep the spaces your staff and visitors use ready for the workday. Plan office cleaning or janitorial maintenance around your building, your schedule, and the areas that need it most.">
 		<Badge slot="eyebrow" label><BuildingComplex size={16} aria-hidden="true" />Commercial Cleaning</Badge>
-		<a slot="secondary-action" class="font-extrabold text-royal underline underline-offset-4" href="#workplace-cleaning">Explore Office Cleaning</a>
+		<a slot="secondary-action" class="text-royal underline underline-offset-4" href="#workplace-cleaning">Explore Office Cleaning</a>
 	</PhotoHero>
 	<Section id="cleaning-problem" tone="muted">
 		<div class="grid items-center gap-6 md:grid-cols-[3fr_2fr] md:gap-10">
@@ -61,7 +62,7 @@ const faqs = [
 			<Card tone="sky" class="flex items-start gap-4 sm:items-center">
 				<BuildingComplex class="shrink-0 rounded-xl bg-sky-100 p-3 text-royal" size={56} aria-hidden="true" />
 				<div>
-					<h3>Focus on the spaces people use most</h3>
+					<Heading level={3}>Focus on the spaces people use most</Heading>
 					<p class="mt-2 text-muted">Think about the path someone takes from the front door to a meeting room, and what your team uses every day.</p>
 				</div>
 			</Card>
@@ -76,7 +77,7 @@ const faqs = [
 				<li>
 					<Card tone="muted" class="h-full">
 						<span class="mb-4 grid size-11 place-items-center rounded-xl bg-sky-50 text-royal" aria-hidden="true"><Icon size={22} /></span>
-						<h3>{title}</h3>
+						<Heading level={3}>{title}</Heading>
 						<p class="mt-2 text-muted">{text}</p>
 					</Card>
 				</li>
@@ -85,8 +86,8 @@ const faqs = [
 		<Card tone="blue" class="mt-6 flex items-start gap-4 sm:items-center">
 			<ClipboardList class="shrink-0 rounded-xl bg-sky-100 p-2 text-royal" size={46} aria-hidden="true" />
 			<div>
-				<h3>Office cleaning or house cleaning?</h3>
-				<p class="mt-2 max-w-3xl text-muted">Office cleaning is planned around shared spaces, operating hours, and building access. Looking for help at home instead? <a class="font-bold text-royal underline underline-offset-4" href={residential.href}>Compare residential cleaning services</a>.</p>
+				<Heading level={3}>Office cleaning or house cleaning?</Heading>
+				<p class="mt-2 max-w-3xl text-muted">Office cleaning is planned around shared spaces, operating hours, and building access. Looking for help at home instead? <a class="text-royal underline underline-offset-4" href={residential.href}>Compare residential cleaning services</a>.</p>
 			</div>
 		</Card>
 	</Section>
@@ -97,14 +98,14 @@ const faqs = [
 			<Card tone="sky" class="flex items-start gap-4">
 				<CalendarDays class="shrink-0 rounded-xl bg-blue-100 p-2 text-royal" size={44} aria-hidden="true" />
 				<div>
-					<h3>Ongoing janitorial maintenance</h3>
+					<Heading level={3}>Ongoing janitorial maintenance</Heading>
 					<p class="mt-2 text-muted">Think about what needs attention most often. An entrance that sees steady foot traffic may need more frequent care than a meeting room that’s used once a week.</p>
 				</div>
 			</Card>
 			<Card tone="emerald" class="flex items-start gap-4">
 				<ClipboardList class="shrink-0 rounded-xl bg-emerald-100 p-2 text-emerald-900" size={44} aria-hidden="true" />
 				<div>
-					<h3>A specific cleaning need</h3>
+					<Heading level={3}>A specific cleaning need</Heading>
 					<p class="mt-2 text-muted">If you’re preparing for a client visit or reopening part of an office, tell us the deadline and which rooms matter most. We’ll discuss the scope and confirm availability.</p>
 				</div>
 			</Card>
@@ -123,8 +124,8 @@ const faqs = [
 			</div>
 			<Card id="coverage" class="md:col-start-1 md:row-start-1">
 				<MapPin class="mb-3 text-royal" size={28} aria-hidden="true" />
-				<h3>Office cleaning in Calgary and nearby communities</h3>
-				<p class="mt-2 text-muted">Our service area includes {serviceAreas.slice(0, -1).join(', ')}, and {serviceAreas.at(-1)}. <a class="font-bold text-royal underline underline-offset-4" href={phone.href}>Call with your workplace location</a> so we can confirm coverage.</p>
+				<Heading level={3}>Office cleaning in Calgary and nearby communities</Heading>
+				<p class="mt-2 text-muted">Our service area includes {serviceAreas.slice(0, -1).join(', ')}, and {serviceAreas.at(-1)}. <a class="text-royal underline underline-offset-4" href={phone.href}>Call with your workplace location</a> so we can confirm coverage.</p>
 			</Card>
 		</div>
 	</Section>
@@ -132,9 +133,9 @@ const faqs = [
 	<Section id="service-reviews" tone="muted">
 		<SectionHeading id="service-reviews" title="What Scrub Club customers say"
 			description="Read how Scrub Club customers describe their experiences with property management, home cleaning, and rental turnovers." />
-		<p class="mb-5 flex items-center justify-center gap-2 text-center text-sm font-bold text-navy"><Star class="fill-current text-sky-text" size={18} aria-hidden="true" /> {googleRating} out of 5 on Google</p>
+		<p class="mb-5 flex items-center justify-center gap-2 text-center text-sm text-navy"><Star class="fill-current text-sky-text" size={18} aria-hidden="true" /> {googleRating} out of 5 on Google</p>
 		<ReviewCards layout="columns" />
-		<p class="mt-6 text-center"><a class="font-bold text-royal underline underline-offset-4" href="/about/">Get to know Scrub Club</a></p>
+		<p class="mt-6 text-center"><a class="text-royal underline underline-offset-4" href="/about/">Get to know Scrub Club</a></p>
 	</Section>
 	<QuoteCta title="Tell us about your workplace" service={commercial.slug} showQuoteLink
 		description="Tell us where you’re located and what needs cleaning. We’ll talk through the tasks, timing, and any site requirements before you book." />

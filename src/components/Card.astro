@@ -6,17 +6,17 @@ interface Props extends HTMLAttributes<'div'> {
 }
 const { tone = 'white', class: className, ...attrs } = Astro.props;
 const tones = {
-	white: 'border-line bg-white',
-	muted: 'border-line bg-surface',
-	sky: 'border-[#e0f2fe] bg-[linear-gradient(135deg,#f0f9ff,white)]',
-	blue: 'border-line bg-[linear-gradient(135deg,var(--color-surface),#eff6ff)]',
-	red: 'border-[#fecaca] bg-[#fff7f7]',
-	emerald: 'border-[#a7f3d0] bg-[#f0fdf7]',
+	white: 'bg-white',
+	muted: 'bg-surface',
+	sky: 'bg-[linear-gradient(135deg,#f0f9ff,white)]',
+	blue: 'bg-[linear-gradient(135deg,var(--color-surface),#eff6ff)]',
+	red: 'bg-[#fff7f7]',
+	emerald: 'bg-[#f0fdf7]',
 };
 ---
 
 <div {...attrs} class:list={[
-	'rounded-2xl border p-[var(--card-padding,1.5rem)] shadow-[0_1px_2px_#0f172a0a]',
+	'rounded-2xl p-[var(--card-padding,1.5rem)]',
 	tones[tone],
 	className,
 ]}>

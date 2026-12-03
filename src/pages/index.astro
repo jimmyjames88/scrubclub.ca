@@ -3,6 +3,7 @@ import { BatteryLow, CircleCheck, Star, Germ } from '@lucide/astro';
 import Badge from '../components/Badge.astro';
 import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
+import Heading from '../components/Heading.astro';
 import Hero from '../components/Hero.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import QuoteCta from '../components/QuoteCta.astro';
@@ -37,14 +38,14 @@ const problems = [
 ] as const;
 const audiences = [
 	{
-		id: 'residential', tone: 'sky', badgeTone: 'blue', label: 'Homeowners', subtitle: 'Free your weekends',
+		id: 'residential', badgeTone: 'blue', label: 'Homeowners', subtitle: 'Free your weekends',
 		photo: '/services/residential-banner.jpg', action: { href: residential.href, label: 'Explore Residential Services', variant: 'primary' },
 		title: 'Reclaim Your Home Sanctuary',
 		text: 'Spend less of your weekend scrubbing bathrooms, vacuuming pet hair, and wiping down kitchen counters. Choose a standard or deep clean based on what your home needs.',
 		points: ['Standard & deep cleaning', 'Weekly & biweekly options', 'Move-in & move-out cleaning'],
 	},
 	{
-		id: 'commercial', tone: 'blue', badgeTone: 'purple', label: 'Facility Managers', subtitle: 'Protect your brand image',
+		id: 'commercial', badgeTone: 'purple', label: 'Facility Managers', subtitle: 'Protect your brand image',
 		photo: '/services/commercial-banner.jpg', action: { href: commercial.href, label: 'Explore Commercial Services', variant: 'navy' },
 		title: 'Flawless Corporate Presence',
 		text: 'Make a better first impression with a cleaning plan for your workplace. Ask us about office cleaning and janitorial maintenance.',
@@ -53,7 +54,7 @@ const audiences = [
 ] as const;
 const comparison = [
 	{
-		tone: 'red', icon: '✕', title: 'What Happens When Grime Takes Over',
+		tone: 'white', icon: '✕', title: 'What Happens When Grime Takes Over',
 		description: 'Dust, grease, and everyday foot traffic leave their mark on interior finishes over time.',
 		points: [
 			['Indoor Allergens & Dust', 'Dander, pollen, and fine dust settle on surfaces.'],
@@ -75,9 +76,9 @@ const comparison = [
 ] as const;
 
 const problemTones = {
-	blue: '[--problem-accent:#0057b8] [--problem-ink:#0057b8] [--problem-tint:#eff6ff] [--problem-ring:#bfdbfe]',
-	amber: '[--problem-accent:#e6a32e] [--problem-ink:#935a05] [--problem-tint:#fffbeb] [--problem-ring:#fde68a]',
-	emerald: '[--problem-accent:#008964] [--problem-ink:#067357] [--problem-tint:#ecfdf5] [--problem-ring:#a7f3d0]',
+	blue: '[--problem-accent:#0057b8] [--problem-ink:#0057b8] [--problem-tint:#eff6ff]',
+	amber: '[--problem-accent:#e6a32e] [--problem-ink:#935a05] [--problem-tint:#fffbeb]',
+	emerald: '[--problem-accent:#008964] [--problem-ink:#067357] [--problem-tint:#ecfdf5]',
 };
 const roomyCard = '[--card-padding:clamp(1.25rem,3vw,2rem)]';
 const cardCopy = 'mt-[.55rem] text-[.875rem] text-muted';
@@ -87,7 +88,7 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 <SiteLayout title="Scrub Club | Residential & Commercial Cleaning in Calgary"
 	description="Scrub Club provides residential and commercial cleaning in Calgary and the surrounding area. See our services and call for a free quote.">
 				<Hero />
-				<ul class="highlights flex flex-wrap justify-center gap-x-8 gap-y-3 bg-navy px-5 py-4 text-[.8125rem] font-bold text-white" aria-label="Scrub Club highlights">
+				<ul class="highlights flex flex-wrap justify-center gap-x-8 gap-y-3 bg-navy px-5 py-4 text-[.8125rem] text-white" aria-label="Scrub Club highlights">
 					{highlights.map((highlight) => <li class="flex items-center gap-2"><span class="inline-grid size-[1.2rem] place-items-center rounded-full bg-[#34d399] text-navy" aria-hidden="true">✓</span>{highlight}</li>)}
 				</ul>
 
@@ -97,30 +98,30 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 						description="Between long workdays, family commitments, and running commercial facilities, deep cleaning can slip through the cracks. It shouldn’t cost you your weekends or your professional pride." />
 					<div class="grid gap-6 min-[44rem]:grid-cols-3">
 						{problems.map(({ Icon, tone, label, subtitle, title, text, points }) => (
-							<Card class={`problem-card relative flex flex-col overflow-clip before:absolute before:inset-x-0 before:top-0 before:h-1.25 before:bg-(--problem-accent) ${problemTones[tone]}`}>
+							<Card class={`problem-card relative flex flex-col overflow-clip ${problemTones[tone]}`}>
 								<div class="mb-[1.125rem] flex items-start justify-between gap-3 text-[.6875rem] leading-[1.4] text-muted uppercase">
-									<div><strong class="block tracking-[.075em] text-(--problem-ink)">{label}</strong><span>{subtitle}</span></div>
-									<span class="grid size-7 flex-none place-items-center rounded-full border border-(--problem-ring) bg-(--problem-tint) text-(--problem-ink)" aria-hidden="true"><Icon size={16} /></span>
+									<div><span class="block tracking-[.075em] text-(--problem-ink)">{label}</span><span>{subtitle}</span></div>
+									<span class="grid size-7 flex-none place-items-center rounded-full bg-(--problem-tint) text-(--problem-ink)" aria-hidden="true"><Icon size={16} /></span>
 								</div>
-								<h3>{title}</h3>
+								<Heading level={3}>{title}</Heading>
 								<p class:list={[cardCopy, 'mb-5']}>{text}</p>
-								<ul class="mt-auto grid list-disc gap-1 border-t border-line pt-3 pl-[1em] text-[.75rem] text-muted marker:text-(--problem-accent)">
+								<ul class="border-t border-neutral-200 mt-auto grid list-disc gap-1 pt-3 pl-[1em] text-[.75rem] text-muted marker:text-(--problem-accent)">
 									{points.map((point) => <li>{point}</li>)}
 								</ul>
 							</Card>
 						))}
 					</div>
 					<div class="mt-[clamp(2rem,5vw,4rem)] grid gap-6 min-[44rem]:grid-cols-2">
-						{audiences.map(({ id, tone, badgeTone, label, subtitle, title, text, points, photo, action }) => (
-							<Card id={id} tone={tone} class={`flex flex-col ${roomyCard}`}>
+						{audiences.map(({ id, badgeTone, label, subtitle, title, text, points, photo, action }) => (
+							<Card id={id} tone="white" class={`flex flex-col ${roomyCard}`}>
 								<img class="mb-5 block aspect-[2.58] h-auto w-full rounded-2xl object-cover" src={photo} alt="" width="304" height="111" loading="lazy" decoding="async" />
-								<div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-[.4rem] text-[.8125rem] font-bold text-muted"><Badge tone={badgeTone} label>{label}</Badge><span>{subtitle}</span></div>
-								<h3>{title}</h3>
+								<div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-[.4rem] text-[.8125rem] text-muted"><Badge tone={badgeTone} label>{label}</Badge><span>{subtitle}</span></div>
+								<Heading level={3}>{title}</Heading>
 								<p class={cardCopy}>{text}</p>
 								<ul class:list={[checkList, 'mb-5']}>
-									{points.map((point) => <li class="flex gap-[.55rem]"><span class="font-extrabold text-royal" aria-hidden="true">✓</span>{point}</li>)}
+									{points.map((point) => <li class="flex gap-[.55rem]"><span class="text-royal" aria-hidden="true">✓</span>{point}</li>)}
 								</ul>
-								<div class="mt-auto grid border-t border-line pt-3.5">
+								<div class="mt-auto grid pt-3.5">
 									<Button href={action.href} variant={action.variant} size="small">{action.label} <span aria-hidden="true">→</span></Button>
 								</div>
 							</Card>
@@ -137,17 +138,17 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 							<p class="mt-4 text-muted">Scrub Club brings professional interior cleaning standards and the care of a neighbourhood team. We don’t cut corners; we scrub them.</p>
 							<Card class="mt-6 max-w-md text-left [--card-padding:clamp(1rem,3vw,1.5rem)] max-[62rem]:mx-auto">
 								<div class="flex flex-wrap items-center justify-between gap-3">
-									<p class="text-sm font-bold text-navy"><strong class="text-4xl font-extrabold">{googleRating}</strong> / 5</p>
+									<p class="text-sm text-navy"><span class="text-4xl">{googleRating}</span> / 5</p>
 									<div class="text-right">
 										<div class="mb-1 flex justify-end gap-1 text-sky-text" aria-hidden="true">
 											{Array.from({ length: 5 }, () => <Star class="fill-current" size={16} />)}
 										</div>
-										<p class="text-[.625rem] font-bold tracking-wide text-muted uppercase">Google Rating</p>
+										<p class="text-[.625rem] tracking-wide text-muted uppercase">Google Rating</p>
 									</div>
 								</div>
 								<div class="mt-4 grid grid-cols-2 gap-3">
-									<p class="rounded-lg bg-surface px-3 py-2 text-xs text-muted"><strong class="block text-sm text-navy">Vetted &amp; Insured</strong> Cleaners</p>
-									<p class="rounded-lg bg-surface px-3 py-2 text-xs text-muted"><strong class="block text-sm text-navy">Free Quotes</strong> Homes &amp; offices</p>
+									<p class="rounded-lg bg-surface px-3 py-2 text-xs text-muted"><span class="block text-sm text-navy">Vetted &amp; Insured</span> Cleaners</p>
+									<p class="rounded-lg bg-surface px-3 py-2 text-xs text-muted"><span class="block text-sm text-navy">Free Quotes</span> Homes &amp; offices</p>
 								</div>
 							</Card>
 						</div>
@@ -171,10 +172,10 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 					<div class="grid gap-6 min-[44rem]:grid-cols-2">
 						{comparison.map(({ tone, icon, title, description, points }) => (
 							<Card tone={tone} class={roomyCard}>
-								<h3 class={tone === 'red' ? 'text-[#991b1b]' : 'text-[#065f46]'}><span aria-hidden="true">{icon}</span> {title}</h3>
+								<Heading level={3} class="text-[#065f46]"><span aria-hidden="true">{icon}</span> {title}</Heading>
 								<p class={cardCopy}>{description}</p>
 								<ul class={checkList}>
-									{points.map(([label, point]) => <li class="flex gap-[.55rem]"><span class:list={['font-extrabold', tone === 'red' ? 'text-[#991b1b]' : 'text-[#065f46]']} aria-hidden="true">•</span><div><strong>{label}:</strong> {point}</div></li>)}
+									{points.map(([label, point]) => <li class="flex gap-[.55rem]"><span class="text-[#065f46]" aria-hidden="true">•</span><div><span>{label}:</span> {point}</div></li>)}
 								</ul>
 							</Card>
 						))}

@@ -3,6 +3,7 @@ import { CalendarDays, ClipboardList, House, MapPin, Sparkles } from '@lucide/as
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PhotoHero from '../../components/PhotoHero.astro';
 import Card from '../../components/Card.astro';
+import Heading from '../../components/Heading.astro';
 import Section from '../../components/Section.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
@@ -74,7 +75,7 @@ const faqs = [
 <SiteLayout title="House & Residential Cleaning in Calgary | Scrub Club" description={description}>
 	<PhotoHero title="Residential Cleaning Services" accent="in Calgary" caption={null} showContactDetails={false}
 		description="Keeping up with cleaning looks different in every home. You might want regular help with the kitchen, bathrooms, and floors, or a more detailed clean before you move. Scrub Club helps Calgary households find the right service for their space, from routine house cleaning to one-time deep cleans and rental turnovers.">
-		<a slot="secondary-action" class="font-extrabold text-royal underline underline-offset-4" href="#cleaning-options">Compare Cleaning Services</a>
+		<a slot="secondary-action" class="text-royal underline underline-offset-4" href="#cleaning-options">Compare Cleaning Services</a>
 	</PhotoHero>
 	<Section id="cleaning-options">
 		<SectionHeading id="cleaning-options" title="Which clean is right for your home?"
@@ -90,10 +91,10 @@ const faqs = [
 				<div class="space-y-4 text-muted">
 					<p>A one-time clean is a good starting point when you need help with a particular job, such as getting ready for visitors or tackling buildup.</p>
 					<p>If you mainly want help keeping up with the same rooms over time, ask about weekly or biweekly house cleaning and which Scrub Club Membership options are available. Not sure what your first visit should include? Tell us what already gets cleaned regularly and where you’d like more help.</p>
-					<p><a class="font-bold text-royal underline underline-offset-4" href={`${houseCleaning.href}#membership`}>Explore Scrub Club Membership</a></p>
+					<p><a class="text-royal underline underline-offset-4" href={`${houseCleaning.href}#membership`}>Explore Scrub Club Membership</a></p>
 				</div>
 			</div>
-			<div class="grid min-h-52 place-items-center rounded-2xl border border-line bg-white shadow-sm" aria-hidden="true">
+			<div class="grid min-h-52 place-items-center rounded-2xl bg-white" aria-hidden="true">
 				<div class="grid size-32 place-items-center rounded-full bg-sky-50 text-royal"><CalendarDays size={64} stroke-width={1.5} /></div>
 			</div>
 		</div>
@@ -106,7 +107,7 @@ const faqs = [
 				<li>
 					<Card class="h-full">
 						<span class="mb-4 grid size-11 place-items-center rounded-xl bg-sky-50 text-royal" aria-hidden="true"><Icon size={22} /></span>
-						<h3>{title}</h3>
+						<Heading level={3}>{title}</Heading>
 						<p class="mt-2 text-muted">{text}</p>
 					</Card>
 				</li>
@@ -118,9 +119,9 @@ const faqs = [
 			<MapPin class="mb-3 text-royal" size={28} aria-hidden="true" />
 			<SectionHeading id="coverage" align="left" title="Cleaning in Calgary and nearby communities" />
 			<div class="space-y-4 text-muted">
-				<p>We serve {serviceAreas.slice(0, -1).join(', ')}, and {serviceAreas.at(-1)}. If you’re near the edge of our service area, <a class="font-bold text-royal underline underline-offset-4" href={phone.href}>give us a call</a> with your community and the type of clean you need.</p>
-				<p><a class="font-bold text-royal underline underline-offset-4" href="/about/">Get to know Scrub Club</a> or <a class="font-bold text-royal underline underline-offset-4" href="/#why-scrubclub">read what customers have shared</a>.</p>
-				<p class="text-sm">Cleaning a workplace instead? <a class="font-bold text-royal underline underline-offset-4" href={commercial.href}>Explore commercial cleaning</a>.</p>
+				<p>We serve {serviceAreas.slice(0, -1).join(', ')}, and {serviceAreas.at(-1)}. If you’re near the edge of our service area, <a class="text-royal underline underline-offset-4" href={phone.href}>give us a call</a> with your community and the type of clean you need.</p>
+				<p><a class="text-royal underline underline-offset-4" href="/about/">Get to know Scrub Club</a> or <a class="text-royal underline underline-offset-4" href="/#why-scrubclub">read what customers have shared</a>.</p>
+				<p class="text-sm">Cleaning a workplace instead? <a class="text-royal underline underline-offset-4" href={commercial.href}>Explore commercial cleaning</a>.</p>
 			</div>
 		</div>
 	</Section>
