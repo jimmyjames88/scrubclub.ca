@@ -1,25 +1,20 @@
 ---
-import { ChevronDown, Star, Trophy } from '@lucide/astro';
-import Badge from './Badge.astro';
-import Button from './Button.astro';
+import { ChevronDown } from '@lucide/astro';
+import Heading from './Heading.astro';
 import HeroArt from './HeroArt.astro';
-import PhoneIcon from './PhoneIcon.astro';
-import { googleRating, phone } from '../data/homepage';
+import HeroQuoteForm from './HeroQuoteForm.astro';
 ---
 
 <section class="hero relative isolate flex flex-col overflow-hidden bg-[linear-gradient(white,#f8fcff_55%,#e3f4fd)]" aria-labelledby="hero-title" data-hero>
 	<HeroArt>
-		<div class="relative z-2 px-4 pt-32 pb-3 text-center">
-			<Badge label><Trophy class="flex-none" size={16} aria-hidden="true" />Welcome to Scrub Club</Badge>
-			<h1 id="hero-title" class="mx-auto mt-4 mb-8 text-[clamp(1.75rem,5.2vw,3.75rem)] leading-[1.12]">Calgary Home &amp; Office <span class="block text-sky-text">Cleaning Services</span></h1>
-			<Button class="[@media(max-width:40rem)]:w-[min(100%,22rem)]" href={phone.href}>Call for a Free Quote</Button>
-			<div class="mt-8 flex flex-wrap items-center justify-center gap-2">
-				<a class="flex items-center justify-center gap-[.45rem] font-extrabold no-underline hover:text-royal" href={phone.href}><PhoneIcon /> {phone.label}</a>
-				<Badge tone="amber"><Star class="flex-none fill-current" size={14} aria-hidden="true" />{googleRating} out of 5 on Google</Badge>
-			</div>
+		<div class="relative z-2 px-4 pt-16 text-center sm:pt-20">
+			<Heading level={1} id="hero-title" class="mx-auto">Calgary Home &amp; Office <span class="block text-sky-text">Cleaning Services</span></Heading>
+		</div>
+		<div class="relative z-2 mt-8 flex justify-center px-4 sm:mt-10">
+			<HeroQuoteForm />
 		</div>
 	</HeroArt>
-	<a href="#problem" aria-label="Scroll down to the next section" class="absolute bottom-20 left-1/2 z-2 grid size-11 -translate-x-1/2 place-items-center rounded-full border border-line bg-white text-sky-text hover:bg-sky-50 hover:text-navy min-[62rem]:bottom-20">
+	<a href="#problem" aria-label="Scroll down to the next section" class="absolute bottom-4 left-1/2 z-2 grid size-11 -translate-x-1/2 place-items-center rounded-full bg-white text-sky-text hover:bg-sky-50 hover:text-navy sm:bottom-8">
 		<ChevronDown size={24} aria-hidden="true" />
 	</a>
 </section>

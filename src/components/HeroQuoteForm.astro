@@ -1,0 +1,93 @@
+---
+import { ArrowRight, BuildingComplex, Calculator, House, KeyRound, Minus, Package, Plus, Sparkles } from '@lucide/astro';
+import Button from './Button.astro';
+import Heading from './Heading.astro';
+import { quoteChoices, quoteMeasurements } from '../data/quote';
+import { commercial, quoteHref, residential } from '../data/routes';
+
+const serviceIcons = [House, Sparkles, Package, KeyRound, BuildingComplex];
+const services = [...residential.children, commercial];
+const frequencies = quoteChoices.frequency.options.slice(0, 3);
+const enabled = import.meta.env.PUBLIC_QUOTE_FORM_ENABLED === 'true';
+const legendStyle = 'mb-2 text-xs tracking-wide text-muted uppercase';
+const cardStyle = 'flex h-full min-h-9 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl bg-surface px-1.5 py-2 text-center text-xs text-muted hover:bg-sky-50 peer-checked:bg-blue-100 peer-checked:font-semibold peer-checked:text-navy peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky-500';
+const inputStyle = 'min-h-9 min-w-0 w-full appearance-[textfield] rounded-lg bg-white px-1 text-center text-ink placeholder:font-normal placeholder:text-muted [&::-webkit-inner-spin-button]:appearance-none';
+const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-navy hover:bg-sky-50';
+---
+
+<form action={quoteHref()} method="get" aria-labelledby="hero-quote-title"
+	class="grid w-full max-w-[40rem] gap-3 rounded-3xl bg-white p-3 text-left text-sm sm:p-4 shadow-lg">
+	<div class="flex items-center gap-2.5 pb-2.5">
+		<span class="grid size-9 shrink-0 place-items-center rounded-xl bg-sky-100 text-sky-text"><Calculator size={18} aria-hidden="true" /></span>
+		<div>
+			<Heading level={2} variant="compact" id="hero-quote-title">Request a Quote</Heading>
+			<p class="mt-1 text-muted">Tell us what you need cleaned. Estimates are fine.</p>
+		</div>
+	</div>
+
+	<fieldset class="min-w-0">
+		<legend class={legendStyle}>1. Select service type</legend>
+		<div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+			{services.map(({ slug, label }, index) => {
+				const Icon = serviceIcons[index];
+				return (
+					<label class="relative">
+						<input type="radio" name="service" value={slug} class="peer sr-only" required checked={index === 0} />
+						<span class={cardStyle}><Icon size={18} aria-hidden="true" />{label}</span>
+					</label>
+				);
+			})}
+		</div>
+	</fieldset>
+
+	<fieldset class="min-w-0">
+		<legend class={legendStyle}>2. About the space (optional)</legend>
+		<div class="grid gap-2 min-[23rem]:grid-cols-2 sm:grid-cols-3">
+			{Object.entries(quoteMeasurements).map(([name, { label, min, max }]) => (
+				<div class:list={['flex min-w-0 flex-col justify-between rounded-xl bg-surface p-2', name === 'squareFeet' && 'min-[23rem]:col-span-2 sm:col-span-1']}>
+					<label class="mb-1.5 block text-xs text-muted" for={`hero-quote-${name}`}>{label}</label>
+					<div class="flex gap-1" data-quote-measurement>
+						{name !== 'squareFeet' && <button class={adjustStyle} type="button" aria-label={`Decrease ${name}`} data-step="down" hidden><Minus class="mx-auto" size={14} aria-hidden="true" /></button>}
+						<input class={inputStyle} id={`hero-quote-${name}`} name={name} type="number" {min} {max} step="1" inputmode="numeric" placeholder={name === 'squareFeet' ? 'e.g. 1,500' : undefined} />
+						{name !== 'squareFeet' && <button class={adjustStyle} type="button" aria-label={`Increase ${name}`} data-step="up" hidden><Plus class="mx-auto" size={14} aria-hidden="true" /></button>}
+					</div>
+				</div>
+			))}
+		</div>
+	</fieldset>
+
+	<fieldset class="min-w-0">
+		<legend class={legendStyle}>3. Cleaning frequency (optional)</legend>
+		<div class="grid grid-cols-3 gap-2">
+			{frequencies.map((frequency) => (
+				<label class="relative">
+					<input type="radio" name="frequency" value={frequency} class="peer sr-only" />
+					<span class={cardStyle}>{frequency}</span>
+				</label>
+			))}
+		</div>
+	</fieldset>
+
+	<div class="flex flex-col gap-2 rounded-2xl bg-linear-to-r from-blue-50 to-cyan-50 p-2.5 sm:flex-row sm:items-center sm:justify-between">
+		<div>
+			<p class="text-navy">Free, personalized quote</p>
+			<p class="mt-1 text-xs text-muted">{enabled ? 'Add your contact details on the next step.' : 'Bring these details when you call us for a quote.'}</p>
+		</div>
+		<Button type="submit" size="small" class="shrink-0">{enabled ? 'Continue to Quote Request' : 'Continue to Contact'} <ArrowRight size={16} aria-hidden="true" /></Button>
+	</div>
+</form>
+
+<script>
+	for (const measurement of document.querySelectorAll('[data-quote-measurement]')) {
+		const input = measurement.querySelector('input');
+		if (!input) continue;
+
+		for (const button of measurement.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+			button.hidden = false;
+			button.addEventListener('click', () => {
+				if (button.dataset.step === 'up') input.stepUp();
+				else input.stepDown();
+			});
+		}
+	}
+</script>

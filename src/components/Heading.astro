@@ -1,0 +1,26 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Level = 1 | 2 | 3 | 4 | 5 | 6;
+
+const variants = {
+	hero: `tracking-[-.04em] text-[clamp(1.75rem,5.2vw,3.75rem)] leading-[1.12] font-normal`,
+	photo: `tracking-[-.04em] text-[clamp(2rem,5.2vw,3.75rem)] leading-[1.03] font-normal`,
+	page: 'text-[clamp(2rem,5vw,4rem)] leading-[1.07] tracking-tight text-navy font-normal',
+	section: `tracking-[-.04em] text-[clamp(1.55rem,3vw,2.25rem)] leading-[1.2] font-normal`,
+	'section-light': `tracking-[-.04em] text-[clamp(1.875rem,4vw,3rem)] leading-[1.2] text-white font-normal`,
+	card: 'text-[1.125rem] leading-[1.35] font-normal',
+	compact: `tracking-[-.04em] text-xl font-normal`,
+	footer: 'text-[.875rem] leading-[1.2] font-normal tracking-[.075em] text-white uppercase',
+};
+
+interface Props extends HTMLAttributes<'h1'> {
+	level: Level;
+	variant?: keyof typeof variants;
+}
+
+const { level, variant = level === 1 ? 'hero' : level === 2 ? 'section' : 'card', class: className, ...attrs } = Astro.props;
+const Tag = `h${level}` as const;
+---
+
+<Tag {...attrs} class:list={[variants[variant], className]}><slot /></Tag>
