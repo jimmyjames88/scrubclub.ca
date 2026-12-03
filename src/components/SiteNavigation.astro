@@ -8,7 +8,7 @@ import PhoneIcon from './PhoneIcon.astro';
 interface Props { mobile?: boolean }
 const { mobile = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
-const linkStyle = 'block rounded-md px-2.5 py-2 text-sm font-bold text-muted no-underline hover:text-royal aria-[current=page]:text-royal';
+const linkStyle = 'block rounded-md px-2.5 py-2 text-sm text-muted no-underline hover:text-royal aria-[current=page]:text-royal';
 ---
 
 <nav class={mobile ? 'grid gap-1' : 'hidden items-center gap-2 min-[62rem]:flex'} aria-label="Main navigation">
@@ -22,7 +22,7 @@ const linkStyle = 'block rounded-md px-2.5 py-2 text-sm font-bold text-muted no-
 						<span class="sr-only">Residential services</span>
 					</summary>
 					<div class={mobile ? 'mt-1 mb-2' : 'absolute top-full left-0 z-10 w-60 pt-2'}>
-						<ul class={mobile ? 'w-full border-l border-line pl-2' : 'rounded-xl border border-line bg-white p-2 shadow-lg'}>
+						<ul class={mobile ? 'w-full pl-2' : 'rounded-xl bg-white p-2'}>
 							{residential.children.map((service) => (
 								<li><a class={linkStyle} href={service.href} aria-current={path === service.href ? 'page' : undefined}>{service.label}</a></li>
 							))}
