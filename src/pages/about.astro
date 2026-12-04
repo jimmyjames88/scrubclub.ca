@@ -7,11 +7,10 @@ import SectionHeading from '../components/SectionHeading.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import Card from '../components/Card.astro';
 import Heading from '../components/Heading.astro';
-import { serviceAreas } from '../data/homepage';
 import { cleaningPhotos } from '../data/photos';
-import { commercial, residential } from '../data/routes';
+import { commercial, residential, serviceAreaHref } from '../data/routes';
 
-const description = 'Meet Sheena, founder of Scrub Club, a Calgary cleaning referral agency. Learn how we connect local homes and businesses with vetted, insured cleaners.';
+const description = 'Meet Sheena, the founder of Scrub Club, and find out why she started a Calgary referral agency for home and office cleaning.';
 const values = [
 	{ icon: ShieldCheck, title: 'Integrity', text: 'Be clear about what’s included and follow through on the work we’ve agreed to.' },
 	{ icon: ScanSearch, title: 'Attention to detail', text: 'Ask which areas need extra care rather than assuming every space needs the same clean.' },
@@ -21,8 +20,8 @@ const values = [
 ];
 ---
 
-<SiteLayout title="About Scrub Club | Calgary Cleaning Referral Agency" description={description}>
-	<PhotoHero title="About" accent="Scrub Club Cleaning" photoLayout="edge" caption="Illustrative photos" showContactDetails={false}
+<SiteLayout title="About Scrub Club | Calgary Cleaning Referral Agency" description={description} socialImage={cleaningPhotos.cleaningSupplies}>
+	<PhotoHero title="About" accent="Scrub Club Cleaning" photoLayout="edge" photo={cleaningPhotos.cleaningSupplies} caption="Illustrative photo" showContactDetails={false}
 		description="Scrub Club started in Calgary with a simple goal: help people spend less of their free time catching up on cleaning. Today, we connect households and businesses with vetted, insured cleaners and give customers one place to call with questions about their clean." />
 	<Section id="our-story">
 		<div class="grid items-center gap-8 md:grid-cols-[3fr_2fr] md:gap-12">
@@ -33,7 +32,10 @@ const values = [
 					<p>I started Scrub Club because I wanted it to be easier to ask for help with that part of life. For some people, that means coming home on a Friday without a list of chores waiting. For others, it means having one less thing to manage at work. What matters to me is that the help fits the space and gives people some of their time back.</p>
 				</div>
 			</div>
-			<img class="mx-auto block aspect-[4/5] h-auto w-full max-w-sm rounded-2xl bg-surface object-cover" src="/services/bathroom-detailing.jpg" alt="" width="298" height="140" loading="lazy" decoding="async" />
+			<figure class="mx-auto w-full max-w-md">
+				<img {...cleaningPhotos.familyAtHome} class="block h-auto w-full rounded-2xl bg-surface" alt="" loading="lazy" decoding="async" />
+				<figcaption class="mt-2 text-right text-xs text-muted">Illustrative photo</figcaption>
+			</figure>
 		</div>
 	</Section>
 	<Section id="values" tone="muted">
@@ -53,9 +55,10 @@ const values = [
 	<Section id="coverage" tone="sky">
 		<div class="grid items-center gap-8 md:grid-cols-[3fr_2fr] md:gap-12">
 			<div>
-				<SectionHeading id="coverage" align="left" title="Cleaning in Calgary and nearby communities" />
+				<SectionHeading id="coverage" align="left" title="How we help homes and businesses" />
 				<div class="space-y-4 text-muted">
-					<p>We serve {serviceAreas.slice(0, -1).join(', ')}, and {serviceAreas.at(-1)}. Explore <a class="text-royal underline" href={residential.href}>residential cleaning</a> for everyday upkeep, deep cleans, and moves, or see <a class="text-royal underline" href={commercial.href}>commercial cleaning</a> for offices and workplaces.</p>
+					<p>Our <a class="text-royal underline" href={residential.href}>residential cleaning options</a> range from regular upkeep to one-time deep cleans and moves. For workplaces, we help plan <a class="text-royal underline" href={commercial.href}>office cleaning and janitorial maintenance</a> around the way you use the space.</p>
+					<p><a class="text-royal underline" href={serviceAreaHref}>See which communities we serve near Calgary</a>.</p>
 					<p><a class="text-royal underline" href="/#why-scrubclub">Read what our customers have shared</a>.</p>
 				</div>
 			</div>

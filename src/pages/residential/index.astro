@@ -9,9 +9,9 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import QuoteCta from '../../components/QuoteCta.astro';
 import Questions from '../../components/Questions.astro';
-import { phone, serviceAreas, services } from '../../data/homepage';
+import { services } from '../../data/homepage';
 import { cleaningPhotos } from '../../data/photos';
-import { commercial, residential } from '../../data/routes';
+import { commercial, residential, serviceAreaHref } from '../../data/routes';
 
 const description = 'Compare residential cleaning services in Calgary: standard house cleaning, deep cleans, move-in and move-out cleaning, and short-term rental turnovers.';
 const [houseCleaning, deepCleaning, moveCleaning, rentalCleaning] = residential.children;
@@ -73,9 +73,9 @@ const faqs = [
 ];
 ---
 
-<SiteLayout title="Calgary Residential Cleaning Services | Scrub Club" description={description} socialImage={cleaningPhotos.livingArea}>
-	<PhotoHero title="Residential Cleaning Services" accent="in Calgary" photoLayout="edge" photo={cleaningPhotos.livingArea} showContactDetails={false}
-		description="Keeping up with cleaning looks different in every home. You might want regular help with the kitchen, bathrooms, and floors, or a more detailed clean before you move. Scrub Club helps Calgary households find the right service for their space, from routine house cleaning to one-time deep cleans and rental turnovers.">
+<SiteLayout title="Calgary Residential Cleaning Services | Scrub Club" description={description} socialImage={cleaningPhotos.homeInterior}>
+	<PhotoHero title="Residential Cleaning Services" accent="in Calgary" photoLayout="edge" photo={cleaningPhotos.homeInterior} showContactDetails={false}
+		description="Find the right clean for what’s happening at home. Compare regular house cleaning, a one-time deep clean, help with a move, and cleaning between guest stays.">
 		<a slot="secondary-action" class="text-royal underline underline-offset-4" href="#cleaning-options">Compare Cleaning Services</a>
 	</PhotoHero>
 	<Section id="cleaning-options">
@@ -118,9 +118,9 @@ const faqs = [
 	<Section id="coverage" tone="muted">
 		<div class="mx-auto max-w-3xl">
 			<MapPin class="mb-3 text-royal" size={28} aria-hidden="true" />
-			<SectionHeading id="coverage" align="left" title="Cleaning in Calgary and nearby communities" />
+			<SectionHeading id="coverage" align="left" title="House cleaning across the Calgary area" />
 			<div class="space-y-4 text-muted">
-				<p>We serve {serviceAreas.slice(0, -1).join(', ')}, and {serviceAreas.at(-1)}. If you’re near the edge of our service area, <a class="text-royal underline underline-offset-4" href={phone.href}>give us a call</a> with your community and the type of clean you need.</p>
+				<p>Looking for a clean outside the city? <a class="text-royal underline underline-offset-4" href={serviceAreaHref}>See which nearby communities we serve</a>. Let us know where the property is when you ask for a quote.</p>
 				<p><a class="text-royal underline underline-offset-4" href="/about/">Get to know Scrub Club</a> or <a class="text-royal underline underline-offset-4" href="/#why-scrubclub">read what customers have shared</a>.</p>
 				<p class="text-sm">Cleaning a workplace instead? <a class="text-royal underline underline-offset-4" href={commercial.href}>Explore commercial cleaning</a>.</p>
 			</div>

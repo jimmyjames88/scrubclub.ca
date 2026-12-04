@@ -11,17 +11,16 @@ interface Props {
 }
 
 const defaultSteps = [
-	{ title: 'Request a Free Quote', text: 'Tell us about your space, your schedule, and what needs cleaning. We’ll confirm pricing before you book.' },
-	{ title: 'We Tackle The Grime', text: 'A vetted, insured cleaner takes care of the cleaning you booked.' },
-	{ title: 'Enjoy Your Pristine Space', text: 'Enjoy a freshly cleaned home or office and spend the time you saved on what matters to you.' },
+	{ title: 'Request a free quote', text: 'Tell us about your space, your schedule, and what needs cleaning. We’ll confirm pricing before you book.' },
+	{ title: 'Leave the cleaning to a pro', text: 'A vetted, insured cleaner takes care of the work you booked.' },
+	{ title: 'Get some time back', text: 'Enjoy a clean space without spending your own time catching up on chores.' },
 ];
 const { steps = defaultSteps } = Astro.props;
 const colors = ['bg-royal', 'bg-[#e6a32e]', 'bg-[#047857]'];
 ---
 
 <Section id="how-it-works">
-	<SectionHeading id="how-it-works" eyebrow="Effortless Process" title="Getting Spotless Is As Easy As 1-2-3"
-		description="Tell us what you need cleaned, confirm a time that works for you, and leave the rest to us." />
+	<SectionHeading id="how-it-works" title="How to plan your clean" />
 	<ol class="grid gap-6 text-center min-[44rem]:grid-cols-3">
 		{steps.map(({ title, text }, index) => (
 			<li>
@@ -33,5 +32,5 @@ const colors = ['bg-royal', 'bg-[#e6a32e]', 'bg-[#047857]'];
 			</li>
 		))}
 	</ol>
-	<div class="mt-12 text-center"><Button href="#quote">Get Your Free Estimate</Button></div>
+	<div class="mt-12 text-center"><Button href="#quote">Get a Free Quote</Button></div>
 </Section>

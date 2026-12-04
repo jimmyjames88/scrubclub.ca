@@ -7,7 +7,12 @@ export function getStructuredData(canonical: URL, description: string) {
 	const url = (path: string) => new URL(path, canonical).href;
 	const path = canonical.pathname.replace(/\/?$/, '/');
 	const businessRef = { '@id': url('/#business') };
-	const areaServed = serviceAreas.map((name) => ({ '@type': 'City', name }));
+	const province = {
+		'@type': 'AdministrativeArea',
+		name: 'Alberta',
+		containedInPlace: { '@type': 'Country', name: 'Canada' },
+	};
+	const areaServed = serviceAreas.map((name) => ({ '@type': 'City', name, containedInPlace: province }));
 	const business = {
 		'@type': 'LocalBusiness',
 		...businessRef,
@@ -47,7 +52,7 @@ export function getStructuredData(canonical: URL, description: string) {
 			item: index === crumbs.length - 1 ? canonical.href : url(href),
 		})),
 	};
-	const serviceName = residentialService?.label ?? (path === commercial.href ? 'Commercial Office Cleaning' : undefined);
+	const serviceName = residentialService?.label ?? (path === commercial.href ? 'Office Cleaning & Janitorial Services' : undefined);
 	const pageType = path === '/about/' ? 'AboutPage' : path === '/contact/' ? 'ContactPage' : undefined;
 	const mainEntity = serviceName ? {
 		'@type': 'Service',
@@ -55,7 +60,7 @@ export function getStructuredData(canonical: URL, description: string) {
 		name: serviceName,
 		url: canonical.href,
 		description,
-		provider: businessRef,
+		broker: businessRef,
 		areaServed,
 	} : pageType ? {
 		'@type': pageType,

@@ -12,9 +12,9 @@ import Section from '../components/Section.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { googleRating, services } from '../data/homepage';
+import { googleRating, serviceAreaList, services } from '../data/homepage';
 import { cleaningPhotos } from '../data/photos';
-import { commercial, residential } from '../data/routes';
+import { commercial, residential, serviceAreaHref } from '../data/routes';
 
 const highlights = [
 	'Vetted & Insured Cleaners', 'Residential & Office Cleaning',
@@ -22,56 +22,50 @@ const highlights = [
 ];
 const problems = [
 	{
-		Icon: Germ, tone: 'blue', label: 'What You Face', subtitle: 'Surface & Air Disruption', title: 'The External Problem',
-		text: 'Stubborn kitchen grease, bathroom buildup, trapped dust and allergens, and unreliable cleaners who miss baseboards or rush through high-touch surfaces.',
-		points: ['Stubborn grease & tile grout degradation', 'Trapped allergens & rushed cleanups'],
+		Icon: Germ, tone: 'blue', label: 'What piles up', title: 'The spots that take extra time',
+		text: 'A quick wipe can get you through the week, but it won’t always reach the spots where grime builds up.',
+		points: ['Grease around the stove', 'Soap scum in the shower'],
 	},
 	{
-		Icon: BatteryLow, tone: 'amber', label: 'How It Feels', subtitle: 'Exhaustion & Pressure', title: 'The Internal Problem',
-		text: 'Feeling exhausted, embarrassed when guests or clients notice dusty desks and dull floors, and stressed about facility hygiene falling behind.',
-		points: ['Sacrificing weekends to endless scrubbing', 'Mental drain & social hesitation'],
+		Icon: BatteryLow, tone: 'amber', label: 'What it costs', title: 'Time you could spend elsewhere',
+		text: 'It’s hard to find time for a thorough clean when your week is already full.',
+		points: ['Weekends spent catching up on chores', 'One more thing to manage at work'],
 	},
 	{
-		Icon: CircleCheck, tone: 'emerald', label: 'Why It Matters', subtitle: 'Our Core Philosophy', title: 'The Philosophical Truth',
-		text: 'You shouldn’t have to sacrifice free time or risk your reputation just to have a sparkling, healthy, spotless interior.',
-		points: ['Everyone deserves a clean space', 'Your time belongs to your life & business'],
+		Icon: CircleCheck, tone: 'emerald', label: 'What helps', title: 'A clean built around your needs',
+		text: 'Start with what matters most to you, whether that’s getting ready for guests or keeping a busy reception area presentable.',
+		points: ['Choose the rooms to focus on', 'Discuss timing before you book'],
 	},
 ] as const;
 const audiences = [
 	{
-		id: 'residential', badgeTone: 'blue', label: 'Homeowners', subtitle: 'Free your weekends',
-		photo: cleaningPhotos.houseVacuuming, action: { href: residential.href, label: 'Explore Residential Services', variant: 'primary' },
-		title: 'Reclaim Your Home Sanctuary',
-		text: 'Spend less of your weekend scrubbing bathrooms, vacuuming pet hair, and wiping down kitchen counters. Choose a standard or deep clean based on what your home needs.',
+		id: 'residential', badgeTone: 'blue', label: 'For your home',
+		photo: cleaningPhotos.homeInterior, action: { href: residential.href, label: 'Compare Residential Cleaning', variant: 'primary' },
+		title: 'House cleaning that fits your routine',
+		text: 'Get regular help with the rooms you use every day, or book a one-time clean for a move or a home that needs extra attention.',
 		points: ['Standard & deep cleaning', 'Weekly & biweekly options', 'Move-in & move-out cleaning'],
 	},
 	{
-		id: 'commercial', badgeTone: 'purple', label: 'Facility Managers', subtitle: 'Protect your brand image',
-		photo: cleaningPhotos.reception, action: { href: commercial.href, label: 'Explore Commercial Services', variant: 'navy' },
-		title: 'Flawless Corporate Presence',
-		text: 'Make a better first impression with a cleaning plan for your workplace. Ask us about office cleaning and janitorial maintenance.',
-		points: ['Office cleaning', 'Janitorial maintenance', 'Free quotes for your workplace'],
+		id: 'commercial', badgeTone: 'purple', label: 'For your workplace',
+		photo: cleaningPhotos.officeInterior, action: { href: commercial.href, label: 'Explore Office Cleaning', variant: 'navy' },
+		title: 'A welcoming workplace for staff and visitors',
+		text: 'Plan office cleaning around how your team uses the space, from the front entrance to the staff kitchen.',
+		points: ['Offices and meeting rooms', 'Reception areas and shared spaces', 'Ongoing janitorial maintenance'],
 	},
 ] as const;
 const comparison = [
 	{
-		tone: 'white', icon: '✕', title: 'What Happens When Grime Takes Over',
-		description: 'Dust, grease, and everyday foot traffic leave their mark on interior finishes over time.',
+		tone: 'white', title: 'When cleaning keeps getting put off',
 		points: [
-			['Indoor Allergens & Dust', 'Dander, pollen, and fine dust settle on surfaces.'],
-			['Kitchen & Bath Buildup', 'Grease and soap scum collect in grout and on high-touch surfaces.'],
-			['Dull First Impressions', 'Clients and guests notice dusty desks, smudged glass, and worn-looking floors.'],
-			['Wasted Weekends', 'Hours spent scrubbing when you could be doing something else.'],
+			['More catch-up work', 'Dust settles on furniture and everyday dirt builds up on busy floors.'],
+			['Last-minute scrambles', 'A client visit or guests coming over can leave you rushing to tidy up.'],
 		],
 	},
 	{
-		tone: 'emerald', icon: '✓', title: 'The Scrub Club Standard',
-		description: 'Regular interior care keeps surfaces clean and makes your space more welcoming.',
+		tone: 'emerald', title: 'With regular cleaning',
 		points: [
-			['Spotless Interiors', 'Sparkling kitchens, clean restrooms, and gleaming floors.'],
-			['Regular Upkeep', 'Routine cleaning helps keep everyday dust and buildup under control.'],
-			['Peace of Mind', 'Vetted, insured cleaners and a cleaning plan that fits your schedule.'],
-			['Effortless Pride', 'Walk into a home or office that’s ready for the day.'],
+			['Less buildup between visits', 'Routine care helps keep the busiest rooms easier to maintain.'],
+			['A space that’s ready to use', 'Know what’s on the cleaning list and when to expect the next visit.'],
 		],
 	},
 ] as const;
@@ -86,22 +80,22 @@ const cardCopy = 'mt-[.55rem] text-[.875rem] text-muted';
 const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 ---
 
-<SiteLayout title="Calgary Home & Office Cleaning Services | Scrub Club"
-	description="Find vetted, insured cleaners for your Calgary home or office. Explore house cleaning, deep cleans and office janitorial services. Call for a free quote.">
+<SiteLayout title="Calgary Home & Office Cleaning Services | Scrub Club" socialImage={cleaningPhotos.homeInterior}
+	description="Find vetted, insured cleaners for your Calgary home or office. Compare house cleaning, deep cleans, and janitorial services. Get a free quote.">
 				<Hero />
 				<ul class="highlights flex flex-wrap justify-center gap-x-8 gap-y-3 bg-navy px-5 py-4 text-[.8125rem] text-white" aria-label="Scrub Club highlights">
 					{highlights.map((highlight) => <li class="flex items-center gap-2"><span class="inline-grid size-[1.2rem] place-items-center rounded-full bg-[#34d399] text-navy" aria-hidden="true">✓</span>{highlight}</li>)}
 				</ul>
 
 				<Section id="problem">
-					<SectionHeading id="problem" eyebrow="The Common Struggle" tone="red"
-						title="You Want A Pristine Space, But Keeping Up Is Overwhelming"
-						description="Between long workdays, family commitments, and running commercial facilities, deep cleaning can slip through the cracks. It shouldn’t cost you your weekends or your professional pride." />
+					<SectionHeading id="problem" eyebrow="The everyday challenge" tone="red"
+						title="Cleaning is one more thing on a busy list"
+						description="Between work, family, and keeping a business running, cleaning can fall to the bottom of the list. A little help can give you back your weekend or make the workplace easier to manage." />
 					<div class="grid gap-6 min-[44rem]:grid-cols-3">
-						{problems.map(({ Icon, tone, label, subtitle, title, text, points }) => (
+						{problems.map(({ Icon, tone, label, title, text, points }) => (
 							<Card class={`problem-card relative flex flex-col overflow-clip ${problemTones[tone]}`}>
 								<div class="mb-[1.125rem] flex items-start justify-between gap-3 text-[.6875rem] leading-[1.4] text-muted uppercase">
-									<div><span class="block tracking-[.075em] text-(--problem-ink)">{label}</span><span>{subtitle}</span></div>
+									<span class="tracking-[.075em] text-(--problem-ink)">{label}</span>
 									<span class="grid size-7 flex-none place-items-center rounded-full bg-(--problem-tint) text-(--problem-ink)" aria-hidden="true"><Icon size={16} /></span>
 								</div>
 								<Heading level={3}>{title}</Heading>
@@ -113,10 +107,10 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 						))}
 					</div>
 					<div class="mt-[clamp(2rem,5vw,4rem)] grid gap-6 min-[44rem]:grid-cols-2">
-						{audiences.map(({ id, badgeTone, label, subtitle, title, text, points, photo, action }) => (
+						{audiences.map(({ id, badgeTone, label, title, text, points, photo, action }) => (
 							<Card id={id} tone="white" class={`flex flex-col ${roomyCard}`}>
 								<img {...photo} class="mb-5 block aspect-[2.58] h-auto w-full rounded-2xl object-cover" alt="" loading="lazy" decoding="async" />
-								<div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-[.4rem] text-[.8125rem] text-muted"><Badge tone={badgeTone} label>{label}</Badge><span>{subtitle}</span></div>
+								<div class="mb-4"><Badge tone={badgeTone} label>{label}</Badge></div>
 								<Heading level={3}>{title}</Heading>
 								<p class={cardCopy}>{text}</p>
 								<ul class:list={[checkList, 'mb-5']}>
@@ -133,10 +127,10 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 				<Section id="why-scrubclub" tone="muted">
 					<div class="grid items-center gap-8 min-[62rem]:grid-cols-[3fr_2fr] min-[62rem]:gap-12">
 						<div class="max-[62rem]:text-center">
-							<SectionHeading id="why-scrubclub" eyebrow="Your Trusted Partner" tone="blue" align="left"
-								title="Why Calgary Chooses Scrub Club" />
-							<p class="mt-4 text-muted">We know what it feels like to pour your energy into your company or home, only to walk inside and see dust bunnies, smudged counters, and dull floors.</p>
-							<p class="mt-4 text-muted">Scrub Club brings professional interior cleaning standards and the care of a neighbourhood team. We don’t cut corners; we scrub them.</p>
+							<SectionHeading id="why-scrubclub" tone="blue" align="left"
+								title="A local team to call about your clean" />
+							<p class="mt-4 text-muted">Scrub Club is a Calgary cleaning referral agency. We connect you with vetted, insured cleaners and give you one place to call with questions about your clean.</p>
+							<p class="mt-4 text-muted">We serve {serviceAreaList}. <a class="text-royal underline underline-offset-4" href={serviceAreaHref}>Check our service area</a> if you’re unsure about your neighbourhood.</p>
 							<Card class="mt-6 max-w-md text-left [--card-padding:clamp(1rem,3vw,1.5rem)] max-[62rem]:mx-auto">
 								<div class="flex flex-wrap items-center justify-between gap-3">
 									<p class="text-sm text-navy"><span class="text-4xl">{googleRating}</span> / 5</p>
@@ -160,21 +154,19 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 				<HowItWorks />
 
 				<Section id="services" tone="sky">
-					<SectionHeading id="services" eyebrow="Comprehensive Solutions" tone="cyan" title="Engineered For Spotless Interiors"
-						description="Explore cleaning options for your home or office and ask us for a free quote." />
+					<SectionHeading id="services" tone="cyan" title="Cleaning services for homes, rentals, and offices"
+						description="Find out what’s included and what to discuss before you book." />
 					<div class="grid gap-6 min-[44rem]:grid-cols-2 min-[75rem]:grid-cols-3">
-						{services.map((service) => <ServiceCard service={service} />)}
+						{services.map((service) => <ServiceCard service={service} linkLabel={`Explore ${service.name}`} />)}
 					</div>
 				</Section>
 
 				<Section id="standard">
-					<SectionHeading id="standard" eyebrow="Clear Contrast" tone="slate" title="The Cost of Inaction vs. The Scrub Club Standard"
-						description="Here’s the difference regular professional cleaning makes." />
+					<SectionHeading id="standard" tone="slate" title="What changes when cleaning is on the schedule?" />
 					<div class="grid gap-6 min-[44rem]:grid-cols-2">
-						{comparison.map(({ tone, icon, title, description, points }) => (
+						{comparison.map(({ tone, title, points }) => (
 							<Card tone={tone} class={roomyCard}>
-								<Heading level={3} class="text-[#065f46]"><span aria-hidden="true">{icon}</span> {title}</Heading>
-								<p class={cardCopy}>{description}</p>
+								<Heading level={3} class="text-[#065f46]">{title}</Heading>
 								<ul class={checkList}>
 									{points.map(([label, point]) => <li class="flex gap-[.55rem]"><span class="text-[#065f46]" aria-hidden="true">•</span><div><span>{label}:</span> {point}</div></li>)}
 								</ul>
@@ -183,6 +175,6 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 					</div>
 				</Section>
 
-				<QuoteCta title="Ready To Experience The Scrub Club Difference?"
-					description="Call for a free estimate and find an available date for your home or business." />
+				<QuoteCta title="Get a free cleaning quote"
+					description="Tell us what you need cleaned and when. We’ll confirm the price and availability before you book." />
 </SiteLayout>

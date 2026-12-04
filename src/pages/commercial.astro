@@ -11,11 +11,11 @@ import HowItWorks from '../components/HowItWorks.astro';
 import Questions from '../components/Questions.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import ReviewCards from '../components/ReviewCards.astro';
-import { googleRating, phone, serviceAreas } from '../data/homepage';
+import { googleRating } from '../data/homepage';
 import { cleaningPhotos } from '../data/photos';
-import { commercial, residential } from '../data/routes';
+import { commercial, residential, serviceAreaHref } from '../data/routes';
 
-const description = 'Plan Calgary office cleaning and ongoing janitorial care for desks, meeting rooms, restrooms and shared spaces. Call Scrub Club for a free workplace quote.';
+const description = 'Plan office cleaning and janitorial services in Calgary around your operating hours, shared spaces, and building access. Get a free workplace quote.';
 const workspaces = [
 	{ icon: BuildingComplex, title: 'Offices and meeting rooms', text: 'Tell us which desks, tables, and shared surfaces need attention. Point out workstations, equipment, or documents that should be left untouched.' },
 	{ icon: DoorOpen, title: 'Reception and common areas', text: 'Let us know which entrances, waiting areas, and hallways see the most traffic, especially if clients or visitors use them.' },
@@ -42,10 +42,10 @@ const faqs = [
 ];
 ---
 
-<SiteLayout title="Calgary Office Cleaning & Janitorial Services | Scrub Club" description={description} socialImage={cleaningPhotos.meetingRoom}>
-	<PhotoHero title="Commercial & Office Cleaning in" accent="Calgary" photoLayout="edge" showContactDetails={false}
-		photo={cleaningPhotos.meetingRoom}
-		description="Keep the spaces your staff and visitors use ready for the workday. Plan office cleaning or janitorial maintenance around your building, your schedule, and the areas that need it most.">
+<SiteLayout title="Calgary Office Cleaning & Janitorial Services | Scrub Club" description={description} socialImage={cleaningPhotos.officeInterior}>
+	<PhotoHero title="Office Cleaning & Janitorial Services in" accent="Calgary" photoLayout="edge" showContactDetails={false}
+		photo={cleaningPhotos.officeInterior}
+		description="Keep your workplace ready for staff and visitors. Tell us which spaces get the most use and when they’re free so we can plan cleaning around your workday.">
 		<Badge slot="eyebrow" label><BuildingComplex size={16} aria-hidden="true" />Commercial Cleaning</Badge>
 		<a slot="secondary-action" class="text-royal underline underline-offset-4" href="#workplace-cleaning">Explore Office Cleaning</a>
 	</PhotoHero>
@@ -56,16 +56,19 @@ const faqs = [
 					description="The reception floor can show every wet bootprint while the meeting room next door barely gets used. A cleaning plan should account for where people actually spend their time and when each space is free." />
 				<Card tone="blue" class="flex items-start gap-3 [--card-padding:1rem]">
 					<Sparkles class="mt-1 shrink-0 text-royal" size={20} aria-hidden="true" />
-					<p class="text-muted">Start with the busiest spaces and the times they’re available. We’ll use that to discuss what to clean and when.</p>
+					<p class="text-muted">Point out times when rooms need to stay clear for staff, clients, or deliveries.</p>
 				</Card>
 			</div>
-			<Card tone="sky" class="flex items-start gap-4 sm:items-center">
-				<BuildingComplex class="shrink-0 rounded-xl bg-sky-100 p-3 text-royal" size={56} aria-hidden="true" />
-				<div>
-					<Heading level={3}>Focus on the spaces people use most</Heading>
-					<p class="mt-2 text-muted">Think about the path someone takes from the front door to a meeting room, and what your team uses every day.</p>
-				</div>
-			</Card>
+			<div class="grid gap-4">
+				<img {...cleaningPhotos.moppingOffice} class="block aspect-[3/2] w-full rounded-2xl bg-surface object-cover" loading="lazy" decoding="async" />
+				<Card tone="sky" class="flex items-start gap-4 sm:items-center">
+					<BuildingComplex class="shrink-0 rounded-xl bg-sky-100 p-3 text-royal" size={56} aria-hidden="true" />
+					<div>
+						<Heading level={3}>Focus on the spaces people use most</Heading>
+						<p class="mt-2 text-muted">Think about the path someone takes from the front door to a meeting room, and what your team uses every day.</p>
+					</div>
+				</Card>
+			</div>
 		</div>
 	</Section>
 	<HowItWorks steps={steps} />
@@ -124,8 +127,8 @@ const faqs = [
 			</div>
 			<Card id="coverage" class="md:col-start-1 md:row-start-1">
 				<MapPin class="mb-3 text-royal" size={28} aria-hidden="true" />
-				<Heading level={3}>Office cleaning in Calgary and nearby communities</Heading>
-				<p class="mt-2 text-muted">Our service area includes {serviceAreas.slice(0, -1).join(', ')}, and {serviceAreas.at(-1)}. <a class="text-royal underline underline-offset-4" href={phone.href}>Call with your workplace location</a> so we can confirm coverage.</p>
+				<Heading level={3}>Is your workplace in our service area?</Heading>
+				<p class="mt-2 text-muted">We help businesses in Calgary and nearby communities. <a class="text-royal underline underline-offset-4" href={serviceAreaHref}>Check our cleaning service area</a> and call if you’re unsure about your location.</p>
 			</Card>
 		</div>
 	</Section>

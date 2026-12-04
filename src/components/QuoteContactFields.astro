@@ -1,0 +1,39 @@
+---
+import { phone, serviceAreas } from '../data/homepage';
+import Heading from './Heading.astro';
+import QuoteField from './QuoteField.astro';
+---
+
+<fieldset class="grid min-w-0 gap-3" data-quote-contact data-quote-panel inert disabled>
+	<legend class="sr-only">Contact details</legend>
+	<div>
+		<Heading level={3} variant="compact">Contact details</Heading>
+		<p class="mt-1 text-muted">This is a request for a personal follow-up, not a booking.</p>
+	</div>
+	<div class="grid gap-2 sm:grid-cols-2">
+		<QuoteField for="hero-quote-name" label="Name (required)">
+			<input id="hero-quote-name" name="name" autocomplete="name" required maxlength="100" />
+		</QuoteField>
+		<QuoteField for="hero-quote-city" label="City (required)">
+			<input id="hero-quote-city" name="city" autocomplete="address-level2" list="quote-areas" required maxlength="100" />
+			<datalist id="quote-areas">{serviceAreas.map((area) => <option value={area} />)}</datalist>
+		</QuoteField>
+	</div>
+	<fieldset class="grid min-w-0 gap-2 sm:grid-cols-2">
+		<legend class="mb-2 text-xs tracking-wide text-muted uppercase">Provide a phone number or email address</legend>
+		<QuoteField for="hero-quote-phone" label="Phone">
+			<input id="hero-quote-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" />
+		</QuoteField>
+		<QuoteField for="hero-quote-email" label="Email">
+			<input id="hero-quote-email" name="email" type="email" autocomplete="email" maxlength="254" />
+		</QuoteField>
+	</fieldset>
+	<QuoteField for="hero-quote-preference" label="Preferred contact method (optional)">
+		<select id="hero-quote-preference" name="preference">
+			<option value="">No preference</option><option value="phone">Phone</option><option value="email">Email</option>
+		</select>
+	</QuoteField>
+	<div hidden><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+	<p class="text-muted">We use these details to respond to your request. Please don’t include a street address, access code, or payment details. Read our <a class="text-royal underline" href="/privacy/">Privacy Policy</a>.</p>
+	<p class="text-xs text-muted"><a class="text-royal underline" href={phone.href}>Call {phone.label} instead</a></p>
+</fieldset>

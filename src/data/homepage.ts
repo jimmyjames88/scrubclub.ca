@@ -5,42 +5,43 @@ import { commercial, residential } from './routes';
 export const phone = { label: '(587) 333-6540', href: 'tel:+15873336540' };
 export const googleRating = '4.8';
 export const serviceAreas = ['Calgary', 'Airdrie', 'Chestermere', 'Cochrane', 'Okotoks'];
+export const serviceAreaList = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(serviceAreas);
 
 export const services = [
 	{
-		id: 'deep-cleaning', name: 'Residential Deep Cleaning', icon: BrushCleaning, tone: 'sky', badge: 'Extra Detail',
+		id: 'deep-cleaning', name: 'Deep House Cleaning', icon: BrushCleaning, tone: 'sky', badge: 'Extra Detail',
 		href: residential.children[1].href,
 		photo: cleaningPhotos.dusting,
-		description: 'Everything in a standard home clean, with extra attention to areas that need a more thorough clean.',
+		description: 'Go beyond routine upkeep with detail work on baseboards, blinds, and the inside of the oven.',
 	},
 	{
-		id: 'recurring-cleaning', name: 'Recurring Home Cleaning', icon: House, tone: 'blue', badge: 'Weekly / Biweekly',
+		id: 'recurring-cleaning', name: 'Standard House Cleaning', icon: House, tone: 'blue', badge: 'One-Time or Recurring',
 		href: residential.children[0].href,
-		photo: cleaningPhotos.houseVacuuming,
-		description: 'Regular maintenance cleaning to help keep your home clean and tidy.',
+		photo: cleaningPhotos.tidyLivingRoom,
+		description: 'Get help with kitchens, bathrooms, and floors. Book a one-time clean or ask about weekly and biweekly visits.',
 	},
 	{
-		id: 'office-cleaning', name: 'Commercial Office & Janitorial', icon: BuildingComplex, tone: 'purple', badge: 'Commercial Cleaning',
+		id: 'office-cleaning', name: 'Office Cleaning & Janitorial Services', icon: BuildingComplex, tone: 'purple', badge: 'Commercial Cleaning',
 		href: commercial.href,
 		photo: cleaningPhotos.officeDesk,
-		description: 'Office cleaning and janitorial maintenance to help keep your workplace tidy and presentable.',
+		description: 'Plan cleaning for meeting rooms, restrooms, and shared spaces around your workday.',
 	},
 	{
-		id: 'move-cleaning', name: 'Move-In / Move-Out Cleaning', icon: Package, tone: 'emerald', badge: 'Moving Day',
+		id: 'move-cleaning', name: 'Move-In & Move-Out Cleaning', icon: Package, tone: 'emerald', badge: 'For Moving',
 		href: residential.children[2].href,
-		photo: cleaningPhotos.moveFloors,
-		description: 'Cleaning for your home before you move in or after you move out.',
+		photo: cleaningPhotos.emptyHome,
+		description: 'Get the floors, empty cabinets, and appliance interiors cleaned before you unpack or hand over the keys.',
 	},
 	{
 		id: 'short-term-rental-cleaning', name: 'Short-Term Rental Cleaning', icon: KeyRound, tone: 'amber', badge: 'For Hosts',
 		href: residential.children[3].href,
-		photo: cleaningPhotos.livingArea,
-		description: 'Turnover cleaning between guest stays to get your short-term rental ready for the next arrival.',
+		photo: cleaningPhotos.rentalArrival,
+		description: 'Plan turnover cleaning for your Airbnb or vacation rental between checkout and the next arrival.',
 	},
 	{
 		id: 'membership', name: 'Scrub Club Membership', icon: Sparkles, tone: 'cyan', badge: 'Scheduled Cleaning',
 		href: `${residential.children[0].href}#membership`,
 		photo: cleaningPhotos.membership,
-		description: 'Ask about membership options for regular home cleaning and find a schedule that works for you.',
+		description: 'Ask which membership options are available for keeping up with the rooms you use most.',
 	},
 ] as const;

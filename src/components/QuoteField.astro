@@ -1,0 +1,19 @@
+---
+interface Props {
+	for: string;
+	label: string;
+	class?: string;
+}
+
+const { for: controlId, label, class: className } = Astro.props;
+---
+
+<div class:list={[
+	'flex min-w-0 flex-col justify-between rounded-xl bg-surface p-2',
+	'[&_:is(input,select,textarea)]:min-h-9 [&_:is(input,select,textarea)]:min-w-0 [&_:is(input,select,textarea)]:w-full',
+	'[&_:is(input,select,textarea)]:rounded-lg [&_:is(input,select,textarea)]:bg-white [&_:is(input,select,textarea)]:px-2 [&_:is(input,select,textarea)]:text-ink',
+	className,
+]}>
+	<label class="mb-1.5 block text-xs text-muted" for={controlId}>{label}</label>
+	<slot />
+</div>

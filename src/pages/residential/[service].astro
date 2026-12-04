@@ -14,8 +14,7 @@ import QuoteCta from '../../components/QuoteCta.astro';
 import Questions from '../../components/Questions.astro';
 import ReviewCards from '../../components/ReviewCards.astro';
 import { googleRating } from '../../data/homepage';
-import { cleaningPhotos } from '../../data/photos';
-import { residential } from '../../data/routes';
+import { residential, serviceAreaHref } from '../../data/routes';
 import { residentialDetails, serviceChecklists } from '../../data/residential';
 
 export const getStaticPaths = (() => residential.children.filter((service) => service.slug !== 'house-cleaning').map((service) => ({
@@ -23,7 +22,6 @@ export const getStaticPaths = (() => residential.children.filter((service) => se
 }))) satisfies GetStaticPaths;
 const { service } = Astro.props;
 const { title, description, metaTitle, metaDescription, photo, problem, steps, scopeTitle, scopeIntro, scope, comparison, guidance, prep, faqs, reviewsIntro, quote } = residentialDetails[service.slug];
-const socialImage = service.slug === 'short-term-rental-cleaning' ? cleaningPhotos.livingArea : photo;
 const BadgeIcon = {
 	'deep-cleaning': BrushCleaning,
 	'move-in-out-cleaning': Package,
@@ -32,7 +30,7 @@ const BadgeIcon = {
 const checklist = service.slug === 'short-term-rental-cleaning' ? undefined : serviceChecklists[service.slug];
 ---
 
-<SiteLayout title={`${metaTitle} | Scrub Club`} description={metaDescription} socialImage={socialImage}>
+<SiteLayout title={`${metaTitle} | Scrub Club`} description={metaDescription} socialImage={photo}>
 	<PhotoHero title={`${title} in`} accent="Calgary"
 		description={description} photo={photo} photoLayout="edge" showContactDetails={false}>
 		<Badge slot="eyebrow" label><BadgeIcon size={16} aria-hidden="true" />{title}</Badge>
@@ -102,6 +100,7 @@ const checklist = service.slug === 'short-term-rental-cleaning' ? undefined : se
 						<li class="flex items-start gap-2"><Check class="mt-1 shrink-0 text-sky-text" size={17} aria-hidden="true" />{tip}</li>
 					))}
 				</ul>
+				<p class="mt-4 text-muted">Outside Calgary? <a class="text-royal underline underline-offset-4" href={serviceAreaHref}>See which communities we serve</a>.</p>
 			</div>
 			<img {...prep.photo} loading="lazy" decoding="async"
 				class="aspect-[3/2] w-full rounded-2xl bg-surface object-cover md:col-start-1 md:row-start-1" />

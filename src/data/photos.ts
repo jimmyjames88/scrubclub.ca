@@ -1,7 +1,7 @@
 export type Photo = { src: string; alt: string; width: number; height: number };
 
-function stockPhoto(name: string, alt: string): Photo {
-	return { src: `/services/${name}.webp`, alt, width: 1672, height: 941 };
+function stockPhoto(name: string, alt: string, width = 1672, height = 941): Photo {
+	return { src: `/services/${name}.webp`, alt, width, height };
 }
 
 export const cleaningPhotos = {
@@ -16,4 +16,14 @@ export const cleaningPhotos = {
 	moveKitchen: stockPhoto('move-in-out-cleaning_01', 'A cleaner wiping the inside of an empty kitchen cabinet'),
 	moveFloors: stockPhoto('move-in-out-cleaning_02', 'A cleaner vacuuming an unfurnished room with moving boxes by the door'),
 	membership: stockPhoto('scrub-club_01', 'A cleaner carrying supplies beside a Scrub Club van parked outside a home'),
+	rentalArrival: stockPhoto('airbnb-rental-cleaning', 'A suitcase just inside an open doorway', 1000, 667),
+	cleaningSupplies: stockPhoto('cleaning-lady', 'A person holding a window squeegee and cleaning supplies', 1380, 920),
+	familyAtHome: stockPhoto('happy-home-family', 'A family playing together on a living room sofa', 1480, 592),
+	homeInterior: stockPhoto('house-cleaning-scene', 'A living room with plants and a tan sofa beside an open kitchen', 1380, 625),
+	emptyHome: stockPhoto('move-in-move-out-cleaning', 'An empty kitchen and living area with hardwood floors', 1000, 667),
+	officeInterior: stockPhoto('office-cleaning-scene', 'An open-plan office with shared desks and wide walkways', 1380, 625),
+	moppingOffice: stockPhoto('office-cleaning_06', 'A cleaner mopping a hallway next to a wet-floor sign', 1000, 667),
+	tidyLivingRoom: stockPhoto('standard-house-cleaning', 'A bright living and dining room with hardwood floors', 1600, 1068),
+	vacuumingRug: stockPhoto('vacuum-carpet', 'A vacuum head cleaning a rug beside a chair', 1000, 667),
+	relaxingAtHome: stockPhoto('woman-relaxing', 'A person leaning back in a chair with their eyes closed', 1000, 667),
 };

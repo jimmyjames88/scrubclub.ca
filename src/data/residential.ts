@@ -54,7 +54,7 @@ export const standardChecklist = [
 	},
 	{
 		title: 'Bedrooms and living areas',
-		photo: livingArea,
+		photo: cleaningPhotos.vacuumingRug,
 		tasks: [
 			'Make beds with the linens already on them.',
 			'Lightly dust furniture.',
@@ -248,9 +248,9 @@ const [houseCleaning, deepCleaning] = residential.children;
 export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning'>, Detail> = {
 	'deep-cleaning': {
 		title: 'Deep Cleaning',
-		description: 'When everyday upkeep isn’t enough, give built-up grime and overlooked spots more attention, from baseboards and blinds to the inside of the oven.',
+		description: 'A deep house clean tackles the spots that routine upkeep can miss, like dusty blinds, marked baseboards, and grease inside the oven.',
 		metaTitle: 'Calgary Deep House Cleaning',
-		metaDescription: 'Get a Calgary deep house cleaning quote from Scrub Club. See which extra tasks are included, from baseboards and blinds to upholstery and oven interiors.',
+		metaDescription: 'See what a deep house clean in Calgary adds, from baseboards and blinds to upholstery and the oven interior. Ask Scrub Club for a free quote.',
 		photo: bathroom,
 		problem: {
 			title: 'Some spots need more than a quick wipe',
@@ -296,10 +296,10 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 	},
 	'move-in-out-cleaning': {
 		title: 'Move-In & Move-Out Cleaning',
-		description: 'Start fresh before you unpack or get the home cleaned after your belongings are out. Tell us when you have access and when you need to hand over the keys.',
+		description: 'Start fresh before you unpack, or leave the old place ready for handover. A moving clean reaches places that are easier to clean once the home is empty.',
 		metaTitle: 'Calgary Move-In & Move-Out Cleaning',
-		metaDescription: 'Plan move-in or move-out cleaning in Calgary. See what’s included, from cabinet and appliance interiors to floors, and call for a free quote before handover.',
-		photo: cleaningPhotos.moveFloors,
+		metaDescription: 'Plan move-in or move-out cleaning in Calgary. Check what’s included, from empty cabinets to appliance interiors, and get a free quote before handover.',
+		photo: cleaningPhotos.emptyHome,
 		problem: {
 			title: 'The move is enough work on its own',
 			description: 'Packing, coordinating movers, and exchanging keys already take up the day. Once the boxes are out, the cupboards, appliance interiors, and floors can still need attention.',
@@ -316,7 +316,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 		scope: [
 			{ title: 'Kitchen', photo: cleaningPhotos.moveKitchen, tasks: ['Clean inside the oven.', 'Clean inside the fridge.', 'Clean inside the freezer.', 'Clean inside kitchen cabinets.', 'Clean inside kitchen drawers.'] },
 			{ title: 'Bathrooms', photo: bathroom, tasks: ['Clean bathroom fixtures.', 'Wipe bathroom surfaces.', 'Clean inside bathroom cabinets.', 'Clean inside bathroom drawers.'] },
-			{ title: 'Other rooms', photo: livingArea, tasks: ['Vacuum or sweep floors.', 'Mop floors where appropriate.', 'Clean baseboards.', 'Wipe doors.', 'Detail trim.'] },
+			{ title: 'Other rooms', photo: cleaningPhotos.moveFloors, tasks: ['Vacuum or sweep floors.', 'Mop floors where appropriate.', 'Clean baseboards.', 'Wipe doors.', 'Detail trim.'] },
 		],
 		comparison: { title: 'Moving clean or deep clean?', text: 'Choose a moving clean if you need attention inside empty storage and appliances around a move. If you’re staying put and buildup is the main issue, consider a deep clean.', related: deepCleaning },
 		guidance: {
@@ -344,10 +344,10 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 	},
 	'short-term-rental-cleaning': {
 		title: 'Short-Term Rental Cleaning',
-		description: 'Set up a cleaning plan for the time between guest stays. We’ll talk through your property and turnover needs before confirming the scope.',
-		metaTitle: 'Calgary Airbnb & Short-Term Rental Cleaning',
-		metaDescription: 'Arrange Calgary Airbnb and short-term rental cleaning between guest stays. Discuss turnover timing, access, linen changes and restocking with Scrub Club.',
-		photo: kitchen,
+		description: 'Plan cleaning for your Airbnb or vacation rental between guest stays. Tell us when the next guest arrives and what needs to be ready before check-in.',
+		metaTitle: 'Calgary Short-Term Rental & Airbnb Cleaning',
+		metaDescription: 'Plan cleaning between guest stays at your Calgary Airbnb or vacation rental. Check turnover availability and discuss linens or restocking before booking.',
+		photo: cleaningPhotos.rentalArrival,
 		problem: {
 			title: 'The next check-in sets the deadline',
 			description: 'A late checkout can shrink the window before the next guest arrives. Add access instructions, linens, and supplies, and there’s more to coordinate than cleaning alone.',
@@ -364,7 +364,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 		scope: [
 			{ title: 'Guest spaces', photo: livingArea, tasks: ['List the bedrooms and bathrooms guests use.', 'Identify the kitchen and shared areas that need cleaning.', 'Note any locked or owner-only areas.'] },
 			{ title: 'Timing and access', photo: dusting, tasks: ['Share the checkout time.', 'Share the next check-in time.', 'Discuss how the cleaner will get in.', 'Share how often you expect to need turnovers.'] },
-			{ title: 'Linens and supplies', photo: bathroom, tasks: ['Ask whether linen changes can be included.', 'Ask whether laundry can be included.', 'Ask whether restocking can be included.'] },
+			{ title: 'Linens and supplies', photo: bathroom, tasks: ['Ask about linen changes, laundry, or restocking before booking. These tasks aren’t included automatically.'] },
 		],
 		comparison: { title: 'Guest turnover or regular house cleaning?', text: 'A turnover is planned around arrivals and departures. If you’re looking for routine upkeep in your own home rather than a guest schedule, start with standard house cleaning.', related: houseCleaning },
 		guidance: {
@@ -388,6 +388,6 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 			{ question: 'What if a guest changes the booking?', answer: 'Contact us with the revised times as soon as you know them so we can confirm whether the cleaning slot still works.' },
 		],
 		reviewsIntro: 'John shared what it was like to work with Scrub Club when his short-term rental schedule changed. See his experience alongside feedback from other customers.',
-		quote: { title: 'Set up a cleaning plan between guest stays', description: 'Tell us about the rental, your turnaround window, and which tasks you want to discuss before the next check-in.' },
+		quote: { title: 'Request a rental turnover quote', description: 'Share your property’s location, the checkout and check-in times, and any extras you’d like to discuss.' },
 	},
 };

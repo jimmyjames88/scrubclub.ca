@@ -16,10 +16,10 @@ import ReviewCards from '../../components/ReviewCards.astro';
 import { fullStandardChecklist, standardChecklist } from '../../data/residential';
 import { googleRating } from '../../data/homepage';
 import { cleaningPhotos } from '../../data/photos';
-import { residential } from '../../data/routes';
+import { residential, serviceAreaHref } from '../../data/routes';
 
 const [houseCleaning, deepCleaning] = residential.children;
-const description = 'Looking for Calgary house cleaners? See what’s included in a standard clean and ask Scrub Club for a free quote on one-time, weekly or biweekly visits.';
+const description = 'See what’s included in standard house cleaning in Calgary. Ask Scrub Club for a free quote on a one-time visit or a weekly or biweekly schedule.';
 const prepTips = [
 	'Clear the counters and floors you want cleaned where practical.',
 	'Point out fragile belongings, off-limits rooms, or surfaces that need special care.',
@@ -33,10 +33,10 @@ const faqs = [
 ];
 ---
 
-<SiteLayout title="Calgary House Cleaners: One-Time & Recurring | Scrub Club" description={description} socialImage={cleaningPhotos.houseVacuuming}>
+<SiteLayout title="Calgary House Cleaning: One-Time & Recurring | Scrub Club" description={description} socialImage={cleaningPhotos.tidyLivingRoom}>
 	<PhotoHero title="House Cleaning in" accent="Calgary" photoLayout="edge" showContactDetails={false}
-		photo={cleaningPhotos.houseVacuuming}
-		description="Come home to clean counters, fresh bathrooms, and floors you don’t have to get to later. Ask about a one-time standard clean or weekly or biweekly visits, and spend less of your free time catching up on chores.">
+		photo={cleaningPhotos.tidyLivingRoom}
+		description="Spend less of your free time catching up on kitchens, bathrooms, and floors. Try a one-time standard clean, or ask about weekly and biweekly visits.">
 		<Badge slot="eyebrow" label><House size={16} aria-hidden="true" />{houseCleaning.label}</Badge>
 		<a slot="secondary-action" class="text-royal underline underline-offset-4" href="#scope">See What’s Included</a>
 	</PhotoHero>
@@ -50,7 +50,7 @@ const faqs = [
 					<p class="text-muted">You don’t have to wait until the whole house feels overwhelming to ask for help. Start with the rooms that take up the most time, and decide how often you’d like a hand.</p>
 				</Card>
 			</div>
-			<img {...cleaningPhotos.dusting} alt="" loading="lazy" decoding="async"
+			<img {...cleaningPhotos.relaxingAtHome} alt="" loading="lazy" decoding="async"
 				class="aspect-[3/2] w-full rounded-2xl bg-surface object-cover" />
 		</div>
 	</Section>
@@ -93,6 +93,7 @@ const faqs = [
 						<li class="flex items-start gap-2"><Check class="mt-1 shrink-0 text-sky-text" size={17} aria-hidden="true" />{tip}</li>
 					))}
 				</ul>
+				<p class="mt-4 text-muted">Outside Calgary? <a class="text-royal underline underline-offset-4" href={serviceAreaHref}>See which communities we serve</a>.</p>
 			</div>
 			<img {...cleaningPhotos.bathroom} alt="" loading="lazy" decoding="async"
 				class="aspect-[3/2] w-full rounded-2xl bg-surface object-cover md:col-start-1 md:row-start-1" />
@@ -101,7 +102,7 @@ const faqs = [
 	<Questions title="Standard house cleaning questions" faqs={faqs} />
 	<Section id="house-cleaning-reviews" tone="muted">
 		<SectionHeading id="house-cleaning-reviews" title="What Scrub Club customers say"
-			description="Scrub Club connects Calgary households with vetted, insured cleaners for one-time or recurring visits. Here’s what customers have shared about their home cleaning, property management, and rental turnover experiences." />
+			description="Rebecca shares her experience with regular home cleaning and a move-out clean, alongside feedback from other Scrub Club customers." />
 		<p class="mb-5 flex items-center justify-center gap-2 text-center text-sm text-navy"><Star class="fill-current text-sky-text" size={18} aria-hidden="true" /> {googleRating} out of 5 on Google</p>
 		<ReviewCards layout="columns" />
 	</Section>

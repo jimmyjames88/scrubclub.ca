@@ -1,3 +1,5 @@
+export const defaultQuoteFrequency = 'Other or not sure';
+
 export const quoteChoices = {
 	property: {
 		label: 'Property type',
@@ -13,7 +15,7 @@ export const quoteChoices = {
 	},
 	frequency: {
 		label: 'Cleaning frequency',
-		options: ['One-time', 'Weekly', 'Every two weeks', 'Between guest stays', 'Other or not sure'],
+		options: ['One-time', 'Weekly', 'Every two weeks', 'Between guest stays', defaultQuoteFrequency],
 	},
 } as const;
 
@@ -23,4 +25,4 @@ export const quoteMeasurements = {
 	squareFeet: { label: 'Approximate square feet to clean', min: 1, max: 999999 },
 } as const;
 
-export const conditionRatings = Array.from({ length: 10 }, (_, index) => String(index + 1));
+export const quoteCondition = { min: 1, max: 10, defaultValue: 5 } as const;

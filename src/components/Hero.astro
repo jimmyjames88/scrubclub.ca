@@ -6,14 +6,15 @@ import HeroQuoteForm from './HeroQuoteForm.astro';
 ---
 
 <section class="hero relative isolate flex flex-col overflow-hidden bg-[linear-gradient(white,#f8fcff_55%,#e3f4fd)]" aria-labelledby="hero-title" data-hero>
-	<HeroArt>
-		<div class="relative z-2 px-4 pt-16 text-center sm:pt-20">
-			<Heading level={1} id="hero-title" class="mx-auto">Calgary Home &amp; Office <span class="block text-sky-text">Cleaning Services</span></Heading>
-		</div>
-		<div class="relative z-2 mt-8 flex justify-center px-4 sm:mt-10">
+	<div class="relative z-2 px-4 pt-16 text-center sm:pt-20">
+		<Heading level={1} id="hero-title" class="mx-auto">Calgary Home &amp; Office <span class="block text-sky-text">Cleaning Services</span></Heading>
+	</div>
+	<div class="mt-8 grid grid-cols-1 sm:mt-10">
+		<HeroArt />
+		<div class="z-2 col-start-1 row-start-1 flex justify-center self-start px-4 pb-16 sm:pb-20">
 			<HeroQuoteForm />
 		</div>
-	</HeroArt>
+	</div>
 	<a href="#problem" aria-label="Scroll down to the next section" class="absolute bottom-4 left-1/2 z-2 grid size-11 -translate-x-1/2 place-items-center rounded-full bg-white text-sky-text hover:bg-sky-50 hover:text-navy sm:bottom-8">
 		<ChevronDown size={24} aria-hidden="true" />
 	</a>
