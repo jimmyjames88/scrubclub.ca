@@ -1,5 +1,5 @@
 ---
-import { Bath, BedDouble, ClipboardList, ListPlus, Plus, Printer, Sofa, Utensils, WashingMachine } from '@lucide/astro';
+import { Bath, BedDouble, ClipboardList, ListPlus, Plus, Printer, Sofa, Square, Utensils, WashingMachine } from '@lucide/astro';
 import type { CleaningChecklist } from '../data/residential';
 import Button from './Button.astro';
 import Card from './Card.astro';
@@ -11,13 +11,15 @@ interface Props {
 
 const { checklist } = Astro.props;
 const { title, label, rooms, extras } = checklist;
-const checklistClass = 'mt-3 list-disc space-y-1 text-muted';
+const checklistClass = 'mt-3 space-y-1 text-muted';
+const taskClass = 'flex break-inside-avoid items-start gap-2';
+const squareClass = 'mt-1 shrink-0';
 const roomStyles = {
-	kitchen: { icon: Utensils, accent: 'bg-amber-100 text-amber-900', marker: 'marker:text-amber-700' },
-	bathrooms: { icon: Bath, accent: 'bg-sky-100 text-sky-900', marker: 'marker:text-sky-700' },
-	bedrooms: { icon: BedDouble, accent: 'bg-violet-100 text-violet-900', marker: 'marker:text-violet-700' },
-	'living-areas': { icon: Sofa, accent: 'bg-emerald-100 text-emerald-900', marker: 'marker:text-emerald-700' },
-	laundry: { icon: WashingMachine, accent: 'bg-rose-100 text-rose-900', marker: 'marker:text-rose-700' },
+	kitchen: { icon: Utensils, accent: 'bg-amber-100 text-amber-900', marker: 'text-amber-700' },
+	bathrooms: { icon: Bath, accent: 'bg-sky-100 text-sky-900', marker: 'text-sky-700' },
+	bedrooms: { icon: BedDouble, accent: 'bg-violet-100 text-violet-900', marker: 'text-violet-700' },
+	'living-areas': { icon: Sofa, accent: 'bg-emerald-100 text-emerald-900', marker: 'text-emerald-700' },
+	laundry: { icon: WashingMachine, accent: 'bg-rose-100 text-rose-900', marker: 'text-rose-700' },
 };
 ---
 
@@ -41,8 +43,10 @@ const roomStyles = {
 							<Icon class="shrink-0" size={22} aria-hidden="true" />
 							<Heading level={3}>{title}</Heading>
 						</div>
-						<ul class:list={[checklistClass, marker, 'pr-5 pb-5 pl-9']}>
-							{tasks.map((task) => <li>{task}</li>)}
+						<ul class:list={[checklistClass, 'px-5 pb-5']} role="list">
+							{tasks.map((task) => (
+								<li class={taskClass}><Square class:list={[squareClass, marker]} size={14} aria-hidden="true" />{task}</li>
+							))}
 						</ul>
 					</Card>
 				);
@@ -54,8 +58,10 @@ const roomStyles = {
 						<Heading level={3}>{extras.title}</Heading>
 					</div>
 					<p class="mt-2 text-muted">Ask us before booking about availability for extras like these:</p>
-					<ul class="mt-3 list-disc space-y-1 pl-5 text-muted sm:columns-2 [&>li]:break-inside-avoid">
-						{extras.tasks.map((task) => <li>{task}</li>)}
+					<ul class:list={[checklistClass, 'sm:columns-2']} role="list">
+						{extras.tasks.map((task) => (
+							<li class={taskClass}><Square class={squareClass} size={14} aria-hidden="true" />{task}</li>
+						))}
 					</ul>
 					{extras.note && <p class="mt-2 text-muted">{extras.note}</p>}
 				</Card>
@@ -81,7 +87,7 @@ const roomStyles = {
 		main:has(#full-checklist[open]) > :not(#scope),
 		#scope:has(#full-checklist[open]) > div > :not(#full-checklist),
 		#full-checklist[open] > summary,
-		#full-checklist[open] svg {
+		#full-checklist[open] .checklist-card > div svg {
 			display: none;
 		}
 
@@ -131,15 +137,19 @@ const roomStyles = {
 
 		#full-checklist[open] ul {
 			margin-block: 4pt 0;
-			padding: 0 0 0 12pt;
+			padding: 0;
 			columns: auto;
 		}
 
 		#full-checklist[open] li {
+			gap: 4pt;
 			margin-block: 0 1pt;
 		}
 
-		#full-checklist[open] li::marker {
+		#full-checklist[open] li > svg {
+			width: 8pt;
+			height: 8pt;
+			margin-top: 2pt;
 			color: black;
 		}
 	}
