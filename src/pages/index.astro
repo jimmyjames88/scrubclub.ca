@@ -13,6 +13,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { googleRating, services } from '../data/homepage';
+import { cleaningPhotos } from '../data/photos';
 import { commercial, residential } from '../data/routes';
 
 const highlights = [
@@ -39,14 +40,14 @@ const problems = [
 const audiences = [
 	{
 		id: 'residential', badgeTone: 'blue', label: 'Homeowners', subtitle: 'Free your weekends',
-		photo: '/services/residential-banner.jpg', action: { href: residential.href, label: 'Explore Residential Services', variant: 'primary' },
+		photo: cleaningPhotos.houseVacuuming, action: { href: residential.href, label: 'Explore Residential Services', variant: 'primary' },
 		title: 'Reclaim Your Home Sanctuary',
 		text: 'Spend less of your weekend scrubbing bathrooms, vacuuming pet hair, and wiping down kitchen counters. Choose a standard or deep clean based on what your home needs.',
 		points: ['Standard & deep cleaning', 'Weekly & biweekly options', 'Move-in & move-out cleaning'],
 	},
 	{
 		id: 'commercial', badgeTone: 'purple', label: 'Facility Managers', subtitle: 'Protect your brand image',
-		photo: '/services/commercial-banner.jpg', action: { href: commercial.href, label: 'Explore Commercial Services', variant: 'navy' },
+		photo: cleaningPhotos.reception, action: { href: commercial.href, label: 'Explore Commercial Services', variant: 'navy' },
 		title: 'Flawless Corporate Presence',
 		text: 'Make a better first impression with a cleaning plan for your workplace. Ask us about office cleaning and janitorial maintenance.',
 		points: ['Office cleaning', 'Janitorial maintenance', 'Free quotes for your workplace'],
@@ -114,7 +115,7 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 					<div class="mt-[clamp(2rem,5vw,4rem)] grid gap-6 min-[44rem]:grid-cols-2">
 						{audiences.map(({ id, badgeTone, label, subtitle, title, text, points, photo, action }) => (
 							<Card id={id} tone="white" class={`flex flex-col ${roomyCard}`}>
-								<img class="mb-5 block aspect-[2.58] h-auto w-full rounded-2xl object-cover" src={photo} alt="" width="304" height="111" loading="lazy" decoding="async" />
+								<img {...photo} class="mb-5 block aspect-[2.58] h-auto w-full rounded-2xl object-cover" alt="" loading="lazy" decoding="async" />
 								<div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-[.4rem] text-[.8125rem] text-muted"><Badge tone={badgeTone} label>{label}</Badge><span>{subtitle}</span></div>
 								<Heading level={3}>{title}</Heading>
 								<p class={cardCopy}>{text}</p>

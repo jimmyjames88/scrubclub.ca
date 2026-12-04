@@ -1,7 +1,7 @@
+import { cleaningPhotos, type Photo } from './photos';
 import { residential } from './routes';
 
 type Service = (typeof residential.children)[number];
-type Photo = { src: string; alt: string; width: number; height: number };
 type Step = { title: string; text: string };
 type RoomId = 'kitchen' | 'bathrooms' | 'bedrooms' | 'living-areas' | 'laundry';
 
@@ -29,10 +29,13 @@ interface Detail {
 	quote: { title: string; description: string };
 }
 
+const kitchen: Photo = { src: '/services/residential-banner.jpg', alt: 'A bright kitchen with a large island', width: 304, height: 111 };
+const { bathroom, livingArea, dusting, houseVacuuming } = cleaningPhotos;
+
 export const standardChecklist = [
 	{
 		title: 'Kitchen',
-		photo: { src: '/services/residential-banner.jpg', width: 304, height: 111 },
+		photo: kitchen,
 		tasks: [
 			'Wipe counters, the sink, stovetop, and backsplash.',
 			'Wipe the outside of appliances.',
@@ -41,7 +44,7 @@ export const standardChecklist = [
 	},
 	{
 		title: 'Bathrooms',
-		photo: { src: '/services/bathroom-detailing.jpg', width: 298, height: 140 },
+		photo: bathroom,
 		tasks: [
 			'Clean showers, tubs, and toilets.',
 			'Clean sinks, counters, and mirrors.',
@@ -49,7 +52,7 @@ export const standardChecklist = [
 	},
 	{
 		title: 'Bedrooms and living areas',
-		photo: { src: '/services/residential-interior.jpg', width: 298, height: 140 },
+		photo: livingArea,
 		tasks: [
 			'Make beds with the linens already on them.',
 			'Lightly dust furniture.',
@@ -239,11 +242,6 @@ export const serviceChecklists = {
 } satisfies Record<Exclude<Service['slug'], 'house-cleaning' | 'short-term-rental-cleaning'>, CleaningChecklist>;
 
 const [houseCleaning, deepCleaning] = residential.children;
-const kitchen: Photo = { src: '/services/residential-banner.jpg', alt: 'A bright kitchen with a large island', width: 304, height: 111 };
-const livingArea: Photo = { src: '/services/residential-interior.jpg', alt: 'An open kitchen and living area', width: 298, height: 140 };
-const bathroom: Photo = { src: '/services/bathroom-detailing.jpg', alt: 'A clean bathroom vanity with a sink, mirror, and folded towels', width: 298, height: 140 };
-const cleaner: Photo = { src: '/services/home-cleaning.jpg', alt: 'A cleaner wiping a kitchen counter', width: 298, height: 140 };
-const team: Photo = { src: '/clean-team.jpg', alt: '', width: 398, height: 180 };
 
 export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning'>, Detail> = {
 	'deep-cleaning': {
@@ -254,7 +252,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 			title: 'Some spots need more than a quick wipe',
 			description: 'The counters may be clean, but grease inside the oven, dust along the trim, and crumbs under the sofa cushions can still make the house feel like it needs a reset.',
 			takeaway: 'Start with the spots that bother you most. Tell us where the buildup is so we can talk through what needs extra time.',
-			photo: cleaner,
+			photo: dusting,
 		},
 		steps: [
 			{ title: 'Point out the buildup', text: 'Tell us which rooms, surfaces, and appliances need more attention than they get during routine upkeep.' },
@@ -280,7 +278,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 		prep: {
 			title: 'Before your deep clean',
 			description: 'Help us focus on the areas that will make the biggest difference to you.',
-			photo: team,
+			photo: houseVacuuming,
 			tips: ['List the areas with the most buildup when you ask for a quote.', 'Clear access to the trim, window sills, and appliances you want cleaned where practical.', 'Mention delicate surfaces or anything that should be left untouched.', 'Confirm appliance extras before booking.'],
 		},
 		faqs: [
@@ -295,12 +293,12 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 	'move-in-out-cleaning': {
 		title: 'Move-In & Move-Out Cleaning',
 		description: 'Start fresh before you unpack or get the home cleaned after your belongings are out. Tell us when you have access and when you need to hand over the keys.',
-		photo: livingArea,
+		photo: cleaningPhotos.moveFloors,
 		problem: {
 			title: 'The move is enough work on its own',
 			description: 'Packing, coordinating movers, and exchanging keys already take up the day. Once the boxes are out, the cupboards, appliance interiors, and floors can still need attention.',
 			takeaway: 'Plan the clean around when the space is clear and the keys are available, not just around the date you’re moving.',
-			photo: cleaner,
+			photo: dusting,
 		},
 		steps: [
 			{ title: 'Share your move dates', text: 'Tell us when the movers finish, when someone can let us in, and when the keys need to change hands.' },
@@ -310,7 +308,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 		scopeTitle: 'What’s included in a moving clean',
 		scopeIntro: 'Empty rooms and storage areas give the cleaner access to places that are harder to reach during everyday upkeep.',
 		scope: [
-			{ title: 'Kitchen', photo: kitchen, tasks: ['Clean inside the oven.', 'Clean inside the fridge.', 'Clean inside the freezer.', 'Clean inside kitchen cabinets.', 'Clean inside kitchen drawers.'] },
+			{ title: 'Kitchen', photo: cleaningPhotos.moveKitchen, tasks: ['Clean inside the oven.', 'Clean inside the fridge.', 'Clean inside the freezer.', 'Clean inside kitchen cabinets.', 'Clean inside kitchen drawers.'] },
 			{ title: 'Bathrooms', photo: bathroom, tasks: ['Clean bathroom fixtures.', 'Wipe bathroom surfaces.', 'Clean inside bathroom cabinets.', 'Clean inside bathroom drawers.'] },
 			{ title: 'Other rooms', photo: livingArea, tasks: ['Vacuum or sweep floors.', 'Mop floors where appropriate.', 'Clean baseboards.', 'Wipe doors.', 'Detail trim.'] },
 		],
@@ -326,7 +324,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 		prep: {
 			title: 'Before the moving clean',
 			description: 'A little coordination helps avoid working around movers or losing access mid-visit.',
-			photo: kitchen,
+			photo: houseVacuuming,
 			tips: ['Empty the cabinets and drawers you want cleaned.', 'Empty the fridge and freezer if you want the interiors cleaned.', 'Tell us about belongings that will still be in the property.', 'Share building access, parking, and key handoff details when arranging the visit.'],
 		},
 		faqs: [
@@ -357,7 +355,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 		scopeIntro: 'Share the details below when requesting a quote so we can confirm the timing and which tasks your plan covers.',
 		scope: [
 			{ title: 'Guest spaces', photo: livingArea, tasks: ['List the bedrooms and bathrooms guests use.', 'Identify the kitchen and shared areas that need cleaning.', 'Note any locked or owner-only areas.'] },
-			{ title: 'Timing and access', photo: cleaner, tasks: ['Share the checkout time.', 'Share the next check-in time.', 'Discuss how the cleaner will get in.', 'Share how often you expect to need turnovers.'] },
+			{ title: 'Timing and access', photo: dusting, tasks: ['Share the checkout time.', 'Share the next check-in time.', 'Discuss how the cleaner will get in.', 'Share how often you expect to need turnovers.'] },
 			{ title: 'Linens and supplies', photo: bathroom, tasks: ['Ask whether linen changes can be included.', 'Ask whether laundry can be included.', 'Ask whether restocking can be included.'] },
 		],
 		comparison: { title: 'Guest turnover or regular house cleaning?', text: 'A turnover is planned around arrivals and departures. If you’re looking for routine upkeep in your own home rather than a guest schedule, start with standard house cleaning.', related: houseCleaning },
@@ -372,7 +370,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 		prep: {
 			title: 'Before the first turnover',
 			description: 'Put the essentials in one place so it’s clear how to get in and what the next guest needs.',
-			photo: team,
+			photo: kitchen,
 			tips: ['List the rooms guests use and any areas the cleaner should leave alone.', 'Identify the locations of spare linens and supplies if those tasks are agreed on.', 'Arrange access directly; don’t put codes in the quote form.', 'Decide who to contact if the schedule changes.'],
 		},
 		faqs: [

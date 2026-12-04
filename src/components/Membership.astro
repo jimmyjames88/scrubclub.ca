@@ -1,5 +1,6 @@
 ---
 import { CalendarDays, Sparkles } from '@lucide/astro';
+import { cleaningPhotos } from '../data/photos';
 import Section from './Section.astro';
 import SectionHeading from './SectionHeading.astro';
 import Badge from './Badge.astro';
@@ -39,11 +40,14 @@ const schedules = [
 			</Card>
 		))}
 	</div>
-	<Card tone="blue" class="mt-5 flex flex-wrap items-start gap-4 sm:flex-nowrap sm:items-center">
-		<Sparkles class="shrink-0 rounded-xl bg-white p-2 text-royal" size={44} aria-hidden="true" />
-		<div>
-			<Heading level={3}>Ask about Scrub Club Membership</Heading>
-			<p class="mt-2 max-w-3xl text-muted">Tell us which rooms get used most, what you want the first visit to address, and how often you’d like help. We’ll talk through available Membership options and what might fit your home.</p>
+	<Card tone="blue" class="mt-5 grid items-center gap-5 md:grid-cols-[3fr_2fr]">
+		<div class="flex items-start gap-4">
+			<Sparkles class="shrink-0 rounded-xl bg-white p-2 text-royal" size={44} aria-hidden="true" />
+			<div>
+				<Heading level={3}>Ask about Scrub Club Membership</Heading>
+				<p class="mt-2 max-w-3xl text-muted">Tell us which rooms get used most, what you want the first visit to address, and how often you’d like help. We’ll talk through available Membership options and what might fit your home.</p>
+			</div>
 		</div>
+		<img {...cleaningPhotos.membership} alt="" class="h-auto w-full rounded-xl" loading="lazy" decoding="async" />
 	</Card>
 </Section>

@@ -1,13 +1,14 @@
 ---
 import { CalendarDays, MapPin } from '@lucide/astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import PhotoHero from '../components/PhotoHero.astro';
 import Section from '../components/Section.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Button from '../components/Button.astro';
 import PhoneIcon from '../components/PhoneIcon.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { phone, serviceAreas } from '../data/homepage';
+import { cleaningPhotos } from '../data/photos';
 
 const description = 'Call Scrub Club to talk through cleaning for your Calgary-area home, rental, or workplace and ask for a free quote.';
 const bookingUrl = 'https://scrubclub.bookingkoala.com/booknow';
@@ -17,9 +18,9 @@ const mapEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${m
 ---
 
 <SiteLayout title="Contact Scrub Club | Calgary Cleaning Quotes" description={description}>
-	<PageHero title="Contact Scrub Club" description={description} actions={false}>
-		<div class="mt-6"><Button href={phone.href}><PhoneIcon /> Call {phone.label}</Button></div>
-	</PageHero>
+	<PhotoHero title="Contact" accent="Scrub Club" description={description} photoLayout="edge" photo={cleaningPhotos.reception} showContactDetails={false}>
+		<Button slot="primary-action" href={phone.href}><PhoneIcon /> Call {phone.label}</Button>
+	</PhotoHero>
 	<Section id="quote-form" tone="muted">
 		<SectionHeading id="quote-form" align="left" title="Request a Quote"
 			description="Tell us what needs cleaning, where you’re located, and whether you need one visit or ongoing care. This is a request for a personal follow-up, not a booking." />

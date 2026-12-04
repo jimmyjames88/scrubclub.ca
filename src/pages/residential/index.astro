@@ -10,6 +10,7 @@ import ServiceCard from '../../components/ServiceCard.astro';
 import QuoteCta from '../../components/QuoteCta.astro';
 import Questions from '../../components/Questions.astro';
 import { phone, serviceAreas, services } from '../../data/homepage';
+import { cleaningPhotos } from '../../data/photos';
 import { commercial, residential } from '../../data/routes';
 
 const description = 'Compare regular house cleaning, deep cleaning, move-in and move-out cleaning, and rental turnovers in Calgary. Call Scrub Club for a free quote.';
@@ -73,7 +74,7 @@ const faqs = [
 ---
 
 <SiteLayout title="House & Residential Cleaning in Calgary | Scrub Club" description={description}>
-	<PhotoHero title="Residential Cleaning Services" accent="in Calgary" caption={null} showContactDetails={false}
+	<PhotoHero title="Residential Cleaning Services" accent="in Calgary" photoLayout="edge" photo={cleaningPhotos.livingArea} showContactDetails={false}
 		description="Keeping up with cleaning looks different in every home. You might want regular help with the kitchen, bathrooms, and floors, or a more detailed clean before you move. Scrub Club helps Calgary households find the right service for their space, from routine house cleaning to one-time deep cleans and rental turnovers.">
 		<a slot="secondary-action" class="text-royal underline underline-offset-4" href="#cleaning-options">Compare Cleaning Services</a>
 	</PhotoHero>

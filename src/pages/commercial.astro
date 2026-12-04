@@ -12,6 +12,7 @@ import Questions from '../components/Questions.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import ReviewCards from '../components/ReviewCards.astro';
 import { googleRating, phone, serviceAreas } from '../data/homepage';
+import { cleaningPhotos } from '../data/photos';
 import { commercial, residential } from '../data/routes';
 
 const title = 'Commercial & Office Cleaning in Calgary';
@@ -44,7 +45,7 @@ const faqs = [
 
 <SiteLayout title={`${title} | Scrub Club`} description={description}>
 	<PhotoHero title="Commercial & Office Cleaning in" accent="Calgary" photoLayout="edge" showContactDetails={false}
-		photo={{ src: '/services/commercial-office.jpg', alt: 'An office reception area next to a glass-walled meeting room', width: 298, height: 140 }}
+		photo={cleaningPhotos.meetingRoom}
 		description="Keep the spaces your staff and visitors use ready for the workday. Plan office cleaning or janitorial maintenance around your building, your schedule, and the areas that need it most.">
 		<Badge slot="eyebrow" label><BuildingComplex size={16} aria-hidden="true" />Commercial Cleaning</Badge>
 		<a slot="secondary-action" class="text-royal underline underline-offset-4" href="#workplace-cleaning">Explore Office Cleaning</a>

@@ -15,6 +15,7 @@ import Questions from '../../components/Questions.astro';
 import ReviewCards from '../../components/ReviewCards.astro';
 import { fullStandardChecklist, standardChecklist } from '../../data/residential';
 import { googleRating } from '../../data/homepage';
+import { cleaningPhotos } from '../../data/photos';
 import { residential } from '../../data/routes';
 
 const [houseCleaning, deepCleaning] = residential.children;
@@ -34,7 +35,7 @@ const faqs = [
 
 <SiteLayout title="Standard & Recurring House Cleaning in Calgary | Scrub Club" description={description}>
 	<PhotoHero title="House Cleaning in" accent="Calgary" photoLayout="edge" showContactDetails={false}
-		photo={{ src: '/services/home-cleaning.jpg', alt: 'A cleaner wiping a kitchen counter', width: 298, height: 140 }}
+		photo={cleaningPhotos.houseVacuuming}
 		description="Come home to clean counters, fresh bathrooms, and floors you don’t have to get to later. Ask about a one-time standard clean or weekly or biweekly visits, and spend less of your free time catching up on chores.">
 		<Badge slot="eyebrow" label><House size={16} aria-hidden="true" />{houseCleaning.label}</Badge>
 		<a slot="secondary-action" class="text-royal underline underline-offset-4" href="#scope">See What’s Included</a>
@@ -49,7 +50,7 @@ const faqs = [
 					<p class="text-muted">You don’t have to wait until the whole house feels overwhelming to ask for help. Start with the rooms that take up the most time, and decide how often you’d like a hand.</p>
 				</Card>
 			</div>
-			<img src="/clean-team.jpg" width="398" height="180" alt="" loading="lazy" decoding="async"
+			<img {...cleaningPhotos.dusting} alt="" loading="lazy" decoding="async"
 				class="aspect-[3/2] w-full rounded-2xl bg-surface object-cover" />
 		</div>
 	</Section>
@@ -93,8 +94,8 @@ const faqs = [
 					))}
 				</ul>
 			</div>
-			<img src="/services/bathroom-detailing.jpg" width="298" height="140" alt="" loading="lazy" decoding="async"
-				class="aspect-[3/2] w-full rounded-2xl bg-surface object-cover object-right md:col-start-1 md:row-start-1" />
+			<img {...cleaningPhotos.bathroom} alt="" loading="lazy" decoding="async"
+				class="aspect-[3/2] w-full rounded-2xl bg-surface object-cover md:col-start-1 md:row-start-1" />
 		</div>
 	</Section>
 	<Questions title="Standard house cleaning questions" faqs={faqs} />

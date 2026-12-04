@@ -8,6 +8,7 @@ import QuoteCta from '../components/QuoteCta.astro';
 import Card from '../components/Card.astro';
 import Heading from '../components/Heading.astro';
 import { serviceAreas } from '../data/homepage';
+import { cleaningPhotos } from '../data/photos';
 import { commercial, residential } from '../data/routes';
 
 const description = 'Meet Sheena, the Calgary founder of Scrub Club Cleaning. Learn what guides our home and office cleaning services, who we serve, and how to get in touch.';
@@ -21,7 +22,7 @@ const values = [
 ---
 
 <SiteLayout title="About Scrub Club Cleaning | Calgary" description={description}>
-	<PhotoHero title="About" accent="Scrub Club Cleaning" caption="Illustrative photos" showContactDetails={false}
+	<PhotoHero title="About" accent="Scrub Club Cleaning" photoLayout="edge" caption="Illustrative photos" showContactDetails={false}
 		description="Scrub Club started in Calgary with a simple goal: help people spend less of their free time catching up on cleaning. Today, we connect households and businesses with vetted, insured cleaners and give customers one place to call with questions about their clean." />
 	<Section id="our-story">
 		<div class="grid items-center gap-8 md:grid-cols-[3fr_2fr] md:gap-12">
@@ -58,7 +59,7 @@ const values = [
 					<p><a class="text-royal underline" href="/#why-scrubclub">Read what our customers have shared</a>.</p>
 				</div>
 			</div>
-			<img class="block aspect-[3/2] w-full rounded-2xl bg-surface object-cover" src="/services/residential-interior.jpg" alt="" width="298" height="140" loading="lazy" decoding="async" />
+			<img {...cleaningPhotos.officeTeam} class="block aspect-[3/2] w-full rounded-2xl bg-surface object-cover" alt="" loading="lazy" decoding="async" />
 		</div>
 	</Section>
 	<QuoteCta />
