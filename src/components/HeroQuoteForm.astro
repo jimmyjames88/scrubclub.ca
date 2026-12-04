@@ -1,33 +1,40 @@
 ---
-import { ArrowRight, BuildingComplex, Calculator, House, KeyRound, Minus, Package, Plus, Sparkles } from '@lucide/astro';
+import { ArrowRight, BuildingComplex, Calculator, CircleHelp, House, KeyRound, Minus, Package, Plus, Sparkles } from '@lucide/astro';
 import Button from './Button.astro';
 import Heading from './Heading.astro';
 import { quoteChoices, quoteMeasurements } from '../data/quote';
-import { commercial, quoteHref, residential } from '../data/routes';
+import { phone } from '../data/homepage';
+import { quoteHref, quoteServices } from '../data/routes';
 
-const serviceIcons = [House, Sparkles, Package, KeyRound, BuildingComplex];
-const services = [...residential.children, commercial];
+interface Props {
+	onContact?: boolean;
+}
+
+const { onContact = false } = Astro.props;
+const serviceIcons = [House, Sparkles, Package, KeyRound, BuildingComplex, CircleHelp];
+const services = onContact ? quoteServices : quoteServices.slice(0, -1);
 const frequencies = quoteChoices.frequency.options.slice(0, 3);
 const enabled = import.meta.env.PUBLIC_QUOTE_FORM_ENABLED === 'true';
+const headingId = onContact ? 'quote-form-title' : 'hero-quote-title';
 const legendStyle = 'mb-2 text-xs tracking-wide text-muted uppercase';
 const cardStyle = 'flex h-full min-h-9 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl bg-surface px-1.5 py-2 text-center text-xs text-muted hover:bg-sky-50 peer-checked:bg-blue-100 peer-checked:font-semibold peer-checked:text-navy peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky-500';
 const inputStyle = 'min-h-9 min-w-0 w-full appearance-[textfield] rounded-lg bg-white px-1 text-center text-ink placeholder:font-normal placeholder:text-muted [&::-webkit-inner-spin-button]:appearance-none';
 const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-navy hover:bg-sky-50';
 ---
 
-<form action={quoteHref()} method="get" aria-labelledby="hero-quote-title"
+<form action={enabled ? '/contact/#quote-details' : quoteHref()} method="get" aria-labelledby={headingId} data-contact-quote={onContact || undefined}
 	class="grid w-full max-w-[40rem] gap-3 rounded-3xl bg-white p-3 text-left text-sm sm:p-4 shadow-lg">
 	<div class="flex items-center gap-2.5 pb-2.5">
 		<span class="grid size-9 shrink-0 place-items-center rounded-xl bg-sky-100 text-sky-text"><Calculator size={18} aria-hidden="true" /></span>
 		<div>
-			<Heading level={2} variant="compact" id="hero-quote-title">Request a Quote</Heading>
+			<Heading level={2} variant="compact" id={headingId}>Request a Quote</Heading>
 			<p class="mt-1 text-muted">Tell us what you need cleaned. Estimates are fine.</p>
 		</div>
 	</div>
 
 	<fieldset class="min-w-0">
 		<legend class={legendStyle}>1. Select service type</legend>
-		<div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+		<div class:list={['grid grid-cols-2 gap-2', onContact ? 'sm:grid-cols-3' : 'sm:grid-cols-5']}>
 			{services.map(({ slug, label }, index) => {
 				const Icon = serviceIcons[index];
 				return (
@@ -73,11 +80,28 @@ const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-nav
 			<p class="text-navy">Free, personalized quote</p>
 			<p class="mt-1 text-xs text-muted">{enabled ? 'Add your contact details on the next step.' : 'Bring these details when you call us for a quote.'}</p>
 		</div>
-		<Button type="submit" size="small" class="shrink-0">{enabled ? 'Continue to Quote Request' : 'Continue to Contact'} <ArrowRight size={16} aria-hidden="true" /></Button>
+		{onContact && !enabled
+			? <Button href={phone.href} size="small" class="shrink-0">Call {phone.label} <ArrowRight size={16} aria-hidden="true" /></Button>
+			: <Button type="submit" size="small" class="shrink-0">{enabled ? 'Continue to Quote Request' : 'Continue to Contact'} <ArrowRight size={16} aria-hidden="true" /></Button>}
 	</div>
 </form>
 
 <script>
+	import { quoteMeasurements } from '../data/quote';
+
+	const contactForm = document.querySelector<HTMLFormElement>('[data-contact-quote]');
+	if (contactForm) {
+		const params = new URLSearchParams(location.search);
+		for (const radio of contactForm.querySelectorAll<HTMLInputElement>('input[type="radio"]')) {
+			if (radio.value === params.get(radio.name)) radio.checked = true;
+		}
+		for (const [name, { min, max }] of Object.entries(quoteMeasurements)) {
+			const field = contactForm.elements.namedItem(name);
+			const value = params.get(name);
+			if (field instanceof HTMLInputElement && value && /^\d+$/.test(value) && Number(value) >= min && Number(value) <= max) field.value = value;
+		}
+	}
+
 	for (const measurement of document.querySelectorAll('[data-quote-measurement]')) {
 		const input = measurement.querySelector('input');
 		if (!input) continue;

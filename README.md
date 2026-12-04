@@ -33,9 +33,9 @@ Use the **Astro** framework preset, `npm run build`, and no Output Directory ove
 
 ## Quote form and launch
 
-Contact is phone-first. The quote form is visible with submissions disabled by default. It’s for personal follow-up, not a price calculator, payment flow, or confirmed booking. Returning clients can use the separate hosted BookingKoala booking link. The embedded Google map shows the Calgary area, not an office address.
+Contact is phone-first. The homepage and Contact share `HeroQuoteForm.astro` for choosing a service and adding optional job details. With online submissions disabled (the default), Contact uses these details to guide a call. Returning clients can use the separate hosted BookingKoala booking link. The embedded Google map shows the Calgary area, not an office address.
 
-The homepage hero quote form passes only the selected service, optional measurements, and frequency to Contact. Visitors can use those details when calling or add their contact information and submit if online requests are enabled. The homepage does not send an inquiry or collect contact information.
+Both forms pass only the selected service, optional measurements, and frequency to Contact. When online requests are enabled, they lead to a separate step on Contact to collect contact information and send a request for personal follow-up, not a confirmed booking. The homepage itself does not send an inquiry or collect contact information.
 
 The optional job details are validated on the server and included in the quote email. The condition scale runs from 1 (light upkeep) to 10 (heavy buildup throughout); room counts and size estimates refer to the space that needs cleaning.
 

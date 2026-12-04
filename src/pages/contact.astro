@@ -5,12 +5,14 @@ import PhotoHero from '../components/PhotoHero.astro';
 import Section from '../components/Section.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Button from '../components/Button.astro';
+import HeroQuoteForm from '../components/HeroQuoteForm.astro';
 import PhoneIcon from '../components/PhoneIcon.astro';
 import QuoteForm from '../components/QuoteForm.astro';
 import { phone, serviceAreas } from '../data/homepage';
 import { cleaningPhotos } from '../data/photos';
 
 const description = 'Call Scrub Club to talk through cleaning for your Calgary-area home, rental, or workplace and ask for a free quote.';
+const onlineQuotesEnabled = import.meta.env.PUBLIC_QUOTE_FORM_ENABLED === 'true';
 const bookingUrl = 'https://scrubclub.bookingkoala.com/booknow';
 const mapQuery = encodeURIComponent('Calgary, Alberta');
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
@@ -22,9 +24,14 @@ const mapEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${m
 		<Button slot="primary-action" href={phone.href}><PhoneIcon /> Call {phone.label}</Button>
 	</PhotoHero>
 	<Section id="quote-form" tone="muted">
-		<SectionHeading id="quote-form" align="left" title="Request a Quote"
-			description="Tell us what needs cleaning, where you’re located, and whether you need one visit or ongoing care. This is a request for a personal follow-up, not a booking." />
-		<QuoteForm />
+		<div class="flex justify-center"><HeroQuoteForm onContact /></div>
+		{onlineQuotesEnabled && (
+			<div id="quote-details" class="mx-auto mt-8 hidden max-w-[40rem] scroll-mt-24 target:block">
+				<SectionHeading id="quote-details" align="left" title="Add your contact details"
+					description="This is a request for a personal follow-up, not a booking." />
+				<QuoteForm />
+			</div>
+		)}
 	</Section>
 	<Section id="returning-clients">
 		<SectionHeading id="returning-clients" align="left" title="Already a Scrub Club client?"
