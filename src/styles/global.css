@@ -16,10 +16,10 @@
 
 @layer base {
 	html {
-		@apply font-sans leading-[1.55] text-ink motion-safe:scroll-smooth max-sm:scroll-pb-[calc(6rem+env(safe-area-inset-bottom))];
+		@apply font-sans leading-normal text-ink motion-safe:scroll-smooth max-sm:scroll-pb-[calc(6rem+env(safe-area-inset-bottom))];
 	}
 
 	:focus-visible {
-		@apply outline-solid outline-3 outline-[#0ea5e9] outline-offset-3;
+		@apply outline-solid outline-3 outline-sky-500 outline-offset-3;
 	}
 }

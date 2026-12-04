@@ -10,10 +10,10 @@ const groups = [
 	{ title: 'Residential Services', entries: residential.children },
 	{ title: 'Explore Scrub Club', entries: navigation },
 ];
-const linkStyle = 'no-underline hover:text-[#a5f3fc] hover:underline';
+const linkStyle = 'no-underline hover:text-cyan-200 hover:underline';
 ---
 
-<footer id="service-area" class="bg-[#00174b] px-[clamp(1.25rem,3vw,2rem)] py-[clamp(3rem,5vw,4rem)] text-[.8125rem] text-[#cbd5e1]">
+<footer id="service-area" class="bg-[#00174b] px-[clamp(1.25rem,3vw,2rem)] py-[clamp(3rem,5vw,4rem)] text-sm text-slate-300">
 	<div class="mx-auto max-w-content">
 		<div class="grid gap-8 min-[35rem]:grid-cols-2 min-[58rem]:grid-cols-4">
 			<div>
@@ -23,17 +23,17 @@ const linkStyle = 'no-underline hover:text-[#a5f3fc] hover:underline';
 			{groups.map(({ title, entries }) => (
 				<div>
 					<Heading level={2} variant="footer" class="mb-4">{title}</Heading>
-					<ul class="space-y-[.4rem]">
+					<ul class="space-y-1.5">
 						{entries.map(({ href, label }) => <li><a class={linkStyle} href={href}>{label}</a></li>)}
 					</ul>
 				</div>
 			))}
 			<div>
 				<Heading level={2} variant="footer" class="mb-4"><a class={linkStyle} href={serviceAreaHref}>Cleaning Service Area</a></Heading>
-				<ul class="mt-3 flex flex-wrap gap-[.35rem]">
-					{serviceAreas.map((area) => <li class="rounded-sm bg-white/10 px-[.45rem] py-[.15rem] text-white">{area}</li>)}
+				<ul class="mt-3 flex flex-wrap gap-1.5">
+					{serviceAreas.map((area) => <li class="rounded-sm bg-white/10 px-2 py-0.5 text-white">{area}</li>)}
 				</ul>
-				<p class="mt-3"><span class="text-white">Call for a free quote:</span><br /><a class:list={['text-[#a5f3fc]', linkStyle]} href={phone.href}>{phone.label}</a></p>
+				<p class="mt-3"><span class="text-white">Call for a free quote:</span><br /><a class:list={['text-cyan-200', linkStyle]} href={phone.href}>{phone.label}</a></p>
 			</div>
 		</div>
 		<div class="mt-8 grid gap-x-4 gap-y-2 pt-7 md:grid-cols-3 md:items-center">
@@ -41,12 +41,12 @@ const linkStyle = 'no-underline hover:text-[#a5f3fc] hover:underline';
 				{legal.map(({ href, label }) => <li><a class={linkStyle} href={href}>{label}</a></li>)}
 			</ul>
 			<p class="md:text-center">© {new Date().getFullYear()} Scrub Club. All rights reserved.</p>
-			<p class="text-[.6875rem] text-[#7b8ba3] md:text-right"><a class={linkStyle} href="https://james-allen.ca" target="_blank" rel="noopener noreferrer">Website by James Allen</a></p>
+			<p class="text-xs text-[#7b8ba3] md:text-right"><a class={linkStyle} href="https://james-allen.ca" target="_blank" rel="noopener noreferrer">Website by James Allen</a></p>
 		</div>
 	</div>
 </footer>
 
-<aside class="-mx-2 quick-call fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white p-[.65rem] text-[.8125rem] sm:hidden" aria-label="Quick contact">
-	<div class="flex items-center gap-[.4rem]"><PhoneIcon /> <span class="text-navy">Scrub Club Calgary</span></div>
+<aside class="-mx-2 quick-call fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white p-2.5 text-sm sm:hidden" aria-label="Quick contact">
+	<div class="flex items-center gap-1.5"><PhoneIcon /> <span class="text-navy">Scrub Club Calgary</span></div>
 	<Button href={phone.href} size="small">Call {phone.label}</Button>
 </aside>

@@ -11,16 +11,16 @@ type Props = (
 
 const { variant = 'primary', size = 'large', class: className, ...attrs } = Astro.props;
 const variants = {
-	primary: 'bg-royal text-white hover:bg-[#1e40af]',
+	primary: 'bg-royal text-white hover:bg-blue-800',
 	navy: 'bg-navy text-white hover:bg-[color-mix(in_srgb,var(--color-navy),#000_25%)]',
 	cyan: 'bg-brand-cyan text-[#00386b] hover:bg-[#00cbe2]',
-	purple: 'bg-[#6b21a8] text-white hover:bg-[#581c87]',
+	purple: 'bg-purple-800 text-white hover:bg-purple-900',
 	outline: 'bg-white/10 text-white hover:bg-white/20',
 };
 const classes = [
 	'rounded-2xl inline-flex cursor-pointer items-center justify-center gap-2 text-center font-medium no-underline motion-safe:transition-[background-color,transform,translate] motion-safe:duration-200 motion-safe:hover:-translate-y-0.5',
 	variants[variant],
-	size === 'small' ? 'px-[1.125rem] py-2.5 text-[.8125rem]' : 'px-8 py-3.5 md:text-[1.125rem]',
+	size === 'small' ? 'px-4.5 py-2.5 text-sm' : 'px-8 py-3.5 md:text-lg',
 	className,
 ];
 ---

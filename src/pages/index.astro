@@ -76,15 +76,15 @@ const problemTones = {
 	emerald: '[--problem-accent:#008964] [--problem-ink:#067357] [--problem-tint:#ecfdf5]',
 };
 const roomyCard = '[--card-padding:clamp(1.25rem,3vw,2rem)]';
-const cardCopy = 'mt-[.55rem] text-[.875rem] text-muted';
-const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
+const cardCopy = 'mt-2 text-sm text-muted';
+const checkList = 'mt-5 grid gap-2.5 text-sm';
 ---
 
 <SiteLayout title="Calgary Home & Office Cleaning Services | Scrub Club" socialImage={cleaningPhotos.homeInterior}
 	description="Find vetted, insured cleaners for your Calgary home or office. Compare house cleaning, deep cleans, and janitorial services. Get a free quote.">
 				<Hero />
-				<ul class="highlights flex flex-wrap justify-center gap-x-8 gap-y-3 bg-navy px-5 py-4 text-[.8125rem] text-white" aria-label="Scrub Club highlights">
-					{highlights.map((highlight) => <li class="flex items-center gap-2"><span class="inline-grid size-[1.2rem] place-items-center rounded-full bg-[#34d399] text-navy" aria-hidden="true">✓</span>{highlight}</li>)}
+				<ul class="highlights flex flex-wrap justify-center gap-x-8 gap-y-3 bg-navy px-5 py-4 text-sm text-white" aria-label="Scrub Club highlights">
+					{highlights.map((highlight) => <li class="flex items-center gap-2"><span class="inline-grid size-5 place-items-center rounded-full bg-emerald-400 text-navy" aria-hidden="true">✓</span>{highlight}</li>)}
 				</ul>
 
 				<Section id="problem">
@@ -94,13 +94,13 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 					<div class="grid gap-6 min-[44rem]:grid-cols-3">
 						{problems.map(({ Icon, tone, label, title, text, points }) => (
 							<Card class={`problem-card relative flex flex-col overflow-clip ${problemTones[tone]}`}>
-								<div class="mb-[1.125rem] flex items-start justify-between gap-3 text-[.6875rem] leading-[1.4] text-muted uppercase">
-									<span class="tracking-[.075em] text-(--problem-ink)">{label}</span>
+								<div class="mb-4.5 flex items-start justify-between gap-3 text-xs leading-snug text-muted uppercase">
+									<span class="tracking-wider text-(--problem-ink)">{label}</span>
 									<span class="grid size-7 flex-none place-items-center rounded-full bg-(--problem-tint) text-(--problem-ink)" aria-hidden="true"><Icon size={16} /></span>
 								</div>
 								<Heading level={3}>{title}</Heading>
 								<p class:list={[cardCopy, 'mb-5']}>{text}</p>
-								<ul class="border-t border-neutral-200 mt-auto grid list-disc gap-1 pt-3 pl-[1em] text-[.75rem] text-muted marker:text-(--problem-accent)">
+								<ul class="border-t border-neutral-200 mt-auto grid list-disc gap-1 pt-3 pl-3 text-xs text-muted marker:text-(--problem-accent)">
 									{points.map((point) => <li>{point}</li>)}
 								</ul>
 							</Card>
@@ -109,12 +109,12 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 					<div class="mt-[clamp(2rem,5vw,4rem)] grid gap-6 min-[44rem]:grid-cols-2">
 						{audiences.map(({ id, badgeTone, label, title, text, points, photo, action }) => (
 							<Card id={id} tone="white" class={`flex flex-col ${roomyCard}`}>
-								<img {...photo} class="mb-5 block aspect-[2.58] h-auto w-full rounded-2xl object-cover" alt="" loading="lazy" decoding="async" />
+								<img {...photo} class="mb-5 block aspect-5/2 h-auto w-full rounded-2xl object-cover" alt="" loading="lazy" decoding="async" />
 								<div class="mb-4"><Badge tone={badgeTone} label>{label}</Badge></div>
 								<Heading level={3}>{title}</Heading>
 								<p class={cardCopy}>{text}</p>
 								<ul class:list={[checkList, 'mb-5']}>
-									{points.map((point) => <li class="flex gap-[.55rem]"><span class="text-royal" aria-hidden="true">✓</span>{point}</li>)}
+									{points.map((point) => <li class="flex gap-2"><span class="text-royal" aria-hidden="true">✓</span>{point}</li>)}
 								</ul>
 								<div class="mt-auto grid pt-3.5">
 									<Button href={action.href} variant={action.variant} size="small">{action.label} <span aria-hidden="true">→</span></Button>
@@ -138,7 +138,7 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 										<div class="mb-1 flex justify-end gap-1 text-sky-text" aria-hidden="true">
 											{Array.from({ length: 5 }, () => <Star class="fill-current" size={16} />)}
 										</div>
-										<p class="text-[.625rem] tracking-wide text-muted uppercase">Google Rating</p>
+										<p class="text-xs tracking-wide text-muted uppercase">Google Rating</p>
 									</div>
 								</div>
 								<div class="mt-4 grid grid-cols-2 gap-3">
@@ -166,9 +166,9 @@ const checkList = 'mt-5 grid gap-[.65rem] text-[.875rem]';
 					<div class="grid gap-6 min-[44rem]:grid-cols-2">
 						{comparison.map(({ tone, title, points }) => (
 							<Card tone={tone} class={roomyCard}>
-								<Heading level={3} class="text-[#065f46]">{title}</Heading>
+								<Heading level={3} class="text-emerald-800">{title}</Heading>
 								<ul class={checkList}>
-									{points.map(([label, point]) => <li class="flex gap-[.55rem]"><span class="text-[#065f46]" aria-hidden="true">•</span><div><span>{label}:</span> {point}</div></li>)}
+									{points.map(([label, point]) => <li class="flex gap-2"><span class="text-emerald-800" aria-hidden="true">•</span><div><span>{label}:</span> {point}</div></li>)}
 								</ul>
 							</Card>
 						))}

@@ -20,7 +20,7 @@ const mapEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${m
 <SiteLayout title="Free Cleaning Quotes in Calgary | Contact Scrub Club" socialImage={cleaningPhotos.reception}
 	description="Call Scrub Club for a free cleaning quote for your Calgary-area home, rental, or office. Check coverage or find online booking for returning clients.">
 	<section aria-labelledby="hero-title" class="bg-linear-to-b from-white via-[#f6fafb] to-[#def0fa] px-[clamp(1rem,3vw,2rem)] py-[clamp(2.5rem,6vw,5rem)]">
-		<div class="mx-auto grid max-w-[40rem] items-center gap-8 lg:max-w-5xl lg:grid-cols-2 lg:gap-14">
+		<div class="mx-auto grid max-w-160 items-center gap-8 lg:max-w-5xl lg:grid-cols-2 lg:gap-14">
 			<div>
 				<Heading level={1} variant="photo" id="hero-title">Get a free <span class="text-sky-text">cleaning quote</span></Heading>
 				<p class="mt-6 text-muted">{description}</p>
@@ -45,7 +45,7 @@ const mapEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${m
 					<MapPin size={18} aria-hidden="true" /> View Calgary on Google Maps
 				</a>
 			</div>
-			<iframe class="block aspect-[4/3] w-full rounded-2xl bg-white" src={mapEmbed}
+			<iframe class="block aspect-4/3 w-full rounded-2xl bg-white" src={mapEmbed}
 				title="Google Maps view of Calgary, Alberta, and surrounding communities" loading="lazy"
 				referrerpolicy="no-referrer"></iframe>
 		</div>

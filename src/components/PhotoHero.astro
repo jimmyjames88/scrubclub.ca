@@ -45,21 +45,21 @@ const edgePhoto = photoLayout === 'edge';
 				<slot name="secondary-action" />
 			</div>
 			{showContactDetails && <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 max-md:justify-center">
-				<a class="inline-flex items-center gap-[.45rem] no-underline hover:text-royal" href={phone.href}><PhoneIcon /> {phone.label}</a>
+				<a class="inline-flex items-center gap-2 no-underline hover:text-royal" href={phone.href}><PhoneIcon /> {phone.label}</a>
 				<Badge tone="amber"><Star class="flex-none fill-current" size={14} aria-hidden="true" />{googleRating} out of 5 on Google</Badge>
 			</div>}
 		</div>
 		{edgePhoto ? (
 			<figure class="relative md:absolute md:inset-y-0 md:right-0 md:left-1/2">
-				<img {...photo} class="aspect-[16/10] w-full rounded-2xl bg-surface object-cover object-[65%_center] md:h-full md:rounded-none md:mask-[linear-gradient(to_right,transparent,#0002_6%,#0006_12%,#000a_18%,#000e_24%,black_30%)]" fetchpriority="high" />
+				<img {...photo} class="aspect-8/5 w-full rounded-2xl bg-surface object-cover object-[65%_center] md:h-full md:rounded-none md:mask-[linear-gradient(to_right,transparent,#0002_6%,#0006_12%,#000a_18%,#000e_24%,black_30%)]" fetchpriority="high" />
 				{caption && <figcaption class="absolute right-4 bottom-4 rounded-lg bg-white px-2 py-1.5 text-xs">{caption}</figcaption>}
 			</figure>
 		) : (
 			<div class:list={[caption && 'pb-7']}>
 				<div class="relative">
-					<img {...photo} class="aspect-[6/5] w-full rounded-2xl bg-surface object-cover object-[57%_center]" fetchpriority="high" />
+					<img {...photo} class="aspect-6/5 w-full rounded-2xl bg-surface object-cover object-[57%_center]" fetchpriority="high" />
 					{caption && <figure class="absolute -bottom-7 left-[3%] w-[46%] overflow-hidden rounded-xl bg-white max-md:left-1/2 max-md:-translate-x-1/2 max-md:text-center">
-						<img {...cleaningPhotos.livingArea} alt="" class="aspect-[5/3] w-full object-cover" />
+						<img {...cleaningPhotos.livingArea} alt="" class="aspect-5/3 w-full object-cover" />
 						<figcaption class="px-2 py-1.5 text-xs">{caption}</figcaption>
 					</figure>}
 				</div>

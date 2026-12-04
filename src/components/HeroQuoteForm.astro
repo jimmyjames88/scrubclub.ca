@@ -27,7 +27,7 @@ const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-nav
 	<p id={headingId}>Request a quote: <a class="text-royal underline" href={phone.href}>Call {phone.label}</a> if JavaScript is unavailable.</p>
 </noscript>
 <form action="/api/quote/" method="post" aria-labelledby={headingId} data-quote-form data-contact-quote={onContact || undefined}
-	class="grid w-full max-w-[40rem] gap-3 rounded-3xl bg-white p-3 text-left text-sm sm:p-4 shadow-lg [&_button:disabled]:cursor-not-allowed [&_button:disabled]:opacity-60 [&>[data-quote-panel][inert]]:hidden" hidden>
+	class="grid w-full max-w-160 gap-3 rounded-3xl bg-white p-3 text-left text-sm sm:p-4 shadow-lg [&_button:disabled]:cursor-not-allowed [&_button:disabled]:opacity-60 [&>[data-quote-panel][inert]]:hidden" hidden>
 	<div class="flex items-center gap-2.5 pb-2.5">
 		<span class="grid size-9 shrink-0 place-items-center rounded-xl bg-sky-100 text-sky-text"><Calculator size={18} aria-hidden="true" /></span>
 		<div>
@@ -117,15 +117,15 @@ const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-nav
 			<p class="mt-1 text-xs text-muted">Estimates are fine.</p>
 		</div>
 		<div class="flex shrink-0 items-center justify-end gap-3">
-			<button class="cursor-pointer rounded-2xl px-3 py-2.5 text-[.8125rem] font-medium text-royal hover:bg-white max-sm:[&[inert]]:hidden [&[inert]]:invisible" type="button" data-quote-back inert>Back</button>
-			<Button type="submit" size="small" class="min-w-[7.5rem] grow whitespace-nowrap sm:w-32 sm:grow-0" data-quote-submit>
+			<button class="cursor-pointer rounded-2xl px-3 py-2.5 text-sm font-medium text-royal hover:bg-white max-sm:[&[inert]]:hidden [&[inert]]:invisible" type="button" data-quote-back inert>Back</button>
+			<Button type="submit" size="small" class="min-w-30 grow whitespace-nowrap sm:w-32 sm:grow-0" data-quote-submit>
 				<span data-quote-action-text>Continue</span>
 				<span data-quote-action-icon aria-hidden="true"><ArrowRight size={16} /></span>
 			</Button>
 		</div>
 	</div>
 	<p data-status role="status" tabindex="-1" class="empty:hidden text-navy"></p>
-	<ul data-errors aria-live="polite" class="list-disc space-y-1 pl-5 text-[#991b1b]" hidden></ul>
+	<ul data-errors aria-live="polite" class="list-disc space-y-1 pl-5 text-red-800" hidden></ul>
 </form>
 
 <style>

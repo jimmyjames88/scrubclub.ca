@@ -17,5 +17,5 @@ const { id, eyebrow, title, description, tone, align = 'center' } = Astro.props;
 <div class:list={['max-w-3xl', align === 'center' ? 'mx-auto mb-12 text-center' : 'mb-5']}>
 	{eyebrow && <Badge tone={tone} label>{eyebrow}</Badge>}
 	<Heading level={2} variant={tone === 'light' ? 'section-light' : 'section'} id={`${id}-title`} class:list={[eyebrow && 'mt-4']}>{title}</Heading>
-	{description && <p class:list={['mt-4 text-[clamp(1rem,1.5vw,1.125rem)]', tone === 'light' ? 'mx-auto max-w-[42rem] text-[#dbeafe]' : 'text-muted']}>{description}</p>}
+	{description && <p class:list={['mt-4 text-base xl:text-lg', tone === 'light' ? 'mx-auto max-w-2xl text-blue-100' : 'text-muted']}>{description}</p>}
 </div>
