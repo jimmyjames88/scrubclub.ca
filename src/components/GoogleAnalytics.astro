@@ -1,0 +1,48 @@
+---
+import { phone } from '../data/homepage';
+
+const isProduction = import.meta.env.PROD && import.meta.env.VERCEL_ENV === 'production';
+const measurementId = isProduction ? import.meta.env.PUBLIC_GA_MEASUREMENT_ID?.trim() : undefined;
+if (measurementId && !/^G-[A-Z0-9]+$/.test(measurementId)) {
+	throw new Error('PUBLIC_GA_MEASUREMENT_ID must be a GA4 measurement ID starting with G-.');
+}
+const productionHostname = Astro.site?.hostname;
+---
+
+{measurementId && productionHostname && (
+	<script is:inline define:vars={{ measurementId, productionHostname, phoneHref: phone.href }}>
+		if (location.hostname === productionHostname || location.hostname === `www.${productionHostname}`) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { window.dataLayer.push(arguments); }
+			window.gtag = gtag;
+			gtag('consent', 'default', {
+				ad_storage: 'denied',
+				ad_user_data: 'denied',
+				ad_personalization: 'denied',
+			});
+			gtag('js', new Date());
+			gtag('config', measurementId, {
+				allow_google_signals: false,
+				allow_ad_personalization_signals: false,
+				page_location: location.origin + location.pathname,
+				page_referrer: document.referrer ? new URL(document.referrer).origin + '/' : '',
+			});
+
+			document.addEventListener('scrubclub:quote-submitted', () => gtag('event', 'generate_lead'));
+			document.addEventListener('click', (event) => {
+				const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+				if (link?.getAttribute('href') === phoneHref) {
+					gtag('event', 'phone_click');
+				} else if (link?.hasAttribute('data-booking-link')) {
+					gtag('event', 'booking_link_click');
+				}
+			});
+
+			const tag = document.createElement('script');
+			tag.async = true;
+			tag.referrerPolicy = 'no-referrer';
+			tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+			document.head.append(tag);
+		}
+	</script>
+)}

@@ -1,4 +1,5 @@
 ---
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { cleaningPhotos, type Photo } from '../data/photos';
@@ -22,6 +23,7 @@ const structuredData = !noindex && getStructuredData(canonical, description);
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<GoogleAnalytics />
 		<meta name="description" content={description} />
 		<meta name="theme-color" content="#02a9ea" />
 		{noindex && <meta name="robots" content="noindex" />}

@@ -246,6 +246,7 @@ const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-nav
 					updateCondition();
 					setStep('service');
 					status.focus();
+					document.dispatchEvent(new Event('scrubclub:quote-submitted'));
 					return;
 				}
 

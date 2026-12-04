@@ -16,6 +16,20 @@ npm run build
 
 Use the **Astro** framework preset, `npm run build`, and no Output Directory override. The Vercel adapter generates `.vercel/output/` with prerendered marketing pages, routing for the legacy redirects, and a serverless function for `/api/quote`. Use the deployment’s `.vercel.app` address to verify routing before switching the custom domain.
 
+### Google Analytics
+
+1. In the GA4 web stream, turn off **Enhanced measurement** so it doesn't collect automatic form or outbound-link events alongside the site's explicit events.
+2. Set `PUBLIC_GA_MEASUREMENT_ID` to your `G-...` measurement ID in Vercel's **Production** environment and redeploy. Keep access to Vercel system environment variables enabled so the build can read `VERCEL_ENV`. The tag is omitted from development and Preview builds and won't load on `.vercel.app` URLs. Leave the ID unset to disable analytics.
+3. Use GA4 Realtime or DebugView to verify the events below on `scrubclub.ca`, then mark `generate_lead` as a key event. Treat clicks as intent, not completed calls or bookings; mark them separately as key events only if you want to report those actions as such.
+
+| Event | When it fires |
+| --- | --- |
+| `generate_lead` | The quote API confirms a successful submission from the homepage or Contact. |
+| `phone_click` | A visitor clicks a Scrub Club phone link. |
+| `booking_link_click` | A visitor clicks through to the returning-client BookingKoala page. |
+
+Page views omit URL queries and fragments. Referrers are reduced to the origin, and quote entries are never attached to analytics events.
+
 ## Updating the site
 
 - `src/pages/index.astro` assembles the homepage and its marketing sections.
