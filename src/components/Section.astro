@@ -8,8 +8,8 @@ const { id, tone = 'white', compact = false } = Astro.props;
 const tones = {
 	white: 'bg-white',
 	muted: 'bg-surface',
-	sky: 'bg-[linear-gradient(#f0f9ff,white)]',
-	blue: 'bg-[radial-gradient(ellipse_at_top_left,#22d3ee33,transparent_40%),radial-gradient(ellipse_at_bottom_right,#60a5fa33,transparent_45%),linear-gradient(125deg,var(--color-navy),#0038a8,#0077b6)] text-white',
+	sky: 'bg-[linear-gradient(#f0f9ff,white)] border-b border-sky-50',
+	blue: 'bg-[radial-gradient(ellipse_at_top_left,#22d3ee33,transparent_40%),radial-gradient(ellipse_at_bottom_right,#60a5fa33,transparent_45%),linear-gradient(125deg,var(--color-navy),#0038a8,#0077b6)] border-b border-white/10 text-white',
 };
 ---
 

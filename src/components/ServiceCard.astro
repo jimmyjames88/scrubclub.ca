@@ -17,11 +17,13 @@ const { linkLabel = 'Learn More' } = Astro.props;
 const { id, name, icon: Icon, tone, badge, description, photo, href } = Astro.props.service;
 ---
 
-<Card id={id} class="service flex flex-col overflow-clip [--card-padding:0]">
-	<img {...photo} class="block aspect-2/1 h-auto w-full bg-surface object-cover" alt="" loading="lazy" decoding="async" />
-	<div class="flex flex-1 flex-col p-6">
-		<div class="mb-3.5 flex flex-wrap items-center justify-between gap-2"><Icon class="text-royal" size={24} aria-hidden="true" /><Badge tone={tone}>{badge}</Badge></div>
-		<Heading level={3}>{name}</Heading>
+<Card id={id} tone="transparent" class="service flex flex-col overflow-clip [--card-padding:0]">
+	<img {...photo} class="block aspect-2/1 h-auto w-full bg-surface object-cover rounded-2xl" alt="" loading="lazy" decoding="async" />
+	<div class="flex flex-1 flex-col py-6">
+		<div class="mb-2 flex items-start gap-3">
+			<Icon class="text-royal" size={24} aria-hidden="true" />
+			<Heading level={3}>{name}</Heading>
+		</div>
 		<p class="mt-2 mb-4 text-sm text-muted">{description}</p>
 		<div class="mt-auto pt-3.5 text-sm">
 			<a class="text-royal underline underline-offset-2" href={href} aria-label={Astro.props.linkLabel ? undefined : `Learn about ${name}`}>{linkLabel} <span aria-hidden="true">→</span></a>

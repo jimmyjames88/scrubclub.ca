@@ -10,15 +10,14 @@ interface Props {
 	service?: (typeof quoteServices)[number]['slug'];
 	title?: string;
 	description?: string;
-	showQuoteLink?: boolean;
 }
-const { service, title = 'Let’s talk about your clean', description = 'Tell us about your space and what you need cleaned. We’ll talk through your options before you book.', showQuoteLink = false } = Astro.props;
+const { service, title = 'Let’s talk about your clean', description = 'Tell us about your space and what you need cleaned. We’ll talk through your options before you book.' } = Astro.props;
 ---
 
 <Section id="quote" tone="blue">
 	<SectionHeading id="quote" tone="light" title={title} description={description} />
 	<div class="flex flex-wrap items-center justify-center gap-4">
-		<Button href={phone.href} variant="cyan"><PhoneIcon /> Call {phone.label}</Button>
-		{showQuoteLink && <Button href={quoteHref(service)} variant="outline">Request a Quote</Button>}
+		<Button href={quoteHref(service)}>Get a Quote</Button>
+		<Button href={phone.href} variant="outline"><PhoneIcon /> {phone.label}</Button>
 	</div>
 </Section>

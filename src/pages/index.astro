@@ -89,12 +89,12 @@ const checkList = 'mt-5 grid gap-2.5 text-sm';
 
 				<Section id="problem">
 					<SectionHeading id="problem" eyebrow="The everyday challenge" tone="red"
-						title="Cleaning is one more thing on a busy list"
+						title="Less time cleaning. More time for what matters."
 						description="Between work, family, and keeping a business running, cleaning can fall to the bottom of the list. A little help can give you back your weekend or make the workplace easier to manage." />
 					<div class="grid gap-6 min-[44rem]:grid-cols-3">
 						{problems.map(({ Icon, tone, label, title, text, points }) => (
 							<Card class={`problem-card relative flex flex-col overflow-clip ${problemTones[tone]}`}>
-								<div class="mb-4.5 flex items-start justify-between gap-3 text-xs leading-snug text-muted uppercase">
+								<div class="mb-2 flex items-start justify-between gap-3 text-xs leading-snug text-muted uppercase">
 									<span class="tracking-wider text-(--problem-ink)">{label}</span>
 									<span class="grid size-7 flex-none place-items-center rounded-full bg-(--problem-tint) text-(--problem-ink)" aria-hidden="true"><Icon size={16} /></span>
 								</div>
@@ -128,8 +128,8 @@ const checkList = 'mt-5 grid gap-2.5 text-sm';
 					<div class="grid items-center gap-8 min-[62rem]:grid-cols-[3fr_2fr] min-[62rem]:gap-12">
 						<div class="max-[62rem]:text-center">
 							<SectionHeading id="why-scrubclub" tone="blue" align="left"
-								title="A local team to call about your clean" />
-							<p class="mt-4 text-muted">Scrub Club is a Calgary cleaning referral agency. We connect you with vetted, insured cleaners and give you one place to call with questions about your clean.</p>
+								title="What Calgary customers say about Scrub Club" />
+							<p class="mt-4 text-muted">Read what local homeowners and businesses say about finding vetted, insured cleaners and getting support with their cleaning needs.</p>
 							<p class="mt-4 text-muted">We serve {serviceAreaList}. <a class="text-royal underline underline-offset-4" href={serviceAreaHref}>Check our service area</a> if you’re unsure about your neighbourhood.</p>
 							<Card class="mt-6 max-w-md text-left [--card-padding:clamp(1rem,3vw,1.5rem)] max-[62rem]:mx-auto">
 								<div class="flex flex-wrap items-center justify-between gap-3">

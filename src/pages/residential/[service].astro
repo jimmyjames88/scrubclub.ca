@@ -112,5 +112,5 @@ const checklist = service.slug === 'short-term-rental-cleaning' ? undefined : se
 		<p class="mb-5 flex items-center justify-center gap-2 text-center text-sm text-navy"><Star class="fill-current text-sky-text" size={18} aria-hidden="true" /> {googleRating} out of 5 on Google</p>
 		<ReviewCards layout="columns" />
 	</Section>
-	<QuoteCta {...quote} service={service.slug} showQuoteLink />
+	<QuoteCta {...quote} service={service.slug} />
 </SiteLayout>
