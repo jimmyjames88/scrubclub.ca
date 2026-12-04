@@ -19,7 +19,8 @@ const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 const mapEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${mapQuery}!6i9`;
 ---
 
-<SiteLayout title="Contact Scrub Club | Calgary Cleaning Quotes" description={description}>
+<SiteLayout title="Calgary Cleaning Quotes & Contact | Scrub Club" socialImage={cleaningPhotos.reception}
+	description="Call Scrub Club for a free Calgary cleaning quote for your home, rental or office. Check our service area or find the booking link for returning clients.">
 	<PhotoHero title="Contact" accent="Scrub Club" description={description} photoLayout="edge" photo={cleaningPhotos.reception} showContactDetails={false}>
 		<Button slot="primary-action" href={phone.href}><PhoneIcon /> Call {phone.label}</Button>
 	</PhotoHero>

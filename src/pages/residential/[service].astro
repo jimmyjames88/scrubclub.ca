@@ -14,6 +14,7 @@ import QuoteCta from '../../components/QuoteCta.astro';
 import Questions from '../../components/Questions.astro';
 import ReviewCards from '../../components/ReviewCards.astro';
 import { googleRating } from '../../data/homepage';
+import { cleaningPhotos } from '../../data/photos';
 import { residential } from '../../data/routes';
 import { residentialDetails, serviceChecklists } from '../../data/residential';
 
@@ -21,7 +22,8 @@ export const getStaticPaths = (() => residential.children.filter((service) => se
 	params: { service: service.slug }, props: { service },
 }))) satisfies GetStaticPaths;
 const { service } = Astro.props;
-const { title, description, photo, problem, steps, scopeTitle, scopeIntro, scope, comparison, guidance, prep, faqs, reviewsIntro, quote } = residentialDetails[service.slug];
+const { title, description, metaTitle, metaDescription, photo, problem, steps, scopeTitle, scopeIntro, scope, comparison, guidance, prep, faqs, reviewsIntro, quote } = residentialDetails[service.slug];
+const socialImage = service.slug === 'short-term-rental-cleaning' ? cleaningPhotos.livingArea : photo;
 const BadgeIcon = {
 	'deep-cleaning': BrushCleaning,
 	'move-in-out-cleaning': Package,
@@ -30,7 +32,7 @@ const BadgeIcon = {
 const checklist = service.slug === 'short-term-rental-cleaning' ? undefined : serviceChecklists[service.slug];
 ---
 
-<SiteLayout title={`${title} in Calgary | Scrub Club`} description={description}>
+<SiteLayout title={`${metaTitle} | Scrub Club`} description={metaDescription} socialImage={socialImage}>
 	<PhotoHero title={`${title} in`} accent="Calgary"
 		description={description} photo={photo} photoLayout="edge" showContactDetails={false}>
 		<Badge slot="eyebrow" label><BadgeIcon size={16} aria-hidden="true" />{title}</Badge>

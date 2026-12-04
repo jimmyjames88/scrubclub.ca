@@ -15,8 +15,7 @@ import { googleRating, phone, serviceAreas } from '../data/homepage';
 import { cleaningPhotos } from '../data/photos';
 import { commercial, residential } from '../data/routes';
 
-const title = 'Commercial & Office Cleaning in Calgary';
-const description = 'Ask Scrub Club about office cleaning and janitorial maintenance in Calgary. Find out what to discuss about shared spaces, scheduling, and your quote.';
+const description = 'Plan Calgary office cleaning and ongoing janitorial care for desks, meeting rooms, restrooms and shared spaces. Call Scrub Club for a free workplace quote.';
 const workspaces = [
 	{ icon: BuildingComplex, title: 'Offices and meeting rooms', text: 'Tell us which desks, tables, and shared surfaces need attention. Point out workstations, equipment, or documents that should be left untouched.' },
 	{ icon: DoorOpen, title: 'Reception and common areas', text: 'Let us know which entrances, waiting areas, and hallways see the most traffic, especially if clients or visitors use them.' },
@@ -43,7 +42,7 @@ const faqs = [
 ];
 ---
 
-<SiteLayout title={`${title} | Scrub Club`} description={description}>
+<SiteLayout title="Calgary Office Cleaning & Janitorial Services | Scrub Club" description={description} socialImage={cleaningPhotos.meetingRoom}>
 	<PhotoHero title="Commercial & Office Cleaning in" accent="Calgary" photoLayout="edge" showContactDetails={false}
 		photo={cleaningPhotos.meetingRoom}
 		description="Keep the spaces your staff and visitors use ready for the workday. Plan office cleaning or janitorial maintenance around your building, your schedule, and the areas that need it most.">

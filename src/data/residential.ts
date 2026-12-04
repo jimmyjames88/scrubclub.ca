@@ -15,6 +15,8 @@ export interface CleaningChecklist {
 interface Detail {
 	title: string;
 	description: string;
+	metaTitle: string;
+	metaDescription: string;
 	photo: Photo;
 	problem: { title: string; description: string; takeaway: string; photo: Photo };
 	steps: readonly [Step, Step, Step];
@@ -247,6 +249,8 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 	'deep-cleaning': {
 		title: 'Deep Cleaning',
 		description: 'When everyday upkeep isn’t enough, give built-up grime and overlooked spots more attention, from baseboards and blinds to the inside of the oven.',
+		metaTitle: 'Calgary Deep House Cleaning',
+		metaDescription: 'Get a Calgary deep house cleaning quote from Scrub Club. See which extra tasks are included, from baseboards and blinds to upholstery and oven interiors.',
 		photo: bathroom,
 		problem: {
 			title: 'Some spots need more than a quick wipe',
@@ -293,6 +297,8 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 	'move-in-out-cleaning': {
 		title: 'Move-In & Move-Out Cleaning',
 		description: 'Start fresh before you unpack or get the home cleaned after your belongings are out. Tell us when you have access and when you need to hand over the keys.',
+		metaTitle: 'Calgary Move-In & Move-Out Cleaning',
+		metaDescription: 'Plan move-in or move-out cleaning in Calgary. See what’s included, from cabinet and appliance interiors to floors, and call for a free quote before handover.',
 		photo: cleaningPhotos.moveFloors,
 		problem: {
 			title: 'The move is enough work on its own',
@@ -339,6 +345,8 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 	'short-term-rental-cleaning': {
 		title: 'Short-Term Rental Cleaning',
 		description: 'Set up a cleaning plan for the time between guest stays. We’ll talk through your property and turnover needs before confirming the scope.',
+		metaTitle: 'Calgary Airbnb & Short-Term Rental Cleaning',
+		metaDescription: 'Arrange Calgary Airbnb and short-term rental cleaning between guest stays. Discuss turnover timing, access, linen changes and restocking with Scrub Club.',
 		photo: kitchen,
 		problem: {
 			title: 'The next check-in sets the deadline',
