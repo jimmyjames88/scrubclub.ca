@@ -5,19 +5,62 @@ import Section from '../components/Section.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { phone } from '../data/homepage';
 
-const description = 'What to share when contacting Scrub Club and how to ask a privacy question.';
+const description = 'Learn what information Scrub Club collects, how we use it, and how our website and service providers handle it.';
 ---
 
-<SiteLayout title="Privacy Information | Scrub Club"
-	description="Learn what information Scrub Club collects when you request a cleaning quote, what to leave out of the form, and how to ask a privacy question." noindex>
-	<PageHero title="Privacy Policy" description={description} actions={false} />
-	<Section id="privacy-questions">
-		<SectionHeading id="privacy-questions" align="left" title="Contacting us" />
-		<div class="mt-4 max-w-2xl space-y-4 text-muted">
-			<p>When online quote requests are available, the form asks for your name, community, service, and a way to contact you. You can also share details about the space and the work you need. We use Resend to deliver your request to us by email so we can respond. Please don’t send access codes, full addresses, or payment information through the form.</p>
-			<p>When Google Analytics is enabled on our live site, it uses cookies to help us understand visits and count completed quote requests, clicks to call, and clicks to open online booking. We don’t send your quote form entries to Google Analytics or use it for ad personalization. <a class="text-royal underline" href="https://policies.google.com/technologies/partner-sites">Learn how Google uses data from sites that use its services</a>.</p>
-			<p>The Contact page embeds a map from Google Maps and links to BookingKoala for returning clients. These services are subject to their own privacy policies.</p>
-			<p>For privacy questions or to ask about accessing or correcting information you’ve shared, <a class="text-royal underline" href={phone.href}>call {phone.label}</a>. Our full privacy policy is not yet published here.</p>
+<SiteLayout title="Privacy Policy | Scrub Club"
+	description={description}>
+	<PageHero title="Privacy Policy" description="Last updated December 4, 2026. This policy explains how we handle information when you visit scrubclub.ca or contact Scrub Club." actions={false} />
+	<Section id="information-we-collect">
+		<SectionHeading id="information-we-collect" align="left" title="Information we collect" />
+		<div class="mt-4 max-w-3xl space-y-4 text-muted">
+			<p>When you request a cleaning quote, we collect the details you submit: your name, community, phone number and/or email address, preferred contact method, service type, property type, room and bathroom counts, approximate floor area, cleaning frequency, furnishing and pet details, and the property condition. You may also provide preferred timing and notes about priorities or special requests.</p>
+			<p>The form does not ask for your street address or payment information. Please do not include access codes, keys, payment details, or other sensitive information in your request. If you call or contact us another way, we handle the information you choose to share for the same purposes described below.</p>
+			<p>When you visit the site, our hosting and security services may process technical information such as your IP address, browser and device details, pages requested, and request time. The quote endpoint also uses the request’s source address temporarily to limit spam submissions.</p>
+		</div>
+	</Section>
+
+	<Section id="how-we-use-information" tone="muted">
+		<SectionHeading id="how-we-use-information" align="left" title="How we use information" />
+		<div class="mt-4 max-w-3xl space-y-4 text-muted">
+			<p>We use quote details to respond to you, discuss the requested cleaning, confirm scope, pricing and availability, and coordinate a service if you decide to proceed. A quote request is an inquiry, not a confirmed booking. We may share relevant details with a cleaning professional when needed to assess or arrange the service you requested.</p>
+			<p>We use technical information to operate, secure, troubleshoot, and understand use of the website. We do not sell personal information, and quote form entries are not sent to Google Analytics or Vercel Web Analytics.</p>
+		</div>
+	</Section>
+
+	<Section id="analytics">
+		<SectionHeading id="analytics" align="left" title="Analytics and cookies" />
+		<div class="mt-4 max-w-3xl space-y-4 text-muted">
+			<p><strong class="text-navy">Google Analytics 4.</strong> When configured, Google Analytics runs on the production site to measure page views and selected actions, including a successfully submitted quote request, clicks to call, and clicks to the online booking service. Page URLs omit query strings and fragments, referrers are reduced to their origin, and form entries are not included. Advertising personalization and Google advertising signals are disabled. Google Analytics may use cookies and process technical information about your visit. See <a class="text-royal underline" href="https://policies.google.com/privacy">Google’s Privacy Policy</a> and <a class="text-royal underline" href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites and apps that use its services</a>.</p>
+			<p><strong class="text-navy">Vercel Web Analytics.</strong> If Web Analytics is enabled for our Vercel deployment, it measures site visits using aggregated usage data. Vercel says this product does not use third-party cookies, uses a hashed request signal, and discards its visitor session identifier after 24 hours. Data points may include page paths, referrers, filtered query parameters, approximate location, and browser or device details. Read <a class="text-royal underline" href="https://vercel.com/docs/analytics/privacy-policy">Vercel’s Analytics privacy information</a>.</p>
+			<p>You can manage cookies through your browser settings. Blocking cookies may affect some website features or analytics measurement.</p>
+		</div>
+	</Section>
+
+	<Section id="service-providers" tone="muted">
+		<SectionHeading id="service-providers" align="left" title="Service providers and external services" />
+		<div class="mt-4 max-w-3xl space-y-4 text-muted">
+			<p><strong class="text-navy">Vercel.</strong> Vercel hosts the website and quote endpoint and may process request, security, and diagnostic information to deliver and protect them. See <a class="text-royal underline" href="https://vercel.com/legal/privacy-notice">Vercel’s Privacy Notice</a>.</p>
+			<p><strong class="text-navy">Resend.</strong> We use Resend to deliver quote request emails to Scrub Club. Resend processes the message contents and delivery information for this purpose. We do not use it to send marketing emails. See <a class="text-royal underline" href="https://resend.com/legal/privacy-policy">Resend’s Privacy Policy</a>.</p>
+			<p><strong class="text-navy">Google services.</strong> The Contact page embeds Google Maps, and the site loads fonts from Google Fonts. When your browser requests these resources, Google may receive technical information such as your IP address and browser details. Google’s <a class="text-royal underline" href="https://policies.google.com/privacy">Privacy Policy</a> applies to its services.</p>
+			<p><strong class="text-navy">BookingKoala.</strong> Returning clients can follow a link to BookingKoala to book online. Information you enter there is handled by BookingKoala under its <a class="text-royal underline" href="https://www.bookingkoala.com/privacy-policy">Privacy Policy</a>.</p>
+			<p>These providers may process information outside Alberta or Canada, where privacy laws may differ from those in your province.</p>
+		</div>
+	</Section>
+
+	<Section id="retention-and-security">
+		<SectionHeading id="retention-and-security" align="left" title="Retention and security" />
+		<div class="mt-4 max-w-3xl space-y-4 text-muted">
+			<p>Quote requests are sent to us by email. This website does not store quote submissions in an application database. We keep inquiry emails only as long as reasonably needed to respond, coordinate requested services, maintain business records, and meet legal obligations, then delete them when no longer needed. Service providers may keep information under their own retention practices.</p>
+			<p>We use reasonable safeguards to protect information, but no internet transmission or storage system can be guaranteed completely secure.</p>
+		</div>
+	</Section>
+
+	<Section id="privacy-requests" tone="muted">
+		<SectionHeading id="privacy-requests" align="left" title="Your choices and privacy questions" />
+		<div class="mt-4 max-w-3xl space-y-4 text-muted">
+			<p>You may ask to access, correct, or delete information you have provided, or ask a question about how it is handled. Contact us at <a class="text-royal underline" href={phone.href}>{phone.label}</a>. We may need to verify your identity before responding, and some information may need to be retained for legal or business reasons.</p>
+			<p>If you have an unresolved privacy concern, you may contact the <a class="text-royal underline" href="https://oipc.ab.ca/">Office of the Information and Privacy Commissioner of Alberta</a>.</p>
 		</div>
 	</Section>
 </SiteLayout>
