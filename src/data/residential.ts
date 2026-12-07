@@ -32,13 +32,12 @@ interface Detail {
 	quote: { title: string; description: string };
 }
 
-const kitchen: Photo = { src: '/services/residential-banner.jpg', alt: 'A bright kitchen with a large island', width: 304, height: 111 };
 const { bathroom, livingArea, dusting, houseVacuuming } = cleaningPhotos;
 
 export const standardChecklist = [
 	{
 		title: 'Kitchen',
-		photo: kitchen,
+		photo: cleaningPhotos.microwave,
 		tasks: [
 			'Wipe counters, the sink, stovetop, and backsplash.',
 			'Wipe the outside of appliances.',
@@ -47,7 +46,7 @@ export const standardChecklist = [
 	},
 	{
 		title: 'Bathrooms',
-		photo: bathroom,
+		photo: cleaningPhotos.bathroomVanity,
 		tasks: [
 			'Clean showers, tubs, and toilets.',
 			'Clean sinks, counters, and mirrors.',
@@ -269,7 +268,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 		scopeIntro: 'These are examples of the detail work that sets a deep clean apart from routine house cleaning.',
 		scope: [
 			{ title: 'Kitchen', photo: cleaningPhotos.moveKitchen, tasks: ['Clean inside the oven.', 'Clean baseboards.', 'Wipe door frames.', 'Clean interior window areas.'] },
-			{ title: 'Bathrooms', photo: bathroom, tasks: ['Clean baseboards.', 'Wipe doors.', 'Wipe door frames.', 'Clean the inside of windows.', 'Wipe window sills.', 'Dust blinds.'] },
+			{ title: 'Bathrooms', photo: cleaningPhotos.bathtub, tasks: ['Clean baseboards.', 'Wipe doors.', 'Wipe door frames.', 'Clean the inside of windows.', 'Wipe window sills.', 'Dust blinds.'] },
 			{ title: 'Bedrooms and living areas', photo: livingArea, tasks: ['Detail the trim.', 'Clean interior window areas.', 'Vacuum upholstery.', 'Vacuum underneath cushions.'] },
 		],
 		comparison: { title: 'Deep clean or standard clean?', text: 'Choose a deep clean for buildup and detail work. If the home is already in good shape and you mainly want the everyday surfaces maintained, a standard clean may fit better.', related: houseCleaning },
@@ -318,7 +317,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 		scopeIntro: 'Empty rooms and storage areas give the cleaner access to places that are harder to reach during everyday upkeep.',
 		scope: [
 			{ title: 'Kitchen', photo: cleaningPhotos.moveKitchen, tasks: ['Clean inside the oven.', 'Clean inside the fridge.', 'Clean inside the freezer.', 'Clean inside kitchen cabinets.', 'Clean inside kitchen drawers.'] },
-			{ title: 'Bathrooms', photo: bathroom, tasks: ['Clean bathroom fixtures.', 'Wipe bathroom surfaces.', 'Clean inside bathroom cabinets.', 'Clean inside bathroom drawers.'] },
+			{ title: 'Bathrooms', photo: cleaningPhotos.openVanity, tasks: ['Clean bathroom fixtures.', 'Wipe bathroom surfaces.', 'Clean inside bathroom cabinets.', 'Clean inside bathroom drawers.'] },
 			{ title: 'Other rooms', photo: cleaningPhotos.moveFloors, tasks: ['Vacuum or sweep floors.', 'Mop floors where appropriate.', 'Clean baseboards.', 'Wipe doors.', 'Detail trim.'] },
 		],
 		comparison: { title: 'Moving clean or deep clean?', text: 'Choose a moving clean if you need attention inside empty storage and appliances around a move. If you’re staying put and buildup is the main issue, consider a deep clean.', related: deepCleaning },
@@ -333,7 +332,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 		prep: {
 			title: 'Before the moving clean',
 			description: 'A little coordination helps avoid working around movers or losing access mid-visit.',
-			photo: houseVacuuming,
+			photo: cleaningPhotos.emptyBedroom,
 			tips: ['Empty the cabinets and drawers you want cleaned.', 'Empty the fridge and freezer if you want the interiors cleaned.', 'Tell us about belongings that will still be in the property.', 'Share building access, parking, and key handoff details when arranging the visit.'],
 		},
 		faqs: [
@@ -368,7 +367,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 		scope: [
 			{ title: 'Guest spaces', photo: livingArea, tasks: ['List the bedrooms and bathrooms guests use.', 'Identify the kitchen and shared areas that need cleaning.', 'Note any locked or owner-only areas.'] },
 			{ title: 'Timing and access', photo: dusting, tasks: ['Share the checkout time.', 'Share the next check-in time.', 'Discuss how the cleaner will get in.', 'Share how often you expect to need turnovers.'] },
-			{ title: 'Linens and supplies', photo: bathroom, tasks: ['Ask about linen changes, laundry, or restocking before booking. These tasks aren’t included automatically.'] },
+			{ title: 'Linens and supplies', photo: cleaningPhotos.madeBed, tasks: ['Ask about linen changes, laundry, or restocking before booking. These tasks aren’t included automatically.'] },
 		],
 		comparison: { title: 'Guest turnover or regular house cleaning?', text: 'A turnover is planned around arrivals and departures. If you’re looking for routine upkeep in your own home rather than a guest schedule, start with standard house cleaning.', related: houseCleaning },
 		guidance: {
@@ -382,7 +381,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 		prep: {
 			title: 'Before the first turnover',
 			description: 'Put the essentials in one place so it’s clear how to get in and what the next guest needs.',
-			photo: kitchen,
+			photo: cleaningPhotos.kitchenCounters,
 			tips: ['List the rooms guests use and any areas the cleaner should leave alone.', 'Identify the locations of spare linens and supplies if those tasks are agreed on.', 'Arrange access directly; don’t put codes in the quote form.', 'Decide who to contact if the schedule changes.'],
 		},
 		faqs: [

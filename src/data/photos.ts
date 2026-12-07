@@ -5,6 +5,13 @@ function stockPhoto(name: string, alt: string, width = 1672, height = 941): Phot
 }
 
 export const cleaningPhotos = {
+	bathroomVanity: stockPhoto('bathroom_01', 'A bathroom vanity with a stone counter beside a glass shower', 480, 360),
+	openVanity: stockPhoto('bathroom_02', 'Open cabinet doors beneath a bathroom sink', 900, 1200),
+	bathtub: stockPhoto('bathroom_03', 'A white jetted bathtub beneath a window', 1200, 900),
+	emptyBedroom: stockPhoto('bedroom-move-out', 'An empty carpeted bedroom with a blue accent wall', 900, 1200),
+	madeBed: stockPhoto('bedroom_01', 'A bed made with a striped duvet beside a bedroom window', 900, 1200),
+	microwave: stockPhoto('kitchen-microwave', 'An open microwave with its glass turntable in place', 1200, 900),
+	kitchenCounters: stockPhoto('kitchen_01', 'Clear kitchen counters with wood cabinets and a stainless steel fridge', 1200, 900),
 	houseVacuuming: stockPhoto('house-cleaning_01', 'A cleaner vacuuming a rug in a living room'),
 	livingArea: stockPhoto('house-cleaning_02', 'A cleaner vacuuming a living room beside a sofa'),
 	dusting: stockPhoto('house-cleaning_03', 'A cleaner dusting shelves in a living room'),
