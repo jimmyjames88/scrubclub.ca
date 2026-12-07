@@ -18,10 +18,9 @@ export const navigation = [
 	{ label: 'Contact', href: '/contact/' },
 ] as const;
 export const legal = [
-	{ label: 'Terms', href: '/terms/' },
 	{ label: 'Privacy', href: '/privacy/' },
 ] as const;
-export const serviceAreaHref = '/contact/#call';
+export const serviceAreaHref = '/contact/#service-areas';
 export const quoteServices = [...residential.children, commercial, { slug: 'not-sure', label: 'Not sure' }] as const;
 export const quoteHref = (service?: (typeof quoteServices)[number]['slug']) =>
 	`/contact/${service ? `?service=${service}` : ''}#quote-form`;

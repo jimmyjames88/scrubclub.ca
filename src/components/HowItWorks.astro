@@ -1,34 +1,26 @@
 ---
 import Button from './Button.astro';
-import Card from './Card.astro';
 import Heading from './Heading.astro';
 import Section from './Section.astro';
 import SectionHeading from './SectionHeading.astro';
 
 type Step = { title: string; text: string };
 interface Props {
-	steps?: readonly [Step, Step, Step];
+	title: string;
+	steps: readonly [Step, Step, Step];
 }
 
-const defaultSteps = [
-	{ title: 'Request a free quote', text: 'Tell us about your space, your schedule, and what needs cleaning. We’ll confirm pricing before you book.' },
-	{ title: 'Leave the cleaning to a pro', text: 'A vetted, insured cleaner takes care of the work you booked.' },
-	{ title: 'Get some time back', text: 'Enjoy a clean space without spending your own time catching up on chores.' },
-];
-const { steps = defaultSteps } = Astro.props;
-const colors = ['bg-royal', 'bg-[#e6a32e]', 'bg-emerald-700'];
+const { title, steps } = Astro.props;
 ---
 
 <Section id="how-it-works">
-	<SectionHeading id="how-it-works" title="How it works, from quote to clean" />
-	<ol class="grid gap-6 text-center min-[44rem]:grid-cols-3">
+	<SectionHeading id="how-it-works" title={title} />
+	<ol class="grid gap-y-6 min-[44rem]:grid-cols-3">
 		{steps.map(({ title, text }, index) => (
-			<li>
-				<Card tone="white" class="h-full">
-					<span class:list={['mx-auto mb-5.5 grid size-16 place-items-center rounded-2xl text-2xl text-white', colors[index]]} aria-hidden="true">{index + 1}</span>
-					<Heading level={3}>{title}</Heading>
-					<p class="mt-2 text-sm text-muted">{text}</p>
-				</Card>
+			<li class="border-t border-neutral-200 pt-5 first:border-t-0 first:pt-0 min-[44rem]:border-t-0 min-[44rem]:pt-0 min-[44rem]:border-l min-[44rem]:px-6 min-[44rem]:first:border-l-0 min-[44rem]:first:pl-0 min-[44rem]:last:pr-0">
+				<span class="mb-5 block text-4xl leading-none font-light text-royal" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+				<Heading level={3}>{title}</Heading>
+				<p class="mt-2 text-sm text-muted">{text}</p>
 			</li>
 		))}
 	</ol>

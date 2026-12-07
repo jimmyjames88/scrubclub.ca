@@ -19,6 +19,7 @@ interface Detail {
 	metaDescription: string;
 	photo: Photo;
 	problem: { title: string; description: string; takeaway: string; photo: Photo };
+	stepsTitle: string;
 	steps: readonly [Step, Step, Step];
 	scopeTitle: string;
 	scopeIntro: string;
@@ -258,6 +259,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 			takeaway: 'Start with the spots that bother you most. Tell us where the buildup is so we can talk through what needs extra time.',
 			photo: dusting,
 		},
+		stepsTitle: 'How to plan a deep house clean',
 		steps: [
 			{ title: 'Point out the buildup', text: 'Tell us which rooms, surfaces, and appliances need more attention than they get during routine upkeep.' },
 			{ title: 'Confirm the details', text: 'We’ll go over what’s included, any extras you’re considering, and the price before you book.' },
@@ -266,7 +268,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 		scopeTitle: 'What a deep clean adds',
 		scopeIntro: 'These are examples of the detail work that sets a deep clean apart from routine house cleaning.',
 		scope: [
-			{ title: 'Kitchen', photo: kitchen, tasks: ['Clean inside the oven.', 'Clean baseboards.', 'Wipe door frames.', 'Clean interior window areas.'] },
+			{ title: 'Kitchen', photo: cleaningPhotos.moveKitchen, tasks: ['Clean inside the oven.', 'Clean baseboards.', 'Wipe door frames.', 'Clean interior window areas.'] },
 			{ title: 'Bathrooms', photo: bathroom, tasks: ['Clean baseboards.', 'Wipe doors.', 'Wipe door frames.', 'Clean the inside of windows.', 'Wipe window sills.', 'Dust blinds.'] },
 			{ title: 'Bedrooms and living areas', photo: livingArea, tasks: ['Detail the trim.', 'Clean interior window areas.', 'Vacuum upholstery.', 'Vacuum underneath cushions.'] },
 		],
@@ -306,6 +308,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 			takeaway: 'Plan the clean around when the space is clear and the keys are available, not just around the date you’re moving.',
 			photo: dusting,
 		},
+		stepsTitle: 'How to schedule a move-in or move-out clean',
 		steps: [
 			{ title: 'Share your move dates', text: 'Tell us when the movers finish, when someone can let us in, and when the keys need to change hands.' },
 			{ title: 'Confirm the scope and access', text: 'Point out which rooms will be empty and flag any inspection priorities before you book.' },
@@ -354,6 +357,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 			takeaway: 'Agree on the tasks and timing up front so you know what’s covered and what you’ll handle as host.',
 			photo: livingArea,
 		},
+		stepsTitle: 'Plan cleaning between rental guests',
 		steps: [
 			{ title: 'Describe the rental', text: 'Tell us how big it is, which rooms guests use, and what a typical checkout and check-in window looks like.' },
 			{ title: 'Agree on the turnover plan', text: 'Confirm access, cleaning priorities, and whether any linen, laundry, or restocking requests can be included.' },

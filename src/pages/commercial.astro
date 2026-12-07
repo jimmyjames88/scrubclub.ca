@@ -23,9 +23,9 @@ const workspaces = [
 	{ icon: Footprints, title: 'Floors and entry mats', text: 'Mention carpet, hard flooring, and mats when you describe the space. Let us know where snow, grit, or mud tends to get tracked indoors.' },
 ];
 const steps = [
-	{ title: 'Tell us about your workplace', text: 'Share the location, the rooms you want cleaned, and what needs the most attention.' },
-	{ title: 'Agree on scope and timing', text: 'We’ll discuss the tasks, how often you need them done, and the building’s access rules. We’ll confirm pricing before you book.' },
-	{ title: 'Get back to your workday', text: 'With the scope and schedule agreed on, your team knows which spaces are covered and when to expect a visit.' },
+	{ title: 'Outline the spaces and priorities', text: 'Tell us your Calgary location, which rooms to include, and any areas or surfaces to leave alone.' },
+	{ title: 'Set scope, timing, and access', text: 'Discuss the task list, visit frequency, and building rules. We’ll confirm the price before you book.' },
+	{ title: 'Keep your workplace ready', text: 'With tasks and timing agreed, your team knows which spaces are covered and when to expect a visit.' },
 ] as const;
 const quoteDetails = [
 	'Share the approximate square footage and the number of offices, restrooms, or other areas you want cleaned.',
@@ -71,7 +71,7 @@ const faqs = [
 			</div>
 		</div>
 	</Section>
-	<HowItWorks steps={steps} />
+	<HowItWorks title="Build an office cleaning plan for your workplace" steps={steps} />
 	<Section id="workplace-cleaning" tone="sky">
 		<SectionHeading id="workplace-cleaning" title="What parts of your workplace need cleaning?"
 			description="Use these examples to decide what to ask for. We’ll confirm the tasks for your space before you book." />

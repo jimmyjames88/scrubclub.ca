@@ -25,6 +25,11 @@ const prepTips = [
 	'Point out fragile belongings, off-limits rooms, or surfaces that need special care.',
 	'Mention pets, product preferences, and any access arrangements when you discuss the visit. Keep access codes out of the quote form.',
 ];
+const howItWorksSteps = [
+	{ title: 'Choose the rooms to focus on', text: 'Tell us which areas need a standard clean and what you’d like prioritized or skipped.' },
+	{ title: 'Pick a visit schedule', text: 'Request a one-time, weekly, or biweekly clean. We’ll confirm the checklist, timing, and price before booking.' },
+	{ title: 'Leave routine cleaning to a pro', text: 'After you confirm the quote, a vetted, insured cleaner takes care of the agreed tasks.' },
+] as const;
 const faqs = [
 	{ question: 'Is the oven cleaned as part of a standard visit?', answer: 'The standard checklist covers appliance exteriors and the microwave interior. If you need the inside of the oven cleaned, see our', link: { href: deepCleaning.href, label: `${deepCleaning.label} checklist` } },
 	{ question: 'Does making the bed include changing sheets?', answer: 'The standard checklist includes making beds. Ask separately if you’d like the sheets changed.' },
@@ -54,7 +59,7 @@ const faqs = [
 				class="aspect-3/2 w-full rounded-2xl bg-surface object-cover" />
 		</div>
 	</Section>
-	<HowItWorks />
+	<HowItWorks title="How to set up cleaning for your Calgary home" steps={howItWorksSteps} />
 	<Section id="scope" tone="sky">
 		<SectionHeading id="scope" title="What’s included in a standard clean"
 			description="A standard clean focuses on the surfaces and rooms you use every day. Here’s the checklist by room." />
