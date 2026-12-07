@@ -203,20 +203,37 @@
 <line stroke="#0ea5e9" stroke-dasharray="10 10" stroke-width="3" x1="840" x2="840" y1="378" y2="480"></line>
 <line stroke="#0ea5e9" stroke-dasharray="10 10" stroke-width="3" x1="1120" x2="1120" y1="378" y2="480"></line>
 <!-- AUTHENTIC ALL-FEMALE CLEANING CREW (Interior & Commercial Care)           -->
+<defs>
+  <!-- Local origin at the hips keeps the jacket and trousers joined when leaning. -->
+  <g id="crew-stance">
+    <path d="M-9,-5 H4 L-2,22 -8,50 H-16 L-11,20 Z" fill="#214968"/>
+    <path d="M-1,-5 H10 L11,18 17,49 9,51 1,22 -4,10 Z" fill="#12344f"/>
+    <path d="M-16,47 H-8 L-8,53 H-23 Q-24,49 -16,47 Z M9,47 H17 Q25,50 24,53 H9 Z" fill="#08283f"/>
+    <path d="M-23,53 H-8 M9,53 H24" stroke="#d6eff7" stroke-width="2"/>
+  </g>
+  <g id="crew-jacket">
+    <path d="M-5,-48 H4 L5,-41 -1,-34 -7,-41 Z" fill="var(--skin)"/>
+    <path d="M-6,-43 L-12,-40 Q-16,-37 -16,-29 L-10,-26 -11,-2 Q0,2 12,-2 L10,-27 15,-30 Q14,-39 6,-42 L0,-36 Z" fill="#159eb2"/>
+    <path d="M-6,-43 L0,-37 5,-42 8,-40 1,-32 -9,-41 Z" fill="#c9f5f5"/>
+    <path d="M-8,-23 Q0,-20 10,-24 L12,-2 Q1,2 -11,-2 Z" fill="#086580"/>
+    <path d="M-4,-17 H5 V-12 Q0,-8 -4,-13 Z" fill="#17849b"/>
+  </g>
+</defs>
 <!-- CHARACTER 1 (Far Left): Residential Specialist with Cleaning Caddy & Polishing Cloth -->
 <g id="worker-residential-caddy">
+<ellipse cx="206" cy="402" rx="26" ry="3" fill="#03658a" opacity=".3"/>
+<use href="#crew-stance" x="205" y="348"/>
 <g class="anim-tech1-body">
 <!-- Head & Brunette Hair in neat bun -->
-<circle cx="196" cy="285" fill="#00386b" r="6"></circle>
-<circle cx="196" cy="288" fill="#0284c7" r="2.5"></circle>
+<circle cx="214" cy="284" fill="#00386b" r="6"></circle>
+<circle cx="212" cy="288" fill="#0284c7" r="2.5"></circle>
 <circle cx="204" cy="294" fill="#fed7aa" r="9.5"></circle>
-<path d="M196,292 Q206,281 216,290 Z" fill="#00386b"></path>
-<path d="M198,294 Q202,301 199,305" fill="none" stroke="#00386b" stroke-width="1.5"></path>
+<path d="M194,293 Q193,282 204,283 Q216,283 214,297 L211,301 207,290 Q201,294 194,293 Z" fill="#27394d"/>
+<circle cx="198" cy="295" r="1" fill="#27394d"/>
 <!-- Cyan Scrub Club Uniform Top -->
-<path d="M198,306 L212,306 L215,328 L213,348 L201,348 L196,328 Z" fill="#00e5ff"></path>
-<rect fill="#00386b" height="20" rx="2" width="12" x="200" y="322"></rect>
+<use href="#crew-jacket" x="205" y="348" style="--skin:#fed7aa"/>
 <!-- Left Arm holding Professional Cleaning Caddy -->
-<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="211" x2="225" y1="316" y2="335"></line>
+<path d="M217,319 Q217,328 227,333" fill="none" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
 <!-- Organized Cleaning Caddy with spray bottles & cloths -->
 <g transform="translate(216, 332)">
 <rect fill="#0284c7" height="18" rx="3" width="28" x="0" y="8"></rect>
@@ -231,37 +248,30 @@
 </g>
 <!-- Right Arm with polishing cloth -->
 <g class="anim-tech1-polishing">
-<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="199" x2="175" y1="318" y2="320"></line>
+<path d="M192,318 Q189,328 185,326 L173,320" fill="none" stroke="#fed7aa" stroke-width="5.5" stroke-linecap="round"/>
 <!-- Microfiber Polishing Cloth in Hand -->
 <path d="M175,320 Q168,314 162,321 Q157,326 166,328 Q174,329 175,320 Z" fill="#38bdf8"></path>
 </g>
 </g>
-<!-- Sturdy Work Pants & Clean Footwear -->
-<line stroke="#00386b" stroke-linecap="round" stroke-width="4.5" x1="202" x2="195" y1="348" y2="398"></line>
-<line stroke="#00386b" stroke-linecap="round" stroke-width="4.5" x1="210" x2="218" y1="348" y2="398"></line>
-<ellipse cx="193" cy="400" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
-<ellipse cx="220" cy="400" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
 </g>
 <!-- CHARACTER 2 (Center Left): Upright HEPA Vacuum & Floor Detail Specialist -->
 <g id="worker-floor-vacuum">
 <!-- Technician Body & Uniform -->
-<g class="anim-tech1-body">
+<ellipse cx="478" cy="402" rx="28" ry="3" fill="#03658a" opacity=".3"/>
+<use href="#crew-stance" x="478" y="348"/>
+<g>
 <!-- Head & Ponytail Hair (Auburn) -->
-<circle cx="468" cy="283" fill="#854d0e" r="5"></circle>
-<circle cx="469" cy="286" fill="#0284c7" r="2.5"></circle>
-<circle cx="476" cy="292" fill="#fed7aa" r="9.5"></circle>
-<path d="M468,290 Q478,280 488,288 Z" fill="#854d0e"></path>
+<path d="M484,286 Q497,279 493,297 Q492,304 497,308 Q480,304 485,293 Z" fill="#754533"/>
+<circle cx="475" cy="293" fill="#bc815f" r="10"></circle>
+<path d="M465,291 Q462,283 474,282 Q487,279 487,293 L483,300 480,291 475,288 Z" fill="#643a30"/>
+<circle cx="469" cy="294" r="1" fill="#263949"/>
 <!-- Uniform -->
-<path d="M470,304 L484,304 L487,326 L484,348 L472,348 L467,326 Z" fill="#00e5ff"></path>
-<rect fill="#00386b" height="20" rx="2" width="12" x="471" y="320"></rect>
-<!-- Left Leg & Right Leg -->
-<line stroke="#00386b" stroke-linecap="round" stroke-width="4.5" x1="473" x2="464" y1="348" y2="398"></line>
-<line stroke="#00386b" stroke-linecap="round" stroke-width="4.5" x1="481" x2="495" y1="348" y2="398"></line>
-<ellipse cx="462" cy="400" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
-<ellipse cx="497" cy="400" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
+<use href="#crew-jacket" x="478" y="348" style="--skin:#bc815f"/>
 <!-- Guiding Arms -->
-<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="472" x2="445" y1="316" y2="335"></line>
-<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="480" x2="445" y1="318" y2="335"></line>
+<g class="vacuum-reach" fill="none" stroke-linecap="round" stroke-width="5.5">
+<path d="M489,318 Q486,338 474,338 L448,335" stroke="#a2684d"/>
+<path d="M465,318 Q461,337 456,335 L445,335" stroke="#bc815f"/>
+</g>
 </g>
 <!-- Modern Upright HEPA Vacuum with rhythmic gliding animation -->
 <g class="anim-tech2-vacuum">
@@ -270,8 +280,10 @@
 <!-- Ergonomic Handle -->
 <path d="M450,330 L442,335 L446,342" fill="none" stroke="#00386b" stroke-linecap="round" stroke-width="3"></path>
 <!-- Vacuum Body / HEPA Canister -->
-<rect fill="#002576" height="38" rx="6" transform="rotate(-30 422 360)" width="15" x="414" y="342"></rect>
-<rect fill="#00e5ff" height="12" rx="3" transform="rotate(-30 422 360)" width="11" x="416" y="352"></rect>
+<g transform="translate(424 366) rotate(34)">
+<rect fill="#12344f" height="38" rx="6" width="15" x="-7.5" y="-19"/>
+<rect fill="#65dfeb" height="14" rx="3" width="9" x="-4.5" y="-8"/>
+</g>
 <!-- Vacuum Floor Cleaning Head with LED Headlight -->
 <rect fill="#0f172a" height="8" rx="3" width="34" x="388" y="394"></rect>
 <circle cx="394" cy="398" fill="#ffffff" r="1.5"></circle>
@@ -284,6 +296,8 @@
 </g>
 <!-- CHARACTER 3 (Center Right): Blonde Interior Surface Sanitization & Microfiber Duster Specialist -->
 <g id="worker-interior-sanitizer">
+<ellipse cx="960" cy="400" rx="27" ry="3" fill="#03658a" opacity=".3"/>
+<use href="#crew-stance" x="960" y="346"/>
 <!-- Body with rhythm follow -->
 <g class="anim-tech3-body">
 <!-- Blonde Ponytail Hair & Head -->
@@ -291,21 +305,16 @@
 <path d="M950,286 C943,288 938,296 936,303" fill="none" stroke="#fde047" stroke-width="1.5"></path>
 <circle cx="950" cy="287" fill="#0284c7" r="3"></circle>
 <circle cx="960" cy="290" fill="#fed7aa" r="10"></circle>
-<path d="M951,288 Q962,277 972,287 Z" fill="#f59e0b"></path>
+<path d="M949,294 Q946,281 957,279 Q969,276 972,287 Q966,288 958,285 L954,296 Z" fill="#b16d26"></path>
+<circle cx="966" cy="291" r="1" fill="#27394d"/>
 <path d="M954,286 Q962,279 970,286" fill="none" stroke="#fde047" stroke-width="1.5"></path>
 <!-- Uniform -->
-<path d="M953,301 L967,301 L969,322 L966,345 L954,345 L951,322 Z" fill="#00e5ff"></path>
-<rect fill="#00386b" height="18" rx="2" width="13" x="954" y="327"></rect>
-</g>
-<!-- Legs -->
-<line stroke="#00386b" stroke-linecap="round" stroke-width="5" x1="955" x2="930" y1="345" y2="395"></line>
-<line stroke="#00386b" stroke-linecap="round" stroke-width="5" x1="965" x2="985" y1="345" y2="395"></line>
-<ellipse cx="927" cy="398" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
-<ellipse cx="988" cy="398" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
+<use href="#crew-jacket" x="960" y="346" style="--skin:#fed7aa"/>
+<path d="M947,317 Q946,328 941,327" fill="none" stroke="#fed7aa" stroke-linecap="round" stroke-width="5.5"/>
 <!-- Active Wiping Arm with Interior Microfiber Duster & Sanitizer Spray -->
 <g class="anim-tech3-arm">
 <!-- Arm reaching out to wipe interior counter/partition -->
-<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="957" x2="984" y1="316" y2="326"></line>
+<path d="M972,317 Q976,329 980,328 L987,324" fill="none" stroke="#fed7aa" stroke-width="5.5" stroke-linecap="round"/>
 <!-- Microfiber Duster / Sanitization Pad -->
 <rect fill="#00e5ff" height="10" rx="5" transform="rotate(-15 994 326)" width="22" x="983" y="321"></rect>
 <path d="M986,324 Q995,317 1004,324" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="2"></path>
@@ -316,24 +325,21 @@
 <rect fill="#06d6a0" height="4" rx="1" width="4" x="1" y="0"></rect>
 </g>
 </g>
+</g>
 <!-- CHARACTER 4 (Far Right): Ground Floor Sweeping & Lobby Dustpan Specialist -->
 <g id="worker-ground-sweeper">
-<g class="anim-tech4-body">
+<ellipse cx="1187" cy="402" rx="28" ry="3" fill="#03658a" opacity=".3"/>
+<use href="#crew-stance" x="1187" y="348"/>
 <!-- Hair in sleek braid (Dark) & Head -->
-<path d="M1178,284 C1170,285 1165,294 1163,304 C1168,302 1173,298 1180,293" fill="#00386b"></path>
-<circle cx="1178" cy="286" fill="#0284c7" r="3"></circle>
-<circle cx="1186" cy="290" fill="#fed7aa" r="9.5"></circle>
-<path d="M1177,288 Q1188,278 1198,288 Z" fill="#00386b"></path>
+<path d="M1194,284 C1202,285 1207,294 1209,304 C1204,302 1199,298 1192,293" fill="#00386b"></path>
+<circle cx="1194" cy="286" fill="#0284c7" r="3"></circle>
+<circle cx="1186" cy="292" fill="#a86c50" r="10"></circle>
+<path d="M1175,290 Q1174,280 1186,280 Q1199,279 1197,293 L1193,301 1189,289 1185,286 Z" fill="#243747"></path>
+<circle cx="1180" cy="293" r="1" fill="#27394d"/>
 <!-- Cyan Scrub Club Uniform -->
-<path d="M1179,303 L1193,303 L1196,325 L1193,346 L1181,346 L1177,325 Z" fill="#00e5ff"></path>
-<rect fill="#00386b" height="18" rx="2" width="13" x="1180" y="323"></rect>
-<!-- Sturdy Work Pants & Shoes grounded on floor -->
-<line stroke="#00386b" stroke-linecap="round" stroke-width="4.5" x1="1182" x2="1172" y1="346" y2="398"></line>
-<line stroke="#00386b" stroke-linecap="round" stroke-width="4.5" x1="1191" x2="1205" y1="346" y2="398"></line>
-<ellipse cx="1170" cy="400" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
-<ellipse cx="1207" cy="400" fill="#0284c7" rx="6.5" ry="3.5"></ellipse>
+<use href="#crew-jacket" x="1187" y="348" style="--skin:#a86c50"/>
 <!-- Left Arm holding the upright lobby dustpan handle -->
-<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="1180" x2="1150" y1="316" y2="332"></line>
+<path d="M1174,319 Q1169,334 1163,331 L1149,327" fill="none" stroke="#a86c50" stroke-width="5.5" stroke-linecap="round"/>
 <!-- Standing Commercial Lobby Dustpan Resting Flat On Sidewalk / Ground -->
 <g id="lobby-dustpan">
 <!-- Upright metal pole handle and ergonomic grip -->
@@ -343,11 +349,10 @@
 <path d="M1132,388 L1150,388 L1152,398 L1130,398 Z" fill="#002576"></path>
 <rect fill="#00e5ff" height="3" rx="1" width="22" x="1130" y="396"></rect>
 </g>
-</g>
 <!-- Right Arm & Broom Angled Down Towards Floor Sweeping into Dustpan -->
 <g class="anim-tech4-broom">
 <!-- Right Arm holding upper broom handle -->
-<line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="1190" x2="1180" y1="318" y2="338"></line>
+<path d="M1199,318 Q1200,339 1193,340 L1186,338" fill="none" stroke="#a86c50" stroke-width="5.5" stroke-linecap="round"/>
 <!-- Broom Stick angled downward towards ground -->
 <line stroke="#00386b" stroke-linecap="round" stroke-width="3.5" x1="1192" x2="1156" y1="328" y2="390"></line>
 <!-- Broom Collar / Hood -->
@@ -406,73 +411,69 @@
 
     /* TECH 1 (Residential Doorway & Porch Polisher with Caddy) */
     @keyframes tech1PolishHand {
-      0%, 100% { transform: rotate(0deg) translate(0, 0); }
-      25% { transform: rotate(-10deg) translate(-3px, -5px); }
-      50% { transform: rotate(8deg) translate(4px, -8px); }
-      75% { transform: rotate(-5deg) translate(-2px, -3px); }
+      0%, 100% { transform: rotate(-7deg) scaleX(.96); }
+      28% { transform: rotate(12deg) scaleX(1.06); }
+      54% { transform: rotate(15deg) scaleX(.94); }
+      80% { transform: rotate(-5deg) scaleX(.89); }
     }
     @keyframes tech1BodyGentle {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-2px); }
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(-4deg); }
     }
-    .anim-tech1-body { animation: tech1BodyGentle 3s ease-in-out infinite; }
+    .anim-tech1-body { transform-origin: 205px 348px; animation: tech1BodyGentle 2.4s ease-in-out infinite; }
     .anim-tech1-polishing {
-      transform-origin: 190px 325px;
-      animation: tech1PolishHand 2s ease-in-out infinite;
+      transform-origin: 192px 318px;
+      animation: tech1PolishHand 2.4s ease-in-out infinite;
     }
 
     /* TECH 2 (Center Left: HEPA Upright Vacuum / Microfiber Floor Care) */
     @keyframes tech2VacuumPush {
-      0%, 100% { transform: translateX(0px) rotate(0deg); }
-      35% { transform: translateX(-16px) rotate(-3deg); }
-      70% { transform: translateX(12px) rotate(2deg); }
+      0%, 100% { transform: translateX(4px); }
+      52%, 59% { transform: translateX(-9px); }
+    }
+    /* Shearing around sleeve height extends both grips together without lifting the vacuum. */
+    @keyframes vacuumReach {
+      0%, 100% { transform: skewX(13.24deg); }
+      52%, 59% { transform: skewX(-27.9deg); }
     }
     @keyframes tech2VacuumGleam {
       0%, 100% { opacity: 0.2; transform: scaleX(0.7); }
       50% { opacity: 0.85; transform: scaleX(1.3); }
     }
 
-    .anim-tech2-vacuum {
-      transform-origin: 470px 345px;
-      animation: tech2VacuumPush 3.2s ease-in-out infinite;
-    }
+    .vacuum-reach { transform-origin: 0 318px; animation: vacuumReach 3.4s ease-in-out infinite; }
+    .anim-tech2-vacuum { animation: tech2VacuumPush 3.4s ease-in-out infinite; }
     .anim-floor-gleam {
       transform-origin: 410px 410px;
-      animation: tech2VacuumGleam 2.2s ease-in-out infinite;
+      animation: tech2VacuumGleam 3.4s ease-in-out infinite;
     }
 
     /* TECH 3 (Center Right: Interior Surface Sanitization & Microfiber Duster Specialist) */
     @keyframes tech3WipingArm {
-      0%, 100% { transform: rotate(0deg) translateY(0); }
-      25% { transform: rotate(-8deg) translateY(-10px) translateX(6px); }
-      50% { transform: rotate(5deg) translateY(-16px) translateX(10px); }
-      75% { transform: rotate(-4deg) translateY(-6px) translateX(4px); }
+      0%, 100% { transform: rotate(6deg); }
+      42%, 50% { transform: rotate(-32deg); }
+      76% { transform: rotate(-5deg); }
     }
     @keyframes tech3BodyFollow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-5px) rotate(1deg); }
+      0%, 100% { transform: rotate(0deg); }
+      45%, 52% { transform: rotate(5deg); }
     }
 
-    .anim-tech3-body { animation: tech3BodyFollow 2.2s ease-in-out infinite; }
+    .anim-tech3-body { transform-origin: 960px 346px; animation: tech3BodyFollow 2.9s ease-in-out infinite; }
     .anim-tech3-arm {
-      transform-origin: 955px 320px;
-      animation: tech3WipingArm 2.2s ease-in-out infinite;
+      transform-origin: 972px 317px;
+      animation: tech3WipingArm 2.9s ease-in-out infinite;
     }
 
     /* TECH 4 (Far Right: Ground Floor Sweeping & Lobby Dustpan Specialist) */
     @keyframes tech4BroomSweep {
-      0%, 100% { transform: rotate(0deg); }
-      30% { transform: rotate(-9deg) translateX(-4px); }
-      60% { transform: rotate(4deg) translateX(3px); }
-      85% { transform: rotate(-3deg) translateX(-1px); }
-    }
-
-    .anim-tech4-body {
-      animation: tech1BodyGentle 2.6s ease-in-out infinite;
+      0%, 12%, 100% { transform: skewX(-4deg); }
+      58% { transform: skewX(10deg) scaleY(.96); }
+      65% { transform: skewX(10deg); }
     }
     .anim-tech4-broom {
-      transform-origin: 1195px 335px;
-      animation: tech4BroomSweep 2.2s ease-in-out infinite;
+      transform-origin: 1199px 318px;
+      animation: tech4BroomSweep 2.65s ease-in-out infinite;
     }
 </style>
 
