@@ -24,7 +24,7 @@ export const services = [
 		id: 'office-cleaning', name: 'Office Cleaning & Janitorial Services', icon: BuildingComplex, tone: 'purple', badge: 'Commercial Cleaning',
 		href: commercial.href,
 		photo: cleaningPhotos.officeDesk,
-		description: 'Plan cleaning for meeting rooms, restrooms, and shared spaces around your workday.',
+		description: 'Compare cleaning options for meeting rooms, restrooms, and other spaces your team shares.',
 	},
 	{
 		id: 'move-cleaning', name: 'Move-In & Move-Out Cleaning', icon: Package, tone: 'emerald', badge: 'For Moving',

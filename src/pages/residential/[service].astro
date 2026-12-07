@@ -38,7 +38,7 @@ const checklist = service.slug === 'short-term-rental-cleaning' ? undefined : se
 			{checklist ? 'See What’s Included' : 'See How to Plan a Turnover'}
 		</a>
 	</PhotoHero>
-	<Section id="cleaning-problem" tone="muted">
+	<Section id="cleaning-problem">
 		<div class="grid items-center gap-6 md:grid-cols-[3fr_2fr] md:gap-10">
 			<div>
 				<SectionHeading id="cleaning-problem" align="left" title={problem.title} description={problem.description} />
@@ -50,7 +50,6 @@ const checklist = service.slug === 'short-term-rental-cleaning' ? undefined : se
 			<img {...problem.photo} loading="lazy" decoding="async" class="aspect-3/2 w-full rounded-2xl bg-surface object-cover" />
 		</div>
 	</Section>
-	<HowItWorks title={stepsTitle} steps={steps} />
 	<Section id="scope" tone="sky">
 		<SectionHeading id="scope" title={scopeTitle} description={scopeIntro} />
 		<div class="grid gap-4 md:grid-cols-3">
@@ -77,6 +76,7 @@ const checklist = service.slug === 'short-term-rental-cleaning' ? undefined : se
 			</div>
 		</Card>
 	</Section>
+	<HowItWorks title={stepsTitle} steps={steps} />
 	<Section id="service-guidance">
 		<SectionHeading id="service-guidance" eyebrow="Planning your clean" title={guidance.title} description={guidance.description} />
 		<div class="grid gap-5 md:grid-cols-2">

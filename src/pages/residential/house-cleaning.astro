@@ -45,7 +45,7 @@ const faqs = [
 		<Badge slot="eyebrow" label><House size={16} aria-hidden="true" />{houseCleaning.label}</Badge>
 		<a slot="secondary-action" class="text-royal underline underline-offset-4" href="#scope">See What’s Included</a>
 	</PhotoHero>
-	<Section id="cleaning-problem" tone="muted">
+	<Section id="cleaning-problem">
 		<div class="grid items-center gap-6 md:grid-cols-[3fr_2fr] md:gap-10">
 			<div>
 				<SectionHeading id="cleaning-problem" align="left" title="Your weekend shouldn’t be for catching up on chores"
@@ -59,7 +59,6 @@ const faqs = [
 				class="aspect-3/2 w-full rounded-2xl bg-surface object-cover" />
 		</div>
 	</Section>
-	<HowItWorks title="How to set up cleaning for your Calgary home" steps={howItWorksSteps} />
 	<Section id="scope" tone="sky">
 		<SectionHeading id="scope" title="What’s included in a standard clean"
 			description="A standard clean focuses on the surfaces and rooms you use every day. Here’s the checklist by room." />
@@ -87,6 +86,7 @@ const faqs = [
 			</div>
 		</Card>
 	</Section>
+	<HowItWorks title="How to set up cleaning for your Calgary home" steps={howItWorksSteps} />
 	<Membership />
 	<Section id="before-booking" tone="muted">
 		<div class="grid items-center gap-6 md:grid-cols-[2fr_3fr] md:gap-10">

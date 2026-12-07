@@ -15,7 +15,7 @@ import { googleRating } from '../data/homepage';
 import { cleaningPhotos } from '../data/photos';
 import { commercial, residential, serviceAreaHref } from '../data/routes';
 
-const description = 'Plan office cleaning and janitorial services in Calgary around your operating hours, shared spaces, and building access. Get a free workplace quote.';
+const description = 'After-hours office cleaning and janitorial services in Calgary. Get a free quote for regular upkeep or a one-time clean after your workplace closes.';
 const workspaces = [
 	{ icon: BuildingComplex, title: 'Offices and meeting rooms', text: 'Tell us which desks, tables, and shared surfaces need attention. Point out workstations, equipment, or documents that should be left untouched.' },
 	{ icon: DoorOpen, title: 'Reception and common areas', text: 'Let us know which entrances, waiting areas, and hallways see the most traffic, especially if clients or visitors use them.' },
@@ -24,17 +24,17 @@ const workspaces = [
 ];
 const steps = [
 	{ title: 'Outline the spaces and priorities', text: 'Tell us your Calgary location, which rooms to include, and any areas or surfaces to leave alone.' },
-	{ title: 'Set scope, timing, and access', text: 'Discuss the task list, visit frequency, and building rules. We’ll confirm the price before you book.' },
-	{ title: 'Keep your workplace ready', text: 'With tasks and timing agreed, your team knows which spaces are covered and when to expect a visit.' },
+	{ title: 'Arrange the evening visit', text: 'Let us know when your last staff member leaves and how cleaners enter the building. We’ll confirm the checklist, schedule, and price before you book.' },
+	{ title: 'Know what to expect at opening', text: 'Your cleaner follows the agreed checklist, so you know which rooms and surfaces will be ready for the next shift.' },
 ] as const;
 const quoteDetails = [
 	'Share the approximate square footage and the number of offices, restrooms, or other areas you want cleaned.',
 	'Point out high-traffic areas, places where buildup is a concern, and surfaces or equipment to leave untouched.',
-	'Tell us when the space is occupied and about any sign-in, access, or product rules. Keep access credentials out of the quote form.',
+	'Include your closing time and any limits on evening access, such as when the security desk closes. Leave keys, door codes, and alarm details out of the form.',
 ];
 const faqs = [
 	{ question: 'What’s included in office cleaning?', answer: 'We’ll confirm the task list with you before you book. Start with the rooms you want cleaned and tell us what matters most in each one, from the front entrance to the staff kitchen.' },
-	{ question: 'Can cleaning happen outside business hours?', answer: 'Share the times that would work for your workplace and any building access restrictions. We’ll confirm whether the schedule you need is available before you book.' },
+	{ question: 'When do commercial cleaning visits take place?', answer: 'Commercial cleaning takes place after hours, once your workplace has closed for the day. We’ll agree on the visit time and entry arrangements with you before booking.' },
 	{ question: 'Can I request cleaning for only part of the office?', answer: 'Tell us which rooms you’d like cleaned and which should be left out. We can then confirm whether the requested scope fits your site.' },
 	{ question: 'What affects a commercial cleaning quote?', answer: 'The size and condition of the areas you want cleaned, the tasks involved, and how often you need visits all help define the work. Tell us about building access or site requirements as well.' },
 	{ question: 'What if our building has security or product rules?', answer: 'Mention sign-in procedures, restricted rooms, and product requirements when we discuss the work. Don’t include keys, alarm codes, or other access credentials in the quote form.' },
@@ -45,18 +45,18 @@ const faqs = [
 <SiteLayout title="Calgary Office Cleaning & Janitorial Services | Scrub Club" description={description} socialImage={cleaningPhotos.officeInterior}>
 	<PhotoHero title="Office Cleaning & Janitorial Services in" accent="Calgary" photoLayout="edge" showContactDetails={false}
 		photo={cleaningPhotos.officeInterior}
-		description="Keep your workplace ready for staff and visitors. Tell us which spaces get the most use and when they’re free so we can plan cleaning around your workday.">
-		<Badge slot="eyebrow" label><BuildingComplex size={16} aria-hidden="true" />Commercial Cleaning</Badge>
+		description="Your commercial cleaning visit starts after your team heads home. Open the doors to a clean reception area, meeting rooms ready for clients, and a staff kitchen ready for the first pot of coffee.">
+		<Badge slot="eyebrow" label><BuildingComplex size={16} aria-hidden="true" />After-Hours Commercial Cleaning</Badge>
 		<a slot="secondary-action" class="text-royal underline underline-offset-4" href="#workplace-cleaning">Explore Office Cleaning</a>
 	</PhotoHero>
-	<Section id="cleaning-problem" tone="muted">
+	<Section id="cleaning-problem">
 		<div class="grid items-center gap-6 md:grid-cols-[3fr_2fr] md:gap-10">
 			<div>
-				<SectionHeading id="cleaning-problem" align="left" title="Cleaning shouldn’t interrupt the workday"
-					description="The reception floor can show every wet bootprint while the meeting room next door barely gets used. A cleaning plan should account for where people actually spend their time and when each space is free." />
+				<SectionHeading id="cleaning-problem" align="left" title="What needs attention by morning?"
+					description="By closing time, a Calgary office entryway can be streaked with slush while the meeting room next door still looks untouched. A useful checklist gives the busiest spaces the attention they need without treating every room the same." />
 				<Card tone="blue" class="flex items-start gap-3 [--card-padding:1rem]">
 					<Sparkles class="mt-1 shrink-0 text-royal" size={20} aria-hidden="true" />
-					<p class="text-muted">Point out times when rooms need to stay clear for staff, clients, or deliveries.</p>
+					<p class="text-muted">If the first appointment is in reception, put the entrance floor and waiting area at the top of your list.</p>
 				</Card>
 			</div>
 			<div class="grid gap-4">
@@ -71,7 +71,6 @@ const faqs = [
 			</div>
 		</div>
 	</Section>
-	<HowItWorks title="Build an office cleaning plan for your workplace" steps={steps} />
 	<Section id="workplace-cleaning" tone="sky">
 		<SectionHeading id="workplace-cleaning" title="What parts of your workplace need cleaning?"
 			description="Use these examples to decide what to ask for. We’ll confirm the tasks for your space before you book." />
@@ -90,13 +89,14 @@ const faqs = [
 			<ClipboardList class="shrink-0 rounded-xl bg-sky-100 p-2 text-royal" size={46} aria-hidden="true" />
 			<div>
 				<Heading level={3}>Office cleaning or house cleaning?</Heading>
-				<p class="mt-2 max-w-3xl text-muted">Office cleaning is planned around shared spaces, operating hours, and building access. Looking for help at home instead? <a class="text-royal underline underline-offset-4" href={residential.href}>Compare residential cleaning services</a>.</p>
+				<p class="mt-2 max-w-3xl text-muted">Our commercial service covers workplaces, from private offices to shared staff rooms. For kitchens, bathrooms, and living spaces in your home, <a class="text-royal underline underline-offset-4" href={residential.href}>compare residential cleaning services</a>.</p>
 			</div>
 		</Card>
 	</Section>
+	<HowItWorks title="Build an office cleaning plan for your workplace" steps={steps} />
 	<Section id="cleaning-schedule">
-		<SectionHeading id="cleaning-schedule" eyebrow="Planning your clean" title="Plan cleaning around your workday"
-			description="Start with how the office is used and when cleaning would be least disruptive. You don’t need a fixed schedule before calling." />
+		<SectionHeading id="cleaning-schedule" eyebrow="Planning your clean" title="A regular visit or a one-time clean?"
+			description="Choose regular visits for everyday upkeep or a single visit for a specific job. Both take place after closing." />
 		<div class="grid gap-5 md:grid-cols-2">
 			<Card tone="sky" class="flex items-start gap-4">
 				<CalendarDays class="shrink-0 rounded-xl bg-blue-100 p-2 text-royal" size={44} aria-hidden="true" />
@@ -140,6 +140,6 @@ const faqs = [
 		<ReviewCards layout="columns" />
 		<p class="mt-6 text-center"><a class="text-royal underline underline-offset-4" href="/about/">Get to know Scrub Club</a></p>
 	</Section>
-	<QuoteCta title="Tell us about your workplace" service={commercial.slug}
-		description="Tell us where you’re located and what needs cleaning. We’ll talk through the tasks, timing, and any site requirements before you book." />
+	<QuoteCta title="Get an after-hours office cleaning quote" service={commercial.slug}
+		description="Share your location, closing time, and the spaces you want cleaned. We’ll confirm the work and price before you book." />
 </SiteLayout>

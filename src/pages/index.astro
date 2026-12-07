@@ -48,25 +48,9 @@ const audiences = [
 	{
 		id: 'commercial', badgeTone: 'purple', label: 'For your workplace',
 		photo: cleaningPhotos.officeInterior, action: { href: commercial.href, label: 'Find Office Cleaning', variant: 'navy' },
-		title: 'Office cleaning around your workday',
-		text: 'Keep work areas ready for staff and visitors with cleaning arranged around your operating hours and the spaces your team uses.',
+		title: 'A clean office for the next workday',
+		text: 'Office cleaning takes place after closing, so the front desk, break room, and shared spaces are ready when your team returns.',
 		points: ['Offices and meeting rooms', 'Reception areas and shared spaces', 'Ongoing janitorial maintenance'],
-	},
-] as const;
-const comparison = [
-	{
-		tone: 'white', title: 'When cleaning falls behind',
-		points: [
-			['More to tackle at once', 'Dust, spills, and everyday dirt build up in the rooms you use most.'],
-			['Rushed cleanups', 'Guests or a busy workday can leave you tidying at the last minute.'],
-		],
-	},
-	{
-		tone: 'emerald', title: 'With a cleaning plan that fits',
-		points: [
-			['Less buildup between visits', 'A consistent routine helps your busiest rooms stay easier to manage.'],
-			['More time for your day', 'Enjoy a cleaner space without spending your free time catching up.'],
-		],
 	},
 ] as const;
 const howItWorksSteps = [
@@ -169,20 +153,6 @@ const checkList = 'mt-5 grid gap-2.5 text-sm';
 						description="Compare Calgary house cleaning, deep cleaning, move cleaning, rental turnovers, and office cleaning to find the right fit." />
 					<div class="grid gap-6 min-[44rem]:grid-cols-2 min-[75rem]:grid-cols-3">
 						{services.map((service) => <ServiceCard service={service} linkLabel={`Explore ${service.name}`} />)}
-					</div>
-				</Section>
-
-				<Section id="standard">
-					<SectionHeading id="standard" tone="slate" title="Make room for more than cleaning" />
-					<div class="grid gap-6 min-[44rem]:grid-cols-2">
-						{comparison.map(({ tone, title, points }) => (
-							<Card tone={tone} class={roomyCard}>
-								<Heading level={3} class="text-emerald-800">{title}</Heading>
-								<ul class={checkList}>
-									{points.map(([label, point]) => <li class="flex gap-2"><span class="text-emerald-800" aria-hidden="true">•</span><div><span>{label}:</span> {point}</div></li>)}
-								</ul>
-							</Card>
-						))}
 					</div>
 				</Section>
 
