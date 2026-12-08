@@ -46,7 +46,19 @@ const linkStyle = 'no-underline hover:text-cyan-200 hover:underline';
 	</div>
 </footer>
 
-<aside class="shadow-md -mx-2 quick-call fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white p-2.5 text-sm sm:hidden" aria-label="Quick contact">
+<aside hidden class="shadow-md -mx-2 quick-call fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white p-2.5 text-sm sm:hidden" aria-label="Quick contact">
 	<div class="flex items-center gap-1.5"><PhoneIcon /> <span class="text-navy">Scrub Club Calgary</span></div>
 	<Button href={phone.href} size="small">Call {phone.label}</Button>
 </aside>
+
+<script>
+	const quickCall = document.querySelector<HTMLElement>('.quick-call');
+	if (quickCall) {
+		const updateVisibility = () => {
+			quickCall.hidden = window.scrollY < 700;
+		};
+		updateVisibility();
+		window.addEventListener('scroll', updateVisibility, { passive: true });
+		window.addEventListener('pageshow', updateVisibility);
+	}
+</script>
