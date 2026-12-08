@@ -55,11 +55,11 @@ const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-nav
 		<fieldset class="min-w-0">
 			<legend class={legendStyle}>About the space (required)</legend>
 			<div class="grid gap-2 min-[23rem]:grid-cols-2 sm:grid-cols-3">
-				{Object.entries(quoteMeasurements).map(([name, { label, min, max }]) => (
+				{Object.entries(quoteMeasurements).map(([name, { label, min, max, step }]) => (
 					<QuoteField for={`hero-quote-${name}`} {label} class={name === 'squareFeet' ? 'min-[23rem]:col-span-2 sm:col-span-1' : undefined}>
 						<div class="flex gap-1" data-quote-measurement>
 							{name !== 'squareFeet' && <button class={adjustStyle} type="button" aria-label={`Decrease ${name}`} data-step="down" hidden><Minus class="mx-auto" size={14} aria-hidden="true" /></button>}
-							<input class={measurementStyle} id={`hero-quote-${name}`} name={name} type="number" {min} {max} step="1" inputmode="numeric" placeholder={name === 'squareFeet' ? 'e.g. 1,500' : undefined} required />
+							<input class={measurementStyle} id={`hero-quote-${name}`} name={name} type="number" {min} {max} {step} value={name === 'bedrooms' || name === 'bathrooms' ? 1 : undefined} inputmode={step < 1 ? 'decimal' : 'numeric'} placeholder={name === 'squareFeet' ? 'e.g. 1,500' : undefined} required />
 							{name !== 'squareFeet' && <button class={adjustStyle} type="button" aria-label={`Increase ${name}`} data-step="up" hidden><Plus class="mx-auto" size={14} aria-hidden="true" /></button>}
 						</div>
 					</QuoteField>
@@ -136,7 +136,7 @@ const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-nav
 </style>
 
 <script>
-	import { quoteCondition, quoteMeasurements } from '../data/quote';
+	import { isValidMeasurement, quoteCondition, quoteMeasurements } from '../data/quote';
 
 	const stepNumbers = { service: 1, job: 2, contact: 3 };
 	type QuoteStep = keyof typeof stepNumbers;
@@ -167,10 +167,10 @@ const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-nav
 				if (!radios.some((radio) => radio.value === value)) continue;
 				for (const radio of radios) radio.checked = radio.defaultChecked = radio.value === value;
 			}
-			for (const [name, { min, max }] of Object.entries(quoteMeasurements)) {
+			for (const [name, measurement] of Object.entries(quoteMeasurements)) {
 				const field = form.elements.namedItem(name);
 				const value = params.get(name);
-				if (field instanceof HTMLInputElement && value && /^\d+$/.test(value) && Number(value) >= min && Number(value) <= max) field.defaultValue = value;
+				if (field instanceof HTMLInputElement && value && isValidMeasurement(value, measurement)) field.defaultValue = value;
 			}
 		}
 		for (const measurement of service.querySelectorAll('[data-quote-measurement]')) {

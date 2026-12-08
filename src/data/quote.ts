@@ -20,9 +20,15 @@ export const quoteChoices = {
 } as const;
 
 export const quoteMeasurements = {
-	rooms: { label: 'Rooms to clean (excluding bathrooms)', min: 0, max: 999 },
-	bathrooms: { label: 'Bathrooms to clean', min: 0, max: 999 },
-	squareFeet: { label: 'Approximate square feet to clean', min: 1, max: 999999 },
+	bedrooms: { label: 'Bedrooms', min: 1, max: 999, step: 1 },
+	bathrooms: { label: 'Bathrooms', min: 1, max: 999, step: 0.5 },
+	squareFeet: { label: 'Approximate square feet', min: 1, max: 999999, step: 1 },
 } as const;
+
+export function isValidMeasurement(value: string, field: (typeof quoteMeasurements)[keyof typeof quoteMeasurements]) {
+	const number = Number(value);
+	const format = field.step === 1 ? /^\d+$/ : /^\d+(?:\.(?:0+|50*))?$/;
+	return format.test(value) && number >= field.min && number <= field.max;
+}
 
 export const quoteCondition = { min: 1, max: 10, defaultValue: 5 } as const;

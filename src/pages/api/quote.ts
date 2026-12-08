@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { createHash } from 'node:crypto';
 import { quoteServices } from '../../data/routes';
-import { quoteChoices, quoteCondition, quoteMeasurements } from '../../data/quote';
+import { isValidMeasurement, quoteChoices, quoteCondition, quoteMeasurements } from '../../data/quote';
 
 export const prerender = false;
 
@@ -48,8 +48,8 @@ function validate(body: string) {
 		if ('options' in field && !field.options.some((option) => option === value)) {
 			errors[name] = 'Choose one of the listed options.';
 		}
-		if ('min' in field && (!/^\d+$/.test(value) || Number(value) < field.min || Number(value) > field.max)) {
-			errors[name] = `Enter a whole number from ${field.min} to ${field.max}.`;
+		if ('min' in field && !isValidMeasurement(value, field)) {
+			errors[name] = field.step === 1 ? `Enter a whole number from ${field.min} to ${field.max}.` : `Enter a number from ${field.min} to ${field.max} in increments of ${field.step}.`;
 		}
 		return { label: field.label, value };
 	});
