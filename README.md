@@ -4,6 +4,8 @@ Astro site for Scrub Club’s residential and commercial cleaning services in th
 
 ## Development
 
+[.env.example](./.env.example) lists the application settings. For local setup, copy it to `.env` if you do not already have one. Quote delivery and analytics are disabled by default. The quote endpoint reads `process.env`, so make sure its settings are loaded into the server process when testing email delivery. For deployment, configure the values in Vercel rather than committing a populated environment file.
+
 ```powershell
 npm install
 npm run astro -- dev --background

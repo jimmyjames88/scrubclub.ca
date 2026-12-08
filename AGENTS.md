@@ -8,6 +8,8 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+When adding, renaming, or removing an application environment variable, update `.env.example` in the same change. Use blank values for credentials and safe defaults for optional features.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
