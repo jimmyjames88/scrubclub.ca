@@ -8,12 +8,13 @@ type Step = { title: string; text: string };
 interface Props {
 	title: string;
 	steps: readonly [Step, Step, Step];
+	tone?: 'white' | 'muted';
 }
 
-const { title, steps } = Astro.props;
+const { title, steps, tone = 'muted' } = Astro.props;
 ---
 
-<Section id="how-it-works">
+<Section id="how-it-works" tone={tone}>
 	<SectionHeading id="how-it-works" title={title} />
 	<ol class="grid gap-y-6 min-[44rem]:grid-cols-3">
 		{steps.map(({ title, text }, index) => (

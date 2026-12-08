@@ -34,7 +34,7 @@ Page views omit URL queries and fragments. Referrers are reduced to the origin, 
 
 - `src/pages/index.astro` assembles the homepage and its marketing sections.
 - The homepage uses the animated `src/components/Hero.astro`. About uses `src/components/PhotoHero.astro` with page-specific copy. To switch the homepage to the photo hero, point the homepage’s `Hero` import to `src/components/PhotoHero.astro` without passing About’s props.
-- The homepage skyline and quote form share a grid row. The skyline starts at a responsive offset independent of the form, so only the active quote step sets the form's height.
+- The homepage hero centers the introduction above stacked Google reviews on the left and the quote form on the right. On smaller screens the reviews appear above the form in a swipeable slider that advances every six seconds. Manual navigation pauses rotation; reduced-motion users navigate manually.
 - `src/components/` contains the reusable `Section`, `SectionHeading`, `Button`, `Badge`, and `Card` components, along with the site header, footer, and illustrated hero. `Section` and `SectionHeading` should use the same `id` so the section has an accessible heading. Use the optional `eyebrow` prop to show a badge above the title.
 - Use `Heading.astro` for standalone headings, for example `<Heading level={3}>Title</Heading>`. Choose `level` for the document outline (`1`–`6`), and use `variant` only when the visual style should differ from the default for that level. Keep section titles in `SectionHeading`, which uses `Heading` internally.
 - `Button` supports `primary`, `navy`, `cyan`, `purple`, and `outline` variants. The commercial proposal link uses `variant="purple"`.

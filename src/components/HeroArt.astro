@@ -58,7 +58,7 @@
 </div>
 </div>
 </div>
-<svg class="cityscape pointer-events-none z-1 col-start-1 row-start-1 block h-auto w-full self-start max-sm:ms-[-7.5%] max-sm:w-[115%] max-sm:max-w-none motion-reduce:**:animate-none! motion-reduce:**:transition-none!" aria-hidden="true" viewBox="0 0 1440 432" xmlns="http://www.w3.org/2000/svg">
+<svg class="pointer-events-none z-1 block h-auto w-full self-start lg:-mt-[6vw] max-sm:ms-[-7.5%] max-sm:w-[115%] max-sm:max-w-none motion-reduce:**:animate-none! motion-reduce:**:transition-none!" aria-hidden="true" viewBox="0 0 1440 432" xmlns="http://www.w3.org/2000/svg">
 <defs>
 <!-- Sky/Base gradients -->
 <linearGradient id="groundGrad" x1="0%" x2="0%" y1="0%" y2="100%">
@@ -66,8 +66,8 @@
 <stop offset="100%" stop-color="#0284c7"></stop>
 </linearGradient>
 </defs>
-<!-- PARALLAX LAYER A: DISTANT SKYLINE & SILHOUETTES -->
-<g class="parallax-building-distant parallax-layer" data-speed="0.1152" opacity="0.45">
+<!-- Distant skyline and silhouettes -->
+<g opacity="0.45">
 <path d="M-20,310 Q80,240 220,290 T480,280 L480,480 L-20,480 Z" fill="#b9e6fe"></path>
 <rect fill="#93c5fd" height="440" width="110" x="945" y="40"></rect>
 <polygon fill="#60a5fa" points="1000,10 990,40 1010,40"></polygon>
@@ -77,8 +77,8 @@
 </g>
 <rect fill="#bae6fd" height="400" width="90" x="1220" y="80"></rect>
 </g>
-<!-- PARALLAX LAYER B: MIDGROUND RESIDENTIAL & COMMERCIAL -->
-<g class="parallax-building-midground parallax-layer" data-speed="0.2048" id="midground-structures">
+<!-- Midground homes and offices -->
+<g id="midground-structures">
 <!-- LEFT SIDE: RESIDENTIAL NEIGHBORHOOD -->
 <g id="residential-side">
 <!-- House 1: Distant Cottage -->
@@ -368,13 +368,6 @@
 </svg>
 
 <style>
-    /* Position the scene from the start of the shared grid row, not the bottom of the form. */
-    .cityscape { margin-block-start: clamp(46rem, 62rem - 46vw, 54rem); }
-
-    @media (min-width: 40rem) {
-      .cityscape { margin-block-start: max(0rem, 38.75rem - 25vw); }
-    }
-
     /* Cloud ambient drift horizontal animations */
     @keyframes driftH1 {
       0%, 100% { transform: translateX(0px); }

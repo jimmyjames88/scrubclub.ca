@@ -1,21 +1,34 @@
 ---
-import { ChevronDown } from '@lucide/astro';
+import { ChevronDown, Star } from '@lucide/astro';
 import Heading from './Heading.astro';
 import HeroArt from './HeroArt.astro';
 import HeroQuoteForm from './HeroQuoteForm.astro';
+import ReviewCards from './ReviewCards.astro';
+import { googleRating } from '../data/homepage';
 ---
 
 <section class="hero relative isolate flex flex-col overflow-hidden bg-[linear-gradient(white,#f8fcff_55%,#e3f4fd)]" aria-labelledby="hero-title" data-hero>
-	<div class="relative z-2 px-4 pt-16 text-center sm:pt-20">
-		<Heading level={1} id="hero-title" class="mx-auto">Calgary House &amp; Office <span class="block text-sky-text">Cleaning That Fits Your Schedule</span></Heading>
-		<p class="mx-auto mt-5 max-w-3xl text-muted sm:text-lg">Spend less time catching up on cleaning and more time on family, work, or rest. Tell us what your home or workplace needs to get a free quote.</p>
-	</div>
-	<div class="mt-8 grid grid-cols-1 sm:mt-10">
-		<HeroArt />
-		<div class="z-2 col-start-1 row-start-1 flex justify-center self-start px-4 pb-16 sm:pb-20">
+	<div class="relative z-2 mx-auto grid w-full max-w-content items-start gap-10 px-4 pt-12 sm:px-8 sm:pt-16 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+		<div class="mx-auto w-full text-center lg:col-span-2">
+			<a href="https://maps.app.goo.gl/U34RGGX3PkFTNkuX7" target="_blank" rel="noopener noreferrer" class="mb-4 inline-flex max-w-full items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-navy no-underline hover:bg-blue-100 sm:text-sm">
+				<span aria-hidden="true" class="bg-[conic-gradient(#4285f4_0_90deg,#34a853_90deg_180deg,#fbbc05_180deg_240deg,#ea4335_240deg_320deg,#4285f4_320deg)] bg-clip-text text-lg leading-none font-bold text-transparent">G</span>
+				<span class="flex text-amber-500" aria-hidden="true">
+					{Array.from({ length: 5 }, () => <Star class="fill-current" size={15} />)}
+				</span>
+				<span>{googleRating}/5 · Google Rating</span>
+				<span class="sr-only">Read Scrub Club’s reviews on Google Maps (opens in a new tab)</span>
+			</a>
+			<Heading level={1} id="hero-title">Calgary House &amp; Office <span class="block text-sky-text">Cleaning That Fits Your Schedule</span></Heading>
+			<p class="mx-auto mt-5 max-w-3xl text-muted sm:text-lg">Spend less time catching up on cleaning and more time on family, work, or rest. Tell us what your home or workplace needs to get a free quote.</p>
+		</div>
+		<section id="why-scrubclub" aria-label="Google reviews" class="mx-auto w-full min-w-0 max-w-160 lg:col-start-1 lg:row-start-2">
+			<ReviewCards layout="hero" cardClass="shadow-lg" />
+		</section>
+		<div class="mx-auto w-full max-w-160 lg:col-start-2 lg:row-start-2">
 			<HeroQuoteForm />
 		</div>
 	</div>
+	<HeroArt />
 	<a href="#problem" aria-label="Scroll down to the next section" class="absolute bottom-4 left-1/2 z-2 grid size-11 -translate-x-1/2 place-items-center rounded-full bg-white text-sky-text hover:bg-sky-50 hover:text-navy sm:bottom-8">
 		<ChevronDown size={24} aria-hidden="true" />
 	</a>

@@ -1,5 +1,5 @@
 ---
-import { BatteryLow, CircleCheck, Star, Germ } from '@lucide/astro';
+import { BatteryLow, CircleCheck, Germ } from '@lucide/astro';
 import Badge from '../components/Badge.astro';
 import Button from '../components/Button.astro';
 import Card from '../components/Card.astro';
@@ -7,12 +7,11 @@ import Heading from '../components/Heading.astro';
 import Hero from '../components/Hero.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import QuoteCta from '../components/QuoteCta.astro';
-import ReviewCards from '../components/ReviewCards.astro';
 import Section from '../components/Section.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { googleRating, serviceAreaList, services } from '../data/homepage';
+import { serviceAreaList, services } from '../data/homepage';
 import { cleaningPhotos } from '../data/photos';
 import { commercial, residential, serviceAreaHref } from '../data/routes';
 
@@ -113,16 +112,10 @@ const checkList = 'mt-5 grid gap-2.5 text-sm';
 					</div>
 				</Section>
 
-				<Section id="why-scrubclub" tone="muted">
+				<Section id="founder" tone="muted">
 					<div class="grid items-stretch gap-8 min-[62rem]:grid-cols-[2fr_3fr] min-[62rem]:gap-10">
 						<div class="flex flex-col border-b border-neutral-200 pb-8 min-[62rem]:border-r min-[62rem]:border-b-0 min-[62rem]:pb-0 min-[62rem]:pr-8">
-							<div class="flex flex-wrap items-center gap-2">
-								<div class="flex gap-0.5 text-sky-text" aria-hidden="true">
-									{Array.from({ length: 5 }, () => <Star class="fill-current" size={16} />)}
-								</div>
-								<p class="text-sm text-muted"><span class="font-semibold text-navy">{googleRating}/5</span> Google rating</p>
-							</div>
-							<div class="mt-7 flex items-center gap-3">
+							<div class="flex items-center gap-3">
 								<span class="grid size-12 shrink-0 place-items-center rounded-full bg-sky-100 text-xl font-semibold text-royal" aria-hidden="true">S</span>
 								<div>
 									<p class="text-xs font-semibold tracking-wide text-royal uppercase">A note from the founder</p>
@@ -138,15 +131,14 @@ const checkList = 'mt-5 grid gap-2.5 text-sm';
 							</div>
 						</div>
 						<div>
-							<SectionHeading id="why-scrubclub" eyebrow="Calgary and nearby communities" tone="blue" align="left"
+							<SectionHeading id="founder" eyebrow="Calgary and nearby communities" tone="blue" align="left"
 								title="Cleaning support Calgary customers can count on" />
 							<p class="mt-4 mb-5 text-muted">We serve {serviceAreaList}. <a class="text-royal underline underline-offset-4" href={serviceAreaHref}>See which communities we serve</a>.</p>
-							<ReviewCards />
 						</div>
 					</div>
 				</Section>
 
-				<HowItWorks title="From your quote to a cleaner home or workplace" steps={howItWorksSteps} />
+				<HowItWorks title="From your quote to a cleaner home or workplace" steps={howItWorksSteps} tone="white" />
 
 				<Section id="services" tone="sky">
 					<SectionHeading id="services" tone="cyan" title="Find the right cleaning service for your space"

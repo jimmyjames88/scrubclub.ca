@@ -3,10 +3,12 @@ import { Star } from '@lucide/astro';
 import Card from './Card.astro';
 
 interface Props {
-	layout?: 'stacked' | 'columns';
+	layout?: 'stacked' | 'columns' | 'hero';
+	cardClass?: string;
 }
-const { layout = 'stacked' } = Astro.props;
+const { layout = 'stacked', cardClass } = Astro.props;
 const columns = layout === 'columns';
+const slider = layout === 'hero';
 
 const reviews = [
 	{ name: 'David B.', initials: 'DB', summary: 'David’s property management company was impressed with Scrub Club after bringing the team on to handle its cleaning and planned to keep working with them.' },
@@ -15,10 +17,10 @@ const reviews = [
 ];
 ---
 
-<ul class:list={['grid gap-4', columns && 'md:grid-cols-3']} aria-label="Customer review summaries">
+<ul class:list={['relative grid gap-4', columns && 'md:grid-cols-3', slider && 'max-lg:auto-cols-[100%] max-lg:grid-flow-col max-lg:snap-x max-lg:snap-mandatory max-lg:overflow-x-auto max-lg:overscroll-x-contain max-lg:pb-4']} aria-label="Customer review summaries" data-review-slider={slider || undefined}>
 	{reviews.map(({ name, initials, summary }) => (
-		<li>
-			<Card class={columns ? 'flex h-full flex-col' : undefined}>
+		<li class={slider ? 'max-lg:snap-start max-lg:px-2' : undefined}>
+			<Card class:list={[columns && 'flex h-full flex-col', cardClass]}>
 				<div class="mb-3 flex gap-1 text-sky-text" aria-hidden="true">
 					{Array.from({ length: 5 }, () => <Star class="fill-current" size={16} />)}
 				</div>
@@ -31,3 +33,37 @@ const reviews = [
 		</li>
 	))}
 </ul>
+
+<script>
+	const track = document.querySelector<HTMLElement>('[data-review-slider]');
+	if (track) {
+		const mobile = matchMedia('(width < 64rem)');
+		const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+		const slides = Array.from(track.querySelectorAll('li'));
+		let paused = false;
+		let timer: number;
+		const advance = () => {
+			const index = slides.reduce((nearest, slide, i) =>
+				Math.abs(slide.offsetLeft - track.scrollLeft) < Math.abs(slides[nearest].offsetLeft - track.scrollLeft) ? i : nearest, 0);
+			const next = slides[(index + 1) % slides.length];
+			track.scrollTo({ left: next.offsetLeft, behavior: reduced.matches ? 'instant' : 'smooth' });
+		};
+		const schedule = () => {
+			clearTimeout(timer);
+			if (mobile.matches && !paused && !reduced.matches && !document.hidden) {
+				timer = window.setTimeout(advance, 6000);
+			}
+		};
+		const pause = () => {
+			paused = true;
+			clearTimeout(timer);
+		};
+		track.addEventListener('pointerdown', pause);
+		track.addEventListener('keydown', pause);
+		track.addEventListener('scroll', schedule, { passive: true });
+		mobile.addEventListener('change', schedule);
+		reduced.addEventListener('change', schedule);
+		document.addEventListener('visibilitychange', schedule);
+		schedule();
+	}
+</script>
