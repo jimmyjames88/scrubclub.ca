@@ -4,6 +4,7 @@ import { commercial, residential } from './routes';
 
 export const phone = { label: '(587) 333-6540', href: 'tel:+15873336540' };
 export const googleRating = '4.8';
+export const googleMapsUrl = 'https://maps.app.goo.gl/U34RGGX3PkFTNkuX7';
 export const serviceAreas = ['Calgary', 'Airdrie', 'Chestermere', 'Cochrane', 'Okotoks'];
 export const serviceAreaList = new Intl.ListFormat('en-CA', { type: 'conjunction' }).format(serviceAreas);
 

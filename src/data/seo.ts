@@ -14,7 +14,7 @@ export function getStructuredData(canonical: URL, description: string) {
 	};
 	const areaServed = serviceAreas.map((name) => ({ '@type': 'City', name, containedInPlace: province }));
 	const business = {
-		'@type': 'LocalBusiness',
+		'@type': 'Organization',
 		...businessRef,
 		name: siteName,
 		url: url('/'),
@@ -61,7 +61,6 @@ export function getStructuredData(canonical: URL, description: string) {
 		url: canonical.href,
 		description,
 		broker: businessRef,
-		areaServed,
 	} : pageType ? {
 		'@type': pageType,
 		url: canonical.href,
@@ -72,6 +71,6 @@ export function getStructuredData(canonical: URL, description: string) {
 
 	return {
 		'@context': context,
-		'@graph': [business, breadcrumbs, ...(mainEntity ? [mainEntity] : [])],
+		'@graph': [breadcrumbs, ...(mainEntity ? [mainEntity] : [])],
 	};
 }

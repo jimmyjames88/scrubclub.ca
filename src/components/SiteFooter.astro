@@ -55,7 +55,7 @@ const linkStyle = 'no-underline hover:text-cyan-200 hover:underline';
 	const quickCall = document.querySelector<HTMLElement>('.quick-call');
 	if (quickCall) {
 		const updateVisibility = () => {
-			quickCall.hidden = window.scrollY < 700;
+			quickCall.hidden = window.scrollY < 1000;
 		};
 		updateVisibility();
 		window.addEventListener('scroll', updateVisibility, { passive: true });

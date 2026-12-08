@@ -1,5 +1,5 @@
 ---
-import { BuildingComplex, CalendarDays, Check, ClipboardList, Coffee, DoorOpen, Footprints, MapPin, Sparkles, Star } from '@lucide/astro';
+import { BuildingComplex, CalendarDays, Check, ClipboardList, Coffee, DoorOpen, Footprints, MapPin, Sparkles } from '@lucide/astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import PhotoHero from '../components/PhotoHero.astro';
 import Section from '../components/Section.astro';
@@ -10,8 +10,7 @@ import Heading from '../components/Heading.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import Questions from '../components/Questions.astro';
 import QuoteCta from '../components/QuoteCta.astro';
-import ReviewCards from '../components/ReviewCards.astro';
-import { googleRating } from '../data/homepage';
+import ServiceReviews from '../components/ServiceReviews.astro';
 import { cleaningPhotos } from '../data/photos';
 import { commercial, residential, serviceAreaHref } from '../data/routes';
 
@@ -93,6 +92,9 @@ const faqs = [
 			</div>
 		</Card>
 	</Section>
+	<ServiceReviews description="Read how Scrub Club customers describe their experiences with property management, home cleaning, and rental turnovers.">
+		<p class="mt-6 text-center"><a class="text-royal underline underline-offset-4" href="/about/">Get to know Scrub Club</a></p>
+	</ServiceReviews>
 	<HowItWorks title="Build an office cleaning plan for your workplace" steps={steps} />
 	<Section id="cleaning-schedule">
 		<SectionHeading id="cleaning-schedule" eyebrow="Planning your clean" title="A regular visit or a one-time clean?"
@@ -133,13 +135,6 @@ const faqs = [
 		</div>
 	</Section>
 	<Questions title="Office cleaning questions" faqs={faqs} />
-	<Section id="service-reviews" tone="muted">
-		<SectionHeading id="service-reviews" title="What Scrub Club customers say"
-			description="Read how Scrub Club customers describe their experiences with property management, home cleaning, and rental turnovers." />
-		<p class="mb-5 flex items-center justify-center gap-2 text-center text-sm text-navy"><Star class="fill-current text-sky-text" size={18} aria-hidden="true" /> {googleRating} out of 5 on Google</p>
-		<ReviewCards layout="columns" />
-		<p class="mt-6 text-center"><a class="text-royal underline underline-offset-4" href="/about/">Get to know Scrub Club</a></p>
-	</Section>
 	<QuoteCta title="Get an after-hours office cleaning quote" service={commercial.slug}
 		description="Share your location, closing time, and the spaces you want cleaned. We’ll confirm the work and price before you book." />
 </SiteLayout>

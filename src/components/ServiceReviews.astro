@@ -1,0 +1,21 @@
+---
+import { Star } from '@lucide/astro';
+import { googleRating } from '../data/homepage';
+import ReviewCards from './ReviewCards.astro';
+import Section from './Section.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+	id?: string;
+	description: string;
+}
+
+const { id = 'service-reviews', description } = Astro.props;
+---
+
+<Section id={id}>
+	<SectionHeading id={id} title="What Scrub Club customers say" description={description} />
+	<p class="mb-5 flex items-center justify-center gap-2 text-center text-sm text-navy"><Star class="fill-current text-sky-text" size={18} aria-hidden="true" /> {googleRating} out of 5 on Google</p>
+	<ReviewCards layout="columns" cardClass="bg-surface!" />
+	<slot />
+</Section>

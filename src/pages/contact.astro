@@ -7,13 +7,12 @@ import SectionHeading from '../components/SectionHeading.astro';
 import Button from '../components/Button.astro';
 import HeroQuoteForm from '../components/HeroQuoteForm.astro';
 import PhoneIcon from '../components/PhoneIcon.astro';
-import { phone, serviceAreaList } from '../data/homepage';
+import { googleMapsUrl, phone, serviceAreaList } from '../data/homepage';
 import { cleaningPhotos } from '../data/photos';
 
 const description = 'Tell us where you’re located and what you need cleaned. We’ll confirm whether we cover your location and talk through the work before you book.';
 const bookingUrl = 'https://scrubclub.bookingkoala.com/booknow';
 const mapQuery = encodeURIComponent('Calgary, Alberta');
-const mapUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 const mapEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${mapQuery}!6i9`;
 ---
 
@@ -41,8 +40,8 @@ const mapEmbed = `https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s${m
 			<div>
 				<SectionHeading id="service-areas" align="left" title="Calgary and nearby communities we serve"
 					description={`We serve ${serviceAreaList}. If you’re unsure about your location, call us with your community and the type of cleaning you need.`} />
-				<a class="inline-flex items-center gap-2 text-royal underline underline-offset-4" href={mapUrl}>
-					<MapPin size={18} aria-hidden="true" /> View Calgary on Google Maps
+				<a class="inline-flex items-center gap-2 text-royal underline underline-offset-4" href={googleMapsUrl} target="_blank" rel="noopener noreferrer">
+					<MapPin size={18} aria-hidden="true" /> View Scrub Club on Google Maps<span class="sr-only"> (opens in a new tab)</span>
 				</a>
 			</div>
 			<iframe class="block aspect-4/3 w-full rounded-2xl bg-white" src={mapEmbed}

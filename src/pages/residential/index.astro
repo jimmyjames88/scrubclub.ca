@@ -7,6 +7,7 @@ import Heading from '../../components/Heading.astro';
 import Section from '../../components/Section.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
+import ServiceReviews from '../../components/ServiceReviews.astro';
 import QuoteCta from '../../components/QuoteCta.astro';
 import Questions from '../../components/Questions.astro';
 import { services } from '../../data/homepage';
@@ -78,13 +79,14 @@ const faqs = [
 		description="Find the right clean for what’s happening at home. Compare regular house cleaning, a one-time deep clean, help with a move, and cleaning between guest stays.">
 		<a slot="secondary-action" class="text-royal underline underline-offset-4" href="#cleaning-options">Compare Cleaning Services</a>
 	</PhotoHero>
-	<Section id="cleaning-options">
+	<Section id="cleaning-options" tone="muted">
 		<SectionHeading id="cleaning-options" title="Which clean is right for your home?"
 			description="Start with what you need help with today. The service pages explain what’s included and what to discuss before you book." />
 		<div class="grid gap-6 md:grid-cols-2">
 			{cards.map((service) => <ServiceCard service={service} linkLabel={`Explore ${service.name}`} />)}
 		</div>
 	</Section>
+	<ServiceReviews description="Read what customers have shared about regular house cleaning, moving out, and getting a rental ready for the next guest." />
 	<Section id="membership" tone="sky">
 		<div class="grid items-center gap-8 md:grid-cols-[3fr_2fr] md:gap-12">
 			<div>
@@ -121,7 +123,7 @@ const faqs = [
 			<SectionHeading id="coverage" align="left" title="House cleaning across the Calgary area" />
 			<div class="space-y-4 text-muted">
 				<p>Looking for a clean outside the city? <a class="text-royal underline underline-offset-4" href={serviceAreaHref}>See which nearby communities we serve</a>. Let us know where the property is when you ask for a quote.</p>
-				<p><a class="text-royal underline underline-offset-4" href="/about/">Get to know Scrub Club</a> or <a class="text-royal underline underline-offset-4" href="/#why-scrubclub">read what customers have shared</a>.</p>
+				<p><a class="text-royal underline underline-offset-4" href="/about/">Get to know Scrub Club</a> or <a class="text-royal underline underline-offset-4" href="#service-reviews">read what customers have shared</a>.</p>
 				<p class="text-sm">Cleaning a workplace instead? <a class="text-royal underline underline-offset-4" href={commercial.href}>Explore commercial cleaning</a>.</p>
 			</div>
 		</div>
