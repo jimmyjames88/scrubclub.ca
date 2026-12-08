@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'div'> {
-	tone?: 'white' | 'muted' | 'sky' | 'blue' | 'red' | 'emerald';
+	tone?: 'white' | 'muted' | 'sky' | 'blue' | 'red' | 'emerald' | 'transparent';
 }
 const { tone = 'white', class: className, ...attrs } = Astro.props;
 const tones = {
@@ -17,7 +17,7 @@ const tones = {
 ---
 
 <div {...attrs} class:list={[
-	'rounded-2xl p-[var(--card-padding,1.5rem)]',
+	'rounded-2xl p-(--card-padding,1.5rem)',
 	tones[tone],
 	className,
 ]}>

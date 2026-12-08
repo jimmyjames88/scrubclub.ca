@@ -77,7 +77,7 @@ const faqs = [
 		<ul class="grid gap-5 md:grid-cols-2">
 			{workspaces.map(({ icon: Icon, title, text }) => (
 				<li>
-					<Card tone="muted" class="h-full">
+					<Card tone="transparent" class="h-full">
 						<span class="mb-4 grid size-11 place-items-center rounded-xl bg-sky-50 text-royal" aria-hidden="true"><Icon size={22} /></span>
 						<Heading level={3}>{title}</Heading>
 						<p class="mt-2 text-muted">{text}</p>

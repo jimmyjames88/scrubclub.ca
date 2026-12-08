@@ -7,7 +7,7 @@ interface Props { footer?: boolean }
 	<img class:list={['block aspect-square h-auto shrink-0 object-contain w-16', !footer && 'rounded-xl bg-white p-1']}
 		src={footer ? '/new-logo-house-minimal-dark.png' : '/new-logo-house-minimal.png'} width="165" height="147" alt="" />
 	<span class="block">
-		<span class="block text-[2.12rem] leading-[1.1] tracking-tighter font-black text-ink ">Scrub <span class:list={[footer ? 'text-brand-cyan' : 'text-royal']}>Club</span></span>
+		<span class="block text-[2.12rem] leading-[1.1] tracking-tighter font-black">Scrub <span class:list={[footer ? 'text-brand-cyan' : 'text-royal']}>Club</span></span>
 		{!footer && <small class="block text-[0.6rem] font-bold tracking-widest text-muted/50 uppercase">Cleaning Referral Agency</small>}
 	</span>
 </a>
