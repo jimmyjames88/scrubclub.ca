@@ -15,6 +15,7 @@ import Questions from '../../components/Questions.astro';
 import ServiceReviews from '../../components/ServiceReviews.astro';
 import { fullStandardChecklist, standardChecklist } from '../../data/residential';
 import { cleaningPhotos } from '../../data/photos';
+import { houseCleaningReviews } from '../../data/reviews';
 import { residential, serviceAreaHref } from '../../data/routes';
 
 const [houseCleaning, deepCleaning] = residential.children;
@@ -85,7 +86,7 @@ const faqs = [
 			</div>
 		</Card>
 	</Section>
-	<ServiceReviews id="house-cleaning-reviews" description="Rebecca shares her experience with regular home cleaning and a move-out clean, alongside feedback from other Scrub Club customers." />
+	<ServiceReviews id="house-cleaning-reviews" reviews={houseCleaningReviews} description="Customers share their experiences with regular and one-time residential cleaning." />
 	<HowItWorks title="How to set up cleaning for your Calgary home" steps={howItWorksSteps} />
 	<Membership />
 	<Section id="before-booking" tone="muted">

@@ -12,6 +12,7 @@ import QuoteCta from '../../components/QuoteCta.astro';
 import Questions from '../../components/Questions.astro';
 import { services } from '../../data/homepage';
 import { cleaningPhotos } from '../../data/photos';
+import { residentialReviews } from '../../data/reviews';
 import { commercial, residential, serviceAreaHref } from '../../data/routes';
 
 const description = 'Compare residential cleaning services in Calgary: standard house cleaning, deep cleans, move-in and move-out cleaning, and short-term rental turnovers.';
@@ -86,7 +87,7 @@ const faqs = [
 			{cards.map((service) => <ServiceCard service={service} linkLabel={`Explore ${service.name}`} />)}
 		</div>
 	</Section>
-	<ServiceReviews description="Read what customers have shared about regular house cleaning, moving out, and getting a rental ready for the next guest." />
+	<ServiceReviews reviews={residentialReviews} description="Residential customers share what they appreciated about different types of cleaning." />
 	<Section id="membership" tone="sky">
 		<div class="grid items-center gap-8 md:grid-cols-[3fr_2fr] md:gap-12">
 			<div>

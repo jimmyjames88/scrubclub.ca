@@ -292,7 +292,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 			{ question: 'Do you wash exterior windows?', answer: 'No. The detail work described here covers interior window areas, not exterior windows.' },
 			{ question: 'Which areas should I mention when asking for a quote?', answer: 'Tell us which rooms need attention, where buildup is heaviest, and whether details like the oven, trim, or blinds are your priority.' },
 		],
-		reviewsIntro: 'If you’re deciding who to trust with a bigger clean, hear what customers say about working with Scrub Club across home cleaning, move-out cleaning, and rental turnovers.',
+		reviewsIntro: 'Customers share their experience with deep cleaning and Scrub Club’s reliable, thorough service.',
 		quote: { title: 'Ready to tackle the spots that keep getting missed?', description: 'Tell us where the buildup is and what you’d like us to focus on. We’ll talk through the scope before you book.' },
 	},
 	'move-in-out-cleaning': {
@@ -341,7 +341,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 			{ question: 'What if I have a landlord or property manager’s checklist?', answer: 'Share it before booking so we can compare it with the moving-clean scope and discuss any requests that fall outside it.' },
 			{ question: 'How should I plan around the inspection?', answer: 'Tell us the inspection time and when the movers will be finished. Confirm the cleaning window before you commit to the handoff.' },
 		],
-		reviewsIntro: 'Rebecca shared her experience with a difficult move-out clean. Read her story alongside feedback from property management and short-term rental customers.',
+		reviewsIntro: 'Reviews mention a move-out clean as well as condo and townhouse cleaning.',
 		quote: { title: 'Make room in your moving plan for a clean handoff', description: 'Share your move date, access window, and the areas you need cleaned so we can talk through your quote.' },
 	},
 	'short-term-rental-cleaning': {
@@ -390,7 +390,7 @@ export const residentialDetails: Record<Exclude<Service['slug'], 'house-cleaning
 			{ question: 'Can I count on a same-day turnover?', answer: 'Call with the checkout and check-in times so we can discuss availability. Don’t rely on a tight window until it’s confirmed.' },
 			{ question: 'What if a guest changes the booking?', answer: 'Contact us with the revised times as soon as you know them so we can confirm whether the cleaning slot still works.' },
 		],
-		reviewsIntro: 'John shared what it was like to work with Scrub Club when his short-term rental schedule changed. See his experience alongside feedback from other customers.',
+		reviewsIntro: 'Customers highlight flexible scheduling, reliability, and thorough cleaning.',
 		quote: { title: 'Request a rental turnover quote', description: 'Share your property’s location, the checkout and check-in times, and any extras you’d like to discuss.' },
 	},
 };

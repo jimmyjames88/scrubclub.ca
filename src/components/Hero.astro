@@ -5,6 +5,7 @@ import HeroArt from './HeroArt.astro';
 import HeroQuoteForm from './HeroQuoteForm.astro';
 import ReviewCards from './ReviewCards.astro';
 import { googleMapsUrl, googleRating } from '../data/homepage';
+import { homepageReviews } from '../data/reviews';
 ---
 
 <section class="hero relative isolate flex flex-col overflow-hidden bg-[linear-gradient(white,#f8fcff_55%,#e3f4fd)]" aria-labelledby="hero-title" data-hero>
@@ -22,7 +23,7 @@ import { googleMapsUrl, googleRating } from '../data/homepage';
 			<p class="mx-auto mt-5 max-w-3xl text-muted sm:text-lg">Spend less time catching up on cleaning and more time on family, work, or rest. Tell us what your home or workplace needs to get a free quote.</p>
 		</div>
 		<section id="why-scrubclub" aria-label="Google reviews" class="mx-auto w-full min-w-0 max-w-160 lg:col-start-1 lg:row-start-2">
-			<ReviewCards layout="hero" cardClass="shadow-lg" />
+			<ReviewCards reviews={homepageReviews} layout="hero" cardClass="shadow-lg" />
 		</section>
 		<div class="mx-auto w-full max-w-160 lg:col-start-2 lg:row-start-2">
 			<HeroQuoteForm />

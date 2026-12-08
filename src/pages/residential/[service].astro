@@ -15,6 +15,7 @@ import Questions from '../../components/Questions.astro';
 import ServiceReviews from '../../components/ServiceReviews.astro';
 import { residential, serviceAreaHref } from '../../data/routes';
 import { residentialDetails, serviceChecklists } from '../../data/residential';
+import { deepCleaningReviews, moveCleaningReviews, rentalCleaningReviews } from '../../data/reviews';
 
 export const getStaticPaths = (() => residential.children.filter((service) => service.slug !== 'house-cleaning').map((service) => ({
 	params: { service: service.slug }, props: { service },
@@ -27,6 +28,9 @@ const BadgeIcon = {
 	'short-term-rental-cleaning': KeyRound,
 }[service.slug];
 const checklist = service.slug === 'short-term-rental-cleaning' ? undefined : serviceChecklists[service.slug];
+const reviews = service.slug === 'deep-cleaning' ? deepCleaningReviews
+	: service.slug === 'move-in-out-cleaning' ? moveCleaningReviews
+		: rentalCleaningReviews;
 ---
 
 <SiteLayout title={`${metaTitle} | Scrub Club`} description={metaDescription} socialImage={photo}>
@@ -75,7 +79,7 @@ const checklist = service.slug === 'short-term-rental-cleaning' ? undefined : se
 			</div>
 		</Card>
 	</Section>
-	<ServiceReviews description={reviewsIntro} />
+	<ServiceReviews description={reviewsIntro} reviews={reviews} />
 	<HowItWorks title={stepsTitle} steps={steps} />
 	<Section id="service-guidance">
 		<SectionHeading id="service-guidance" eyebrow="Planning your clean" title={guidance.title} description={guidance.description} />

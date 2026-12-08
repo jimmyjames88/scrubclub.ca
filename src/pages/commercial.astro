@@ -12,6 +12,7 @@ import Questions from '../components/Questions.astro';
 import QuoteCta from '../components/QuoteCta.astro';
 import ServiceReviews from '../components/ServiceReviews.astro';
 import { cleaningPhotos } from '../data/photos';
+import { commercialReviews } from '../data/reviews';
 import { commercial, residential, serviceAreaHref } from '../data/routes';
 
 const description = 'After-hours office cleaning and janitorial services in Calgary. Get a free quote for regular upkeep or a one-time clean after your workplace closes.';
@@ -92,9 +93,7 @@ const faqs = [
 			</div>
 		</Card>
 	</Section>
-	<ServiceReviews description="Read how Scrub Club customers describe their experiences with property management, home cleaning, and rental turnovers.">
-		<p class="mt-6 text-center"><a class="text-royal underline underline-offset-4" href="/about/">Get to know Scrub Club</a></p>
-	</ServiceReviews>
+	<ServiceReviews id="commercial-cleaning-reviews" reviews={commercialReviews} description="Customers describe precise, reliable, and thorough cleaning and positive results." />
 	<HowItWorks title="Build an office cleaning plan for your workplace" steps={steps} />
 	<Section id="cleaning-schedule">
 		<SectionHeading id="cleaning-schedule" eyebrow="Planning your clean" title="A regular visit or a one-time clean?"
