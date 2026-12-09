@@ -1,10 +1,10 @@
 ---
-import { ArrowRight, BuildingComplex, Calculator, CircleHelp, House, KeyRound, Minus, Package, Plus, Sparkles } from '@lucide/astro';
+import { ArrowRight, Calculator } from '@lucide/astro';
 import Button from './Button.astro';
 import Heading from './Heading.astro';
 import QuoteContactFields from './QuoteContactFields.astro';
 import QuoteField from './QuoteField.astro';
-import { defaultQuoteFrequency, quoteChoices, quoteCondition, quoteMeasurements } from '../data/quote';
+import { quoteCondition, quoteFrequencyOptions } from '../data/quote';
 import { phone } from '../data/homepage';
 import { quoteServices } from '../data/routes';
 
@@ -13,116 +13,56 @@ interface Props {
 }
 
 const { onContact = false } = Astro.props;
-const serviceIcons = [House, Sparkles, Package, KeyRound, BuildingComplex, CircleHelp];
-const services = onContact ? quoteServices : quoteServices.slice(0, -1);
-const { frequency, ...extraChoices } = quoteChoices;
 const headingId = onContact ? 'quote-form-title' : 'hero-quote-title';
-const legendStyle = 'mb-2 text-xs tracking-wide text-muted uppercase';
-const cardStyle = 'flex h-full min-h-9 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl bg-surface px-1.5 py-2 text-center text-xs text-muted hover:bg-sky-50 peer-checked:bg-blue-100 peer-checked:font-semibold peer-checked:text-navy peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sky-500';
-const measurementStyle = 'appearance-[textfield] text-center placeholder:font-normal placeholder:text-muted [&::-webkit-inner-spin-button]:appearance-none';
-const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-navy hover:bg-sky-50';
 ---
 
 <noscript>
 	<p id={headingId}>Request a quote: <a class="text-royal underline" href={phone.href}>Call {phone.label}</a> if JavaScript is unavailable.</p>
 </noscript>
 <form action="/api/quote/" method="post" aria-labelledby={headingId} data-quote-form data-contact-quote={onContact || undefined}
-	class="grid w-full max-w-160 gap-3 rounded-3xl bg-white p-3 text-left text-sm sm:p-4 shadow-lg [&_button:disabled]:cursor-not-allowed [&_button:disabled]:opacity-60 [&>[data-quote-panel][inert]]:hidden" hidden>
+	class="grid w-full max-w-160 gap-3 rounded-3xl bg-white p-3 text-left text-sm shadow-lg sm:p-4 [&_button:disabled]:cursor-not-allowed [&_button:disabled]:opacity-60" hidden>
 	<div class="flex items-center gap-2.5 pb-2.5">
 		<span class="grid size-9 shrink-0 place-items-center rounded-xl bg-sky-100 text-sky-text"><Calculator size={18} aria-hidden="true" /></span>
 		<div>
 			<Heading level={2} variant="compact" id={headingId}>Request a Quote</Heading>
-			<p class="mt-1 text-muted tabular-nums" tabindex="-1" data-quote-progress>Step 1 of 3</p>
+			<p class="mt-1 text-muted">Tell us what you need cleaned and we’ll follow up with a personalized quote.</p>
 		</div>
 	</div>
-
-	<div class="grid gap-3" data-quote-service data-quote-panel>
-		<fieldset class="min-w-0">
-			<legend class={legendStyle}>Select service type</legend>
-			<div class:list={['grid grid-cols-2 gap-2', onContact ? 'sm:grid-cols-3' : 'sm:grid-cols-5']}>
-				{services.map(({ slug, label }, index) => {
-					const Icon = serviceIcons[index];
-					return (
-						<label class="relative">
-							<input type="radio" name="service" value={slug} class="peer sr-only" required checked={index === 0} />
-							<span class={cardStyle}><Icon size={18} aria-hidden="true" />{label}</span>
-						</label>
-					);
-				})}
-			</div>
-		</fieldset>
-
-		<fieldset class="min-w-0">
-			<legend class={legendStyle}>About the space (required)</legend>
-			<div class="grid gap-2 min-[23rem]:grid-cols-2 sm:grid-cols-3">
-				{Object.entries(quoteMeasurements).map(([name, { label, min, max, step }]) => (
-					<QuoteField for={`hero-quote-${name}`} {label} class={name === 'squareFeet' ? 'min-[23rem]:col-span-2 sm:col-span-1' : undefined}>
-						<div class="flex gap-1" data-quote-measurement>
-							{name !== 'squareFeet' && <button class={adjustStyle} type="button" aria-label={`Decrease ${name}`} data-step="down" hidden><Minus class="mx-auto" size={14} aria-hidden="true" /></button>}
-							<input class={measurementStyle} id={`hero-quote-${name}`} name={name} type="number" {min} {max} {step} value={name === 'bedrooms' || name === 'bathrooms' ? 1 : undefined} inputmode={step < 1 ? 'decimal' : 'numeric'} placeholder={name === 'squareFeet' ? 'e.g. 1,500' : undefined} required />
-							{name !== 'squareFeet' && <button class={adjustStyle} type="button" aria-label={`Increase ${name}`} data-step="up" hidden><Plus class="mx-auto" size={14} aria-hidden="true" /></button>}
-						</div>
-					</QuoteField>
-				))}
-			</div>
-		</fieldset>
-
-		<fieldset class="min-w-0">
-			<legend class={legendStyle}>Cleaning frequency</legend>
-			<div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
-				{frequency.options.map((option) => (
-					<label class="relative">
-						<input type="radio" name="frequency" value={option} class="peer sr-only" checked={option === defaultQuoteFrequency} required />
-						<span class={cardStyle}>{option}</span>
-					</label>
-				))}
-			</div>
-		</fieldset>
-	</div>
-
-	<fieldset class="grid min-w-0 gap-3" data-quote-job data-quote-panel inert disabled>
-		<legend class="sr-only">Job details</legend>
-		<div>
-			<Heading level={3} variant="compact">Job details</Heading>
-			<p class="mt-1 text-muted">Tell us about the property and its condition. Timing and special requests are optional.</p>
-		</div>
-		<div class="grid gap-2 sm:grid-cols-2">
-			{Object.entries(extraChoices).map(([name, { label, options }]) => (
-				<QuoteField for={`hero-quote-${name}`} label={`${label} (required)`}>
-					<select id={`hero-quote-${name}`} name={name} required>
-						<option value="">Select an option</option>
-						{options.map((option) => <option value={option}>{option}</option>)}
-					</select>
-				</QuoteField>
-			))}
-			<QuoteField for="hero-quote-condition" label={`Current condition (${quoteCondition.min} = light upkeep, ${quoteCondition.max} = heavy buildup)`}>
-				<div class="flex items-center gap-2">
-					<input class="condition-slider cursor-pointer" id="hero-quote-condition" name="condition" type="range" min={quoteCondition.min} max={quoteCondition.max} step="1" value={quoteCondition.defaultValue} />
-					<output class="w-6 shrink-0 text-center tabular-nums text-navy" for="hero-quote-condition" data-quote-condition-value aria-hidden="true">{quoteCondition.defaultValue}</output>
-				</div>
-			</QuoteField>
-			<QuoteField for="hero-quote-timing" label="Preferred timing or deadline" class="sm:col-span-2">
-				<input id="hero-quote-timing" name="timing" maxlength="150" />
-			</QuoteField>
-			<QuoteField for="hero-quote-notes" label="Priorities, areas to skip, or special requests" class="sm:col-span-2">
-				<textarea class="py-2" id="hero-quote-notes" name="notes" rows="3" maxlength="1200"></textarea>
-			</QuoteField>
-		</div>
-	</fieldset>
 
 	<QuoteContactFields />
+	<div class="grid gap-2 sm:grid-cols-2">
+		<QuoteField for="hero-quote-service" label="Type of Cleaning (required)">
+			<select id="hero-quote-service" name="service" required>
+				<option value="">Select a cleaning type</option>
+				{quoteServices.map(({ slug, label }) => <option value={slug}>{label}</option>)}
+			</select>
+		</QuoteField>
+		<QuoteField for="hero-quote-frequency" label="Frequency (required)">
+			<select id="hero-quote-frequency" name="frequency" required>
+				<option value="">Select a frequency</option>
+				{quoteFrequencyOptions.map((option) => <option value={option}>{option}</option>)}
+			</select>
+		</QuoteField>
+		<QuoteField for="hero-quote-condition" label={`Current condition (${quoteCondition.min} = light upkeep, ${quoteCondition.max} = heavy buildup)`} class="sm:col-span-2">
+			<div class="flex items-center gap-2">
+				<input class="condition-slider cursor-pointer" id="hero-quote-condition" name="condition" type="range" min={quoteCondition.min} max={quoteCondition.max} step="1" value={quoteCondition.defaultValue} required />
+				<output class="w-6 shrink-0 text-center tabular-nums text-navy" for="hero-quote-condition" data-quote-condition-value aria-hidden="true">{quoteCondition.defaultValue}</output>
+			</div>
+		</QuoteField>
+		<QuoteField for="hero-quote-notes" label="Anything else we should know (optional)" class="sm:col-span-2">
+			<textarea class="py-2" id="hero-quote-notes" name="notes" rows="3" maxlength="1200"></textarea>
+		</QuoteField>
+	</div>
+
 	<div class="flex flex-col gap-2 rounded-2xl bg-linear-to-r from-blue-50 to-cyan-50 p-2.5 sm:flex-row sm:items-center sm:justify-between">
 		<div>
 			<p class="text-navy">Free, personalized quote</p>
-			<p class="mt-1 text-xs text-muted">Estimates are fine.</p>
+			<p class="mt-1 text-xs text-muted">This is a request for follow-up, not a booking.</p>
 		</div>
-		<div class="flex shrink-0 items-center justify-end gap-3">
-			<button class="cursor-pointer rounded-2xl px-3 py-2.5 text-sm font-medium text-royal hover:bg-white max-sm:[[inert]]:hidden [[inert]]:invisible" type="button" data-quote-back inert>Back</button>
-			<Button type="submit" size="small" class="min-w-30 grow whitespace-nowrap sm:w-32 sm:grow-0" data-quote-submit>
-				<span data-quote-action-text>Continue</span>
-				<span data-quote-action-icon aria-hidden="true"><ArrowRight size={16} /></span>
-			</Button>
-		</div>
+		<Button type="submit" size="small" class="min-w-30 grow whitespace-nowrap sm:w-32 sm:grow-0" data-quote-submit>
+			<span>Submit</span>
+			<span data-quote-action-icon aria-hidden="true"><ArrowRight size={16} /></span>
+		</Button>
 	</div>
 	<p data-status role="status" tabindex="-1" class="empty:hidden text-navy"></p>
 	<ul data-errors aria-live="polite" class="list-disc space-y-1 pl-5 text-red-800" hidden></ul>
@@ -136,75 +76,39 @@ const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-nav
 </style>
 
 <script>
-	import { isValidMeasurement, quoteCondition, quoteMeasurements } from '../data/quote';
-
-	const stepNumbers = { service: 1, job: 2, contact: 3 };
-	type QuoteStep = keyof typeof stepNumbers;
+	import { quoteCondition, quoteFrequencyOptions } from '../data/quote';
+	import { quoteServices } from '../data/routes';
 
 	for (const form of document.querySelectorAll<HTMLFormElement>('[data-quote-form]')) {
-		const service = form.querySelector<HTMLElement>('[data-quote-service]');
-		const job = form.querySelector<HTMLFieldSetElement>('[data-quote-job]');
-		const contact = form.querySelector<HTMLFieldSetElement>('[data-quote-contact]');
-		const condition = job?.querySelector<HTMLInputElement>('[name="condition"]');
-		const conditionValue = job?.querySelector<HTMLOutputElement>('[data-quote-condition-value]');
-		const progress = form.querySelector<HTMLElement>('[data-quote-progress]');
-		const back = form.querySelector<HTMLButtonElement>('[data-quote-back]');
+		const service = form.querySelector<HTMLSelectElement>('[name="service"]');
+		const frequency = form.querySelector<HTMLSelectElement>('[name="frequency"]');
+		const condition = form.querySelector<HTMLInputElement>('[name="condition"]');
+		const conditionValue = form.querySelector<HTMLOutputElement>('[data-quote-condition-value]');
 		const submit = form.querySelector<HTMLButtonElement>('[data-quote-submit]');
-		const actionText = form.querySelector<HTMLElement>('[data-quote-action-text]');
-		const actionIcon = form.querySelector<HTMLElement>('[data-quote-action-icon]');
 		const status = form.querySelector<HTMLElement>('[data-status]');
 		const errors = form.querySelector<HTMLUListElement>('[data-errors]');
-		if (!service || !job || !contact || !condition || !conditionValue || !progress || !back || !submit || !actionText || !actionIcon || !status || !errors) {
+		if (!service || !frequency || !condition || !conditionValue || !submit || !status || !errors) {
 			console.error('The request-a-quote form is missing a required element.');
 			continue;
 		}
 
 		if (form.hasAttribute('data-contact-quote')) {
 			const params = new URLSearchParams(location.search);
-			for (const name of ['service', 'frequency']) {
-				const value = params.get(name);
-				const radios = [...service.querySelectorAll<HTMLInputElement>(`input[type="radio"][name="${name}"]`)];
-				if (!radios.some((radio) => radio.value === value)) continue;
-				for (const radio of radios) radio.checked = radio.defaultChecked = radio.value === value;
-			}
-			for (const [name, measurement] of Object.entries(quoteMeasurements)) {
-				const field = form.elements.namedItem(name);
-				const value = params.get(name);
-				if (field instanceof HTMLInputElement && value && isValidMeasurement(value, measurement)) field.defaultValue = value;
-			}
+			const serviceParam = params.get('service');
+			const selectedService = quoteServices.find(({ slug }) => slug === serviceParam);
+			if (selectedService) service.value = selectedService.slug;
+			const frequencyParam = params.get('frequency');
+			const selectedFrequency = quoteFrequencyOptions.find((option) => option === frequencyParam);
+			if (selectedFrequency) frequency.value = selectedFrequency;
 		}
-		for (const measurement of service.querySelectorAll('[data-quote-measurement]')) {
-			const input = measurement.querySelector('input');
-			if (!input) continue;
-			for (const button of measurement.querySelectorAll<HTMLButtonElement>('[data-step]')) {
-				button.hidden = false;
-				button.addEventListener('click', () => {
-					if (button.dataset.step === 'up') input.stepUp();
-					else input.stepDown();
-				});
-			}
-		}
+
 		const updateCondition = () => {
 			conditionValue.value = condition.value;
-			const { min, max } = quoteCondition;
-			condition.style.setProperty('--condition-progress', `${100 * (condition.valueAsNumber - min) / (max - min)}%`);
+			condition.style.setProperty('--condition-progress', `${100 * (condition.valueAsNumber - quoteCondition.min) / (quoteCondition.max - quoteCondition.min)}%`);
 		};
 		updateCondition();
 		condition.addEventListener('input', updateCondition);
 
-		let step: QuoteStep = 'service';
-		const setStep = (target: QuoteStep) => {
-			step = target;
-			service.inert = target !== 'service';
-			job.inert = target !== 'job';
-			job.disabled = target === 'service';
-			contact.inert = target !== 'contact';
-			contact.disabled = contact.inert;
-			back.inert = target === 'service';
-			actionText.textContent = target === 'contact' ? 'Submit' : 'Continue';
-			actionIcon.hidden = target === 'contact';
-			progress.textContent = `Step ${stepNumbers[target]} of 3`;
-		};
 		const clearFeedback = () => {
 			status.textContent = '';
 			errors.replaceChildren();
@@ -215,23 +119,11 @@ const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-nav
 			}
 		};
 
-		back.addEventListener('click', () => {
-			clearFeedback();
-			setStep(step === 'contact' ? 'job' : 'service');
-			progress.focus();
-		});
 		form.addEventListener('submit', async (event) => {
 			event.preventDefault();
 			if (submit.disabled) return;
 			clearFeedback();
-			if (step !== 'contact') {
-				setStep(step === 'service' ? 'job' : 'contact');
-				progress.focus();
-				return;
-			}
-
 			submit.disabled = true;
-			back.disabled = true;
 			status.textContent = 'Sending your request…';
 			const body = new URLSearchParams();
 			for (const [name, value] of new FormData(form)) if (typeof value === 'string') body.append(name, value);
@@ -244,7 +136,6 @@ const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-nav
 				if (response.ok) {
 					form.reset();
 					updateCondition();
-					setStep('service');
 					status.focus();
 					document.dispatchEvent(new Event('scrubclub:quote-submitted'));
 					return;
@@ -264,15 +155,11 @@ const adjustStyle = 'size-9 shrink-0 cursor-pointer rounded-lg bg-white text-nav
 					firstInvalid ??= control;
 				}
 				errors.hidden = !firstInvalid;
-				if (firstInvalid) {
-					setStep(service.contains(firstInvalid) ? 'service' : job.contains(firstInvalid) ? 'job' : 'contact');
-					firstInvalid.focus();
-				}
+				if (firstInvalid) firstInvalid.focus();
 			} catch {
 				status.textContent = 'We couldn’t send your request. Your entries are still here. Please try again or call us.';
 			} finally {
 				submit.disabled = false;
-				back.disabled = false;
 			}
 		});
 		form.hidden = false;
